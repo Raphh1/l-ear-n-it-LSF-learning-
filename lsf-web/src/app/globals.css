@@ -66,6 +66,27 @@
   --shadow-hard-lg: 7px 7px 0 0 #161412;
 }
 
+/* Style « angles coupés » (refonte, lot 1) */
+@theme {
+  --color-orange: #FF4A1C;
+  --color-blue: #00A3E0;
+  --color-magenta: #E6007E;
+  --color-green: #00A86B;
+  --color-yellow: #FFCC00;
+  --color-night: #121212;
+  --color-chalk: #F1F1EE;
+}
+
+@theme inline {
+  --font-title: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-text: var(--font-barlow), system-ui, sans-serif;
+}
+
+/* Coin haut droit coupé en biais, taille réglée par --cut */
+@utility cut {
+  clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, 0 100%);
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -140,16 +161,16 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-paper text-ink font-body;
+    @apply bg-white text-night font-text;
   }
   html {
-    @apply font-body;
+    @apply font-text;
   }
   h1, h2, h3, h4 {
     @apply font-display;
   }
   :focus-visible {
-    outline: 3px solid var(--color-ocean);
+    outline: 3px solid var(--color-night);
     outline-offset: 2px;
   }
   ::selection {

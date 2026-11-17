@@ -1,0 +1,33 @@
+export type ArcadeColor = 'orange' | 'blue' | 'magenta' | 'green' | 'yellow' | 'night' | 'chalk';
+
+export const PALETTE: Record<ArcadeColor, string> = {
+  orange: '#FF4A1C',
+  blue: '#00A3E0',
+  magenta: '#E6007E',
+  green: '#00A86B',
+  yellow: '#FFCC00',
+  night: '#121212',
+  chalk: '#F1F1EE',
+};
+
+// Le blanc ne passe pas AA sur orange, bleu et vert : seuls magenta et noir le prennent
+export const TEXT_ON: Record<ArcadeColor, 'night' | 'white'> = {
+  orange: 'night',
+  blue: 'night',
+  magenta: 'white',
+  green: 'night',
+  yellow: 'night',
+  night: 'white',
+  chalk: 'night',
+};
+
+// Chaînes littérales pour que Tailwind détecte les classes
+export const surfaceClass: Record<ArcadeColor, string> = {
+  orange: 'bg-orange text-night',
+  blue: 'bg-blue text-night',
+  magenta: 'bg-magenta text-white',
+  green: 'bg-green text-night',
+  yellow: 'bg-yellow text-night',
+  night: 'bg-night text-white',
+  chalk: 'bg-chalk text-night',
+};

@@ -3,6 +3,7 @@ import { Atkinson_Hyperlegible, Barlow, Barlow_Condensed, Bricolage_Grotesque } 
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Navbar } from "@/components/Navbar";
+import { ConnectedPlayerBar } from "@/components/arcade/ConnectedPlayerBar";
 
 // Polices de l'ancien style, encore utilisées par les pages pas encore migrées (retirées au lot 9)
 const bricolage = Bricolage_Grotesque({
@@ -56,8 +57,11 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-white font-text text-night">
         <AuthProvider>
-          <Navbar />
-          <div className="pt-16 flex flex-col flex-1">{children}</div>
+          <div className="sticky top-0 z-50">
+            <Navbar />
+            <ConnectedPlayerBar />
+          </div>
+          <div className="flex flex-1 flex-col">{children}</div>
         </AuthProvider>
       </body>
     </html>

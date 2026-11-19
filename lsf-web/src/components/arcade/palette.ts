@@ -31,3 +31,6 @@ export const surfaceClass: Record<ArcadeColor, string> = {
   night: 'bg-night text-white',
   chalk: 'bg-chalk text-night',
 };
+
+// Bande coupée en biais à droite (options du menu, lignes de leçon)
+export const slantRight = '[clip-path:polygon(0_0,100%_0,calc(100%-18px)_100%,0_100%)]';

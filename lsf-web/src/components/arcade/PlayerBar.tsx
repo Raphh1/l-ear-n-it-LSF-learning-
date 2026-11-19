@@ -40,7 +40,7 @@ export function PlayerBar({ username, xpTotal, streakDays, points }: Props) {
             />
           ))}
         </div>
-        <span className="shrink-0 text-xs text-white/70">{fr(xpInLevel)} / {fr(xpForNext)} XP</span>
+        <span className="hidden shrink-0 text-xs text-white/70 sm:inline">{fr(xpInLevel)} / {fr(xpForNext)} XP</span>
 
         <span className="flex-1" />
         <span className="shrink-0 font-title text-sm font-bold uppercase">

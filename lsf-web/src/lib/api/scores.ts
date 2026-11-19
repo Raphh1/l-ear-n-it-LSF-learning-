@@ -12,6 +12,11 @@ export interface GlobalLeaderboardEntry {
   rank: number;
 }
 
+export interface GameRecord {
+  gameType: string;
+  best: number;
+}
+
 export interface AnswerCounts {
   correctCount: number;
   wrongCount: number;
@@ -34,4 +39,7 @@ export const scoresApi = {
 
   getGlobalLeaderboard: () =>
     api.get<GlobalLeaderboardEntry[]>('/api/scores/leaderboard/global'),
+
+  getMyRecords: (lessonId?: string) =>
+    api.get<GameRecord[]>(`/api/scores/me/records${lessonId ? `?lessonId=${lessonId}` : ''}`),
 };

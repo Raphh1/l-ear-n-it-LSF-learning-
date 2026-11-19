@@ -1,4 +1,5 @@
 import type { MenuItem, MenuPreviewData } from '@/components/arcade/menu/types';
+import { GAME_MODES } from '@/lib/games';
 
 export interface HomeMenuData {
   username: string | null;
@@ -60,8 +61,8 @@ export function buildHomeMenuItems(data: HomeMenuData): MenuItem[] {
   return [
     firstItem(data),
     {
-      id: 'jouer', label: 'Jouer', subtitle: '9 modes de jeu', href: '/jeux', color: 'blue',
-      preview: preview('Jouer', 'Choisis ton mode', [{ label: 'Modes de jeu', value: '9' }], 'Jouer'),
+      id: 'jouer', label: 'Jouer', subtitle: `${GAME_MODES.length} modes de jeu`, href: '/jeux', color: 'blue',
+      preview: preview('Jouer', 'Choisis ton mode', [{ label: 'Modes de jeu', value: String(GAME_MODES.length) }], 'Jouer'),
     },
     {
       id: 'defi', label: 'Défi du jour', subtitle: '1 signe, tout le monde joue le même', href: '/jeux/defi', color: 'magenta',

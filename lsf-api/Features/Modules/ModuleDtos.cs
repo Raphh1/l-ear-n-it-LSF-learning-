@@ -1,3 +1,5 @@
+using LsfApi.Features.Progression;
+
 namespace LsfApi.Features.Modules;
 
 public record ModuleDto(
@@ -7,7 +9,8 @@ public record ModuleDto(
     short Level,
     int SortOrder,
     int LessonCount,
-    bool HasPhraseLessons
+    bool HasPhraseLessons,
+    ModuleProgressDto? Progress
 );
 
 public record LessonSummaryDto(
@@ -18,7 +21,8 @@ public record LessonSummaryDto(
     int XpReward,
     int SignCount,
     string LessonType,
-    int PhraseCount
+    int PhraseCount,
+    LessonProgressDto? Progress
 );
 
 public record ModuleDetailDto(
@@ -27,5 +31,6 @@ public record ModuleDetailDto(
     string? Description,
     short Level,
     int SortOrder,
-    IEnumerable<LessonSummaryDto> Lessons
+    IEnumerable<LessonSummaryDto> Lessons,
+    ModuleProgressDto? Progress
 );

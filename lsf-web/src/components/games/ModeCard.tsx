@@ -20,7 +20,7 @@ export function ModeCard({ mode, number, href, record }: Props) {
     <Link
       href={href}
       className={cn(
-        'cut relative flex h-full flex-col justify-between overflow-hidden p-4 [--cut:22px]',
+        'cut relative flex h-full flex-col justify-between overflow-hidden p-4 [--cut:22px] xl:p-3',
         'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night',
         surfaceClass[mode.color],
         onNight && 'text-yellow',
@@ -30,7 +30,7 @@ export function ModeCard({ mode, number, href, record }: Props) {
         {String(number).padStart(2, '0')}
       </span>
 
-      <span className="mt-8 font-title text-2xl font-extrabold uppercase italic leading-[0.9] [overflow-wrap:anywhere] xl:text-3xl">
+      <span className="mt-8 font-title text-2xl font-extrabold uppercase italic leading-[0.9] [overflow-wrap:anywhere] xl:text-xl">
         {mode.title}
       </span>
 
@@ -43,9 +43,9 @@ export function ModeCard({ mode, number, href, record }: Props) {
         ) : (
           <span className="text-xs font-bold">{mode.tagline}</span>
         )}
-        <span className="flex items-center gap-2 text-[11px] font-bold">
-          <SegmentMeter value={mode.difficulty} label="Difficulté" tone={tone} />
+        <span className="flex flex-col gap-1 text-[11px] font-bold">
           Difficulté
+          <SegmentMeter value={mode.difficulty} label="Difficulté" tone={tone} />
         </span>
       </span>
     </Link>

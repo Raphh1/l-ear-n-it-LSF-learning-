@@ -12,6 +12,9 @@ export interface GameMode {
   recordUnit: string | null;
 }
 
+// Trait d'union conditionnel : césure possible de « Constructeur » sur les cartes étroites, invisible ailleurs
+const SHY = String.fromCharCode(0xad);
+
 export const GAME_MODES: GameMode[] = [
   { slug: 'defi', title: 'Défi du jour', tagline: '1 signe par jour', color: 'yellow', difficulty: 2, lessonType: null, recordUnit: null },
   { slug: 'srs', title: 'Révision SRS', tagline: 'Tes signes à revoir', color: 'green', difficulty: 2, lessonType: null, recordUnit: null },
@@ -21,7 +24,7 @@ export const GAME_MODES: GameMode[] = [
   { slug: 'memoire', title: 'Mémoire', tagline: 'Retrouve les paires', color: 'night', difficulty: 1, lessonType: 'signs', recordUnit: 'paires' },
   { slug: 'survie', title: 'Survie', tagline: 'Tiens contre le chrono', color: 'orange', difficulty: 3, lessonType: 'signs', recordUnit: 'signes' },
   { slug: 'revision', title: 'Révision', tagline: 'Tes erreurs passées', color: 'green', difficulty: 1, lessonType: 'signs', recordUnit: null },
-  { slug: 'constructeur', title: 'Constructeur', tagline: 'Assemble une phrase', color: 'blue', difficulty: 3, lessonType: 'phrases', recordUnit: '%' },
+  { slug: 'constructeur', title: `Cons${SHY}truc${SHY}teur`, tagline: 'Assemble une phrase', color: 'blue', difficulty: 3, lessonType: 'phrases', recordUnit: '%' },
 ];
 
 export function findMode(slug: string): GameMode | undefined {

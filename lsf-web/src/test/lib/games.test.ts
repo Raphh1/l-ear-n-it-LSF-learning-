@@ -9,6 +9,12 @@ describe('GAME_MODES', () => {
     expect(GAME_MODES.map(m => m.slug)).toEqual(['defi', 'srs', 'quiz', 'vitesse', 'inverse', 'memoire', 'survie', 'revision', 'constructeur']);
   });
 
+  it('only adds soft hyphens to the Constructeur title', () => {
+    const softHyphen = String.fromCharCode(0xad);
+    expect(findMode('constructeur')!.title.split(softHyphen).join('')).toBe('Constructeur');
+    expect(findMode('constructeur')!.title.split(softHyphen)).toHaveLength(3);
+  });
+
   it('finds a mode by slug', () => {
     expect(findMode('survie')?.difficulty).toBe(3);
     expect(findMode('nimporte')).toBeUndefined();

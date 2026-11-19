@@ -9,6 +9,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Étoiles par leçon, déblocage des leçons et disponibilité du boss dans l'API ; les jeux envoient leurs bonnes et mauvaises réponses (#7).
 - Accueil en menu principal : Continuer, Jouer, Défi du jour, Classement, avec aperçu ; version téléphone et visiteur (#8).
 - Modules et leçons au style angles coupés : étoiles, cadenas et boss (#9).
+- Page Jouer en cartes de modes avec record et difficulté ; choix du jeu depuis la page d'une leçon (#10).
 - Lancement local en une commande : `./start-local.sh` (base, API et front sur http://localhost:8000).
 
 ## [0.1.0] - 2026-11-12

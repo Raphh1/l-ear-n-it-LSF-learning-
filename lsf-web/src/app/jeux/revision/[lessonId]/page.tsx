@@ -2,17 +2,24 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { GameEnd, GameHeader, GameProgress } from '@/components/brand/Game';
-import { Loader } from '@/components/brand/Loader';
-import { SignMedia } from '@/components/signs/SignMedia';
-import { RefreshCw, Check, X, AlertCircle, ArrowRight } from 'lucide-react';
 import { lessonsApi } from '@/lib/api/lessons';
-import { revisionApi } from '@/lib/api/revision';
-import type { RevisionSign } from '@/lib/types';
 import { progressApi } from '@/lib/api/progress';
+import { revisionApi } from '@/lib/api/revision';
+import { accuracyPercent } from '@/lib/stars';
 import { useProgressStore } from '@/store/progressStore';
-import type { LessonDetail } from '@/lib/types';
+import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { AnswerFeedback } from '@/components/game/AnswerFeedback';
+import { ChoiceButton, type ChoiceState } from '@/components/game/ChoiceButton';
+import { GameEnd } from '@/components/game/GameEnd';
+import { GameHeader } from '@/components/game/GameHeader';
+import { GameLoader } from '@/components/game/GameLoader';
+import { GamePage } from '@/components/game/GamePage';
+import { GameProgress } from '@/components/game/GameProgress';
+import { SignFrame } from '@/components/game/SignFrame';
+import { useCombo } from '@/components/game/useCombo';
+import { SignMedia } from '@/components/signs/SignMedia';
+import type { LessonDetail, RevisionSign } from '@/lib/types';
 
 const XP_PER_CORRECT = 4;
 
@@ -31,9 +38,16 @@ function buildQuestion(target: RevisionSign, allSigns: RevisionSign[]): Question
   return { target, choices, correctId: target.id };
 }
 
+// Les signes arrivent déjà triés par taux d'erreur décroissant
 function generateQuestions(signs: RevisionSign[]): Question[] {
-  // Trie les signes par taux d'erreur décroissant (déjà fait côté serveur, mais on reshufle légèrement)
   return signs.map((sign) => buildQuestion(sign, signs));
+}
+
+function resultTitle(percent: number) {
+  if (percent === 100) return "Plus d'erreurs !";
+  if (percent >= 75) return 'Bien mieux !';
+  if (percent >= 50) return 'Continue !';
+  return 'Reviens-y demain !';
 }
 
 type Phase = 'playing' | 'result';
@@ -41,6 +55,7 @@ type Phase = 'playing' | 'result';
 export default function RevisionPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const router = useRouter();
+  const combo = useCombo();
 
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +65,7 @@ export default function RevisionPage() {
   const [score, setScore] = useState(0);
   const [phase, setPhase] = useState<Phase>('playing');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [xpTotalAfter, setXpTotalAfter] = useState<number | null>(null);
 
   const addXp = useProgressStore((s) => s.addXp);
   const attemptsRef = useRef<{ signId: string; isCorrect: boolean }[]>([]);
@@ -76,6 +92,7 @@ export default function RevisionPage() {
     setSelectedId(id);
     const isCorrect = id === questions[currentIndex].correctId;
     if (isCorrect) setScore((s) => s + 1);
+    combo.register(isCorrect);
     attemptsRef.current.push({ signId: questions[currentIndex].target.id, isCorrect });
   }
 
@@ -84,7 +101,7 @@ export default function RevisionPage() {
       const xp = score * XP_PER_CORRECT;
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       if (xp > 0) {
-        progressApi.awardXp(xp).catch(() => {});
+        progressApi.awardXp(xp).then((res) => setXpTotalAfter(res.newXpTotal)).catch(() => {});
         addXp(xp);
       }
       setPhase('result');
@@ -94,117 +111,103 @@ export default function RevisionPage() {
     }
   }
 
+  const { reset: resetCombo } = combo;
   const handleRestart = useCallback(() => {
     if (!questions.length) return;
-    const reshuffled = [...questions].sort(() => Math.random() - 0.5);
-    setQuestions(reshuffled);
+    setQuestions([...questions].sort(() => Math.random() - 0.5));
     setCurrentIndex(0);
     setScore(0);
     setPhase('playing');
     setSelectedId(null);
+    setXpTotalAfter(null);
+    resetCombo();
     attemptsRef.current = [];
-  }, [questions]);
+  }, [questions, resetCombo]);
 
-  if (isLoading) return <Loader label="Recherche de tes erreurs..." />;
+  if (isLoading) return <GameLoader label="Recherche de tes erreurs..." />;
 
   if (!lesson) return null;
 
-  // ─── Pas encore de données d'erreurs ──────────────────────────────────────────
   if (hasNoData) {
     return (
-      <div className="px-6 py-14">
-        <div className="mx-auto max-w-xl">
-          <GameEnd
-            icon={AlertCircle}
-            color="bg-mint"
-            title="Pas encore d'erreurs !"
-            subtitle="Joue d'abord d'autres modes sur cette leçon. La révision affichera les signes sur lesquels tu t'es trompé."
-          >
-            <Link href="/jeux/revision" className="btn btn-ink flex-1">Changer de leçon</Link>
-          </GameEnd>
+      <GamePage>
+        <div className="flex flex-col items-center gap-5 py-10 text-center">
+          <ArcadeTitle as="h1" size="lg">Pas encore d&apos;erreurs !</ArcadeTitle>
+          <p className="max-w-md text-lg">
+            Joue d&apos;abord d&apos;autres modes sur cette leçon. La révision affichera les signes sur lesquels tu t&apos;es trompé.
+          </p>
+          <SkewButton href="/jeux/revision">Changer de leçon</SkewButton>
         </div>
-      </div>
+      </GamePage>
     );
   }
 
-  // ─── Résultats ────────────────────────────────────────────────────────────────
   if (phase === 'result') {
-    const percent = Math.round((score / questions.length) * 100);
-    const feedback =
-      percent === 100 ? 'Plus d\'erreurs !' :
-      percent >= 75   ? 'Bien mieux !' :
-      percent >= 50   ? 'Continue !' :
-                        'Reviens y demain !';
-
+    const percent = accuracyPercent(score, questions.length);
     return (
-      <div className="px-6 py-14">
-        <div className="mx-auto max-w-xl">
-          <GameEnd
-            title={feedback}
-            color="bg-mint"
-            subtitle={<span className="font-display text-7xl font-extrabold">{score}<span className="text-4xl text-ink/50">/{questions.length}</span></span>}
-            xp={score * XP_PER_CORRECT}
-            extra={<span className="sticker bg-white text-sm">{percent}% de bonnes réponses</span>}
-          >
-            <button onClick={handleRestart} className="btn flex-1"><RefreshCw className="h-5 w-5" /> Recommencer</button>
-            <Link href="/jeux/revision" className="btn btn-ink flex-1">Changer de leçon</Link>
-          </GameEnd>
-        </div>
-      </div>
+      <GamePage>
+        <GameEnd
+          title={resultTitle(percent)}
+          score={score}
+          scoreSuffix={`/ ${questions.length}`}
+          scoreLabel={`${percent} % de bonnes réponses`}
+          xpEarned={score * XP_PER_CORRECT}
+          xpTotalAfter={xpTotalAfter}
+          bestCombo={combo.best}
+          onReplay={handleRestart}
+          continueHref="/jeux/revision"
+          continueLabel="Changer de leçon"
+        />
+      </GamePage>
     );
   }
 
-  // ─── Jeu ──────────────────────────────────────────────────────────────────────
   const q = questions[currentIndex];
   const isAnswered = selectedId !== null;
+  const pastErrors = q.target.wrongCount;
 
-  function choiceClass(id: string): string {
-    const base = 'choice w-full justify-start text-left';
-    if (!isAnswered) return base;
-    if (id === q.correctId) return `${base} choice-correct`;
-    if (id === selectedId) return `${base} choice-wrong`;
-    return `${base} choice-dim`;
+  function stateOf(id: string): ChoiceState {
+    if (!isAnswered) return 'idle';
+    if (id === q.correctId) return 'correct';
+    return id === selectedId ? 'wrong' : 'dim';
   }
 
   return (
-    <div className="px-6 py-10">
-      <div className="mx-auto flex max-w-xl flex-col gap-6">
-        <GameHeader backHref="/jeux/revision" backLabel="Retour" title="Révision" color="bg-mint" right={<span>{currentIndex + 1}/{questions.length}</span>} />
+    <GamePage>
+      <GameHeader
+        backHref="/jeux/revision"
+        title="Révision"
+        color="green"
+        right={<span>{currentIndex + 1} / {questions.length}</span>}
+        combo={combo.multiplier}
+      />
 
-        <div className="flex flex-col gap-2">
-          <div className="flex justify-between font-bold">
-            <span className="truncate">{lesson.title}</span>
-            <span className="sticker shrink-0 bg-tomato">
-              {q.target.wrongCount} erreur{q.target.wrongCount > 1 ? 's' : ''} passée{q.target.wrongCount > 1 ? 's' : ''}
-            </span>
-          </div>
-          <GameProgress value={((currentIndex + 1) / questions.length) * 100} color="bg-mint" />
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between gap-3 text-sm font-bold">
+          <span className="truncate">{lesson.title}</span>
+          <span className="shrink-0">{pastErrors} erreur{pastErrors > 1 ? 's' : ''} passée{pastErrors > 1 ? 's' : ''}</span>
         </div>
-
-        <div key={q.target.id} className="video-frame mx-auto aspect-square w-full max-w-72">
-          <SignMedia sign={q.target as any} />
-        </div>
-
-        <div className="flex flex-col gap-3">
-          {q.choices.map((sign) => (
-            <button key={sign.id} onClick={() => handleSelect(sign.id)} className={choiceClass(sign.id)} disabled={isAnswered}>
-              {sign.word}
-            </button>
-          ))}
-        </div>
-
-        {isAnswered && (
-          <div className={`panel flex flex-col items-center gap-4 p-5 sm:flex-row sm:justify-between ${selectedId === q.correctId ? 'bg-mint' : 'bg-tomato'}`}>
-            <p className="flex items-center gap-2 font-display text-xl font-extrabold">
-              {selectedId === q.correctId ? <Check className="h-6 w-6" strokeWidth={3} /> : <X className="h-6 w-6" strokeWidth={3} />}
-              {selectedId === q.correctId ? 'Bonne réponse !' : `C'était : ${q.target.word}`}
-            </p>
-            <button onClick={handleNext} className="btn btn-ink">
-              {currentIndex + 1 === questions.length ? 'Voir les résultats' : 'Signe suivant'} <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-        )}
+        <GameProgress value={((currentIndex + 1) / questions.length) * 100} />
       </div>
-    </div>
+
+      <SignFrame key={q.target.id} className="max-w-72">
+        <SignMedia sign={q.target} />
+      </SignFrame>
+
+      <div className="flex flex-col gap-3">
+        {q.choices.map((sign) => (
+          <ChoiceButton key={sign.id} state={stateOf(sign.id)} onClick={() => handleSelect(sign.id)}>{sign.word}</ChoiceButton>
+        ))}
+      </div>
+
+      {isAnswered && (
+        <AnswerFeedback
+          isCorrect={selectedId === q.correctId}
+          correctAnswer={q.target.word}
+          isLast={currentIndex + 1 === questions.length}
+          onNext={handleNext}
+        />
+      )}
+    </GamePage>
   );
 }

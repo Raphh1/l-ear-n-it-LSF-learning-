@@ -73,7 +73,7 @@ export default function InversePage() {
       progressApi.completeLesson(lessonId, finalScore, questions.length)
         .then(setCompletion)
         .catch(() => {});
-      scoresApi.submit('inverse', lessonId, pct).catch(() => {});
+      scoresApi.submit('inverse', lessonId, pct, { correctCount: finalScore, wrongCount: questions.length - finalScore }).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       setPhase('result');
     } else {

@@ -234,7 +234,7 @@ export default function ConstructeurPage() {
       progressApi.completeLesson(lessonId, finalScore, lesson.phrases.length)
         .then(setCompletion)
         .catch(() => {});
-      scoresApi.submit('constructeur', lessonId, pct).catch(() => {});
+      scoresApi.submit('constructeur', lessonId, pct, { correctCount: finalScore, wrongCount: lesson.phrases.length - finalScore }).catch(() => {});
       setPhase('result');
     } else {
       setCurrentIndex((i) => i + 1);

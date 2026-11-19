@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 ### Ajouté
 - Nouveau socle visuel « angles coupés » : polices Barlow, en-tête et barre de joueur, transition entre les pages (#6).
+- Étoiles par leçon, déblocage des leçons et disponibilité du boss dans l'API ; les jeux envoient leurs bonnes et mauvaises réponses (#7).
 - Lancement local en une commande : `./start-local.sh` (base, API et front sur http://localhost:8000).
 
 ## [0.1.0] - 2026-11-12

@@ -43,6 +43,14 @@ public class ScoreController(ScoreService scoreService, DailyQuestService questS
         return Ok(new { best });
     }
 
+    [HttpGet("me/records")]
+    [Authorize]
+    public async Task<IActionResult> GetMyRecords([FromQuery] Guid? lessonId = null)
+    {
+        var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        return Ok(await scoreService.GetUserRecordsAsync(userId, lessonId));
+    }
+
     [HttpGet("me/history")]
     [Authorize]
     public async Task<IActionResult> GetMyHistory([FromQuery] int page = 1, [FromQuery] int pageSize = 20)

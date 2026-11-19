@@ -95,4 +95,16 @@ public class ScoreService(AppDbContext db, BadgeService badgeService)
             .Select(gs => (int?)gs.Score)
             .MaxAsync();
     }
+
+    public async Task<List<GameRecordDto>> GetUserRecordsAsync(Guid userId, Guid? lessonId = null)
+    {
+        var records = await db.GameScores
+            .Where(gs => gs.UserId == userId && (lessonId == null || gs.LessonId == lessonId))
+            .GroupBy(gs => gs.GameType)
+            .Select(g => new { GameType = g.Key, Best = g.Max(gs => gs.Score) })
+            .OrderBy(r => r.GameType)
+            .ToListAsync();
+
+        return records.Select(r => new GameRecordDto(r.GameType, r.Best)).ToList();
+    }
 }

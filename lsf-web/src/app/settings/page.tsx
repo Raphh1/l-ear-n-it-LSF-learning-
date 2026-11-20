@@ -7,7 +7,7 @@ import { ArcadeBackLink } from '@/components/arcade/ArcadeBackLink';
 import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
 import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
 import { CutBlock } from '@/components/arcade/CutBlock';
-import { slantRight, type ArcadeColor } from '@/components/arcade/palette';
+import { insetFocus, slantRight, type ArcadeColor } from '@/components/arcade/palette';
 import { cn } from '@/lib/utils';
 
 function Row({ icon, color, title, description, danger }: {
@@ -29,7 +29,7 @@ function Row({ icon, color, title, description, danger }: {
   );
 }
 
-const rowClass = cn('group flex w-full items-center gap-4 bg-chalk py-4 pl-4 pr-8 hover:bg-night/10', slantRight);
+const rowClass = cn('group flex w-full items-center gap-4 bg-chalk py-4 pl-4 pr-8 hover:bg-night/10', slantRight, insetFocus);
 
 export default function SettingsPage() {
   const handleExportData = async () => {

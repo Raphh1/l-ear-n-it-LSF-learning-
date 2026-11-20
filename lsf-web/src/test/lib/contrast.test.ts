@@ -24,3 +24,19 @@ describe('palette', () => {
     }
   });
 });
+
+describe('pairs added by the redesign', () => {
+  it('yellow text on night is readable (menu option and memory card)', () => {
+    expect(contrastRatio(PALETTE.yellow, PALETTE.night)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  // WCAG 1.4.11 : 3:1 pour les éléments graphiques porteurs d'information
+  it.each([
+    ['green gauge on night', PALETTE.green, PALETTE.night],
+    ['magenta hearts on white', PALETTE.magenta, '#FFFFFF'],
+    ['night segments on white', PALETTE.night, '#FFFFFF'],
+    ['night segments on chalk', PALETTE.night, PALETTE.chalk],
+  ])('%s reaches 3:1', (_, fill, background) => {
+    expect(contrastRatio(fill, background)).toBeGreaterThanOrEqual(3);
+  });
+});

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { GameMode } from '@/lib/games';
 import { SegmentMeter } from '@/components/arcade/SegmentMeter';
-import { TEXT_ON, surfaceClass } from '@/components/arcade/palette';
+import { TEXT_ON, insetFocus, surfaceClass } from '@/components/arcade/palette';
 
 interface Props {
   mode: GameMode;
@@ -21,9 +21,9 @@ export function ModeCard({ mode, number, href, record }: Props) {
       href={href}
       className={cn(
         'cut relative flex h-full flex-col justify-between overflow-hidden p-4 [--cut:22px] xl:p-3',
-        'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night',
+        insetFocus,
         surfaceClass[mode.color],
-        onNight && 'text-yellow',
+        onNight && 'text-yellow focus-visible:outline-yellow',
       )}
     >
       <span aria-hidden="true" className="absolute right-3 top-0 font-title text-6xl font-extrabold italic leading-none opacity-20">

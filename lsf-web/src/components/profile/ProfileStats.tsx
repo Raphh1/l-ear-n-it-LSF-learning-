@@ -37,7 +37,7 @@ export function ProfileStats({
 
       <Link
         href="/favorites"
-        className="cut flex flex-col gap-3 bg-magenta p-5 text-white transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        className="cut flex flex-col gap-3 bg-magenta p-5 text-white focus-visible:outline-3 focus-visible:outline-offset-[-6px] focus-visible:outline-night transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       >
         <Heart className="h-6 w-6 fill-white" strokeWidth={2.5} aria-hidden="true" />
         <span className="mt-auto flex flex-col">

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Lock, Skull } from 'lucide-react';
 import type { ModuleProgress } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { slantRight, surfaceClass } from '@/components/arcade/palette';
+import { insetFocus, slantRight, surfaceClass } from '@/components/arcade/palette';
 
 interface Props {
   progress: ModuleProgress | null | undefined;
@@ -35,7 +35,7 @@ export function BossRow(props: Props) {
     </>
   );
 
-  const rowClass = cn('flex items-center gap-4 py-4 pl-4 pr-8', slantRight, surfaceClass.magenta);
+  const rowClass = cn('flex items-center gap-4 py-4 pl-4 pr-8', slantRight, insetFocus, surfaceClass.magenta);
 
   if (props.href && !locked) {
     return <Link href={props.href} className={rowClass}>{content}</Link>;

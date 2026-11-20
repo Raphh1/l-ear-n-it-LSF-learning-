@@ -8,7 +8,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 let hasMounted = false;
 
 const band = 'absolute -top-[10%] -bottom-[10%] -left-[30%] w-[160%]';
-const transition = { duration: 0.45, ease: [0.7, 0, 0.3, 1] as const };
+const transition = { duration: 0.9, ease: [0.7, 0, 0.3, 1] as const };
 
 // L'App Router n'anime pas la page qui part : on joue la seconde moitié du volet,
 // la nouvelle page monte couverte puis se découvre. Rien au premier affichage.
@@ -30,7 +30,7 @@ export function PageWipe() {
         style={{ skewX: -18 }}
         initial={{ x: '0%' }}
         animate={{ x: '140%' }}
-        transition={{ ...transition, delay: 0.08 }}
+        transition={{ ...transition, delay: 0.15 }}
         onAnimationComplete={() => setDone(true)}
       />
       <motion.div

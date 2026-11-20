@@ -45,6 +45,8 @@ public class BadgeService(AppDbContext db)
             .Select(gs => (int?)gs.Score)
             .MaxAsync() ?? 0;
 
+        var hasBossVictory = await db.UserBossVictories.AnyAsync(v => v.UserId == userId);
+
         var hasPerfect = await db.GameScores
             .AnyAsync(gs => gs.UserId == userId
                 && (gs.GameType == "quiz" || gs.GameType == "inverse")
@@ -64,6 +66,7 @@ public class BadgeService(AppDbContext db)
                 "survie_10"       => bestSurvie >= 10,
                 "survie_20"       => bestSurvie >= 20,
                 "quiz_parfait"    => hasPerfect,
+                "boss_premier"    => hasBossVictory,
                 _                 => false,
             };
 

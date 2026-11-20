@@ -203,4 +203,26 @@ public class BadgeServiceTests
 
         Assert.Single(await db.UserBadges.ToListAsync());
     }
+
+    [Fact]
+    public async Task AwardEligibleBadges_BossVictory_GivesBossBadge()
+    {
+        var (svc, db, userId) = Setup("boss_premier");
+        db.UserBossVictories.Add(new UserBossVictory { UserId = userId, ModuleId = 1 });
+        await db.SaveChangesAsync();
+
+        await svc.AwardEligibleBadgesAsync(userId);
+
+        Assert.True(await db.UserBadges.AnyAsync(ub => ub.UserId == userId));
+    }
+
+    [Fact]
+    public async Task AwardEligibleBadges_NoBossVictory_NoBossBadge()
+    {
+        var (svc, db, userId) = Setup("boss_premier");
+
+        await svc.AwardEligibleBadgesAsync(userId);
+
+        Assert.False(await db.UserBadges.AnyAsync(ub => ub.UserId == userId));
+    }
 }

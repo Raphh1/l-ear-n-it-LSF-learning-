@@ -556,6 +556,24 @@ namespace LsfApi.Data.Migrations
                     b.ToTable("UserBadges");
                 });
 
+            modelBuilder.Entity("LsfApi.Domain.UserBossVictory", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("ModuleId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("WonAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("UserId", "ModuleId");
+
+                    b.HasIndex("ModuleId");
+
+                    b.ToTable("UserBossVictories");
+                });
+
             modelBuilder.Entity("LsfApi.Domain.UserDailyAttempt", b =>
                 {
                     b.Property<Guid>("UserId")
@@ -901,6 +919,25 @@ namespace LsfApi.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Badge");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("LsfApi.Domain.UserBossVictory", b =>
+                {
+                    b.HasOne("LsfApi.Domain.Module", "Module")
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LsfApi.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Module");
 
                     b.Navigation("User");
                 });

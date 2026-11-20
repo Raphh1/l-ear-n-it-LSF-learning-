@@ -2,9 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { TriangleAlert } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { api } from '@/lib/api';
+import { ArcadeField } from '@/components/arcade/ArcadeField';
+import { FormMessage } from '@/components/arcade/FormMessage';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { AccountShell } from '@/components/auth/AccountShell';
 
 interface DeleteResponse {
   success: boolean;
@@ -60,81 +63,49 @@ export default function DeleteAccountPage() {
 
   if (!user) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4">
-        <p className="panel p-6 font-bold">Veuillez vous connecter d&apos;abord.</p>
+      <div className="flex flex-1 items-center justify-center px-4 py-12">
+        <p className="bg-chalk p-6 font-bold">Connecte-toi d&apos;abord pour gérer ton compte.</p>
       </div>
     );
   }
 
+  if (success) {
+    return (
+      <AccountShell kicker="Compris" kickerColor="green" title="Compte supprimé" intro="Redirection en cours..." >
+        <span className="sr-only">Ton compte a été supprimé.</span>
+      </AccountShell>
+    );
+  }
+
+  if (step === 'confirm') {
+    return (
+      <AccountShell kicker="Action définitive" kickerColor="orange" title="Supprimer le compte">
+        <p className="text-lg">
+          Cette action est <strong>définitive</strong>. Tu perdras l&apos;accès à tous tes progrès et données.
+        </p>
+        <FormMessage tone="info">Tu peux exporter tes données avant la suppression.</FormMessage>
+        <div className="flex flex-col gap-3">
+          <SkewButton onClick={() => setStep('password')} className="w-full bg-orange text-night">Je confirme, continuer</SkewButton>
+          <SkewButton onClick={() => router.back()} className="w-full bg-white text-night">Annuler</SkewButton>
+        </div>
+      </AccountShell>
+    );
+  }
+
   return (
-    <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
-      <div className="panel w-full max-w-md p-8">
-        {step === 'confirm' && !success && (
-          <div className="flex flex-col gap-5">
-            <span className="flex h-14 w-14 -rotate-3 items-center justify-center border-[3px] border-ink bg-tomato shadow-hard-sm">
-              <TriangleAlert className="h-7 w-7" strokeWidth={2.5} />
-            </span>
-            <h1 className="text-4xl font-extrabold">Supprimer le compte</h1>
-            <p className="text-lg text-ink/80">
-              Cette action est <strong>définitive</strong>. Tu perdras l&apos;accès à tous tes progrès et données.
-            </p>
-            <div className="notice bg-sun">
-              Tu peux exporter tes données avant la suppression.
-            </div>
-            <div className="flex flex-col gap-3">
-              <button onClick={() => setStep('password')} className="btn btn-tomato w-full">
-                Je confirme, continuer
-              </button>
-              <button onClick={() => router.back()} className="btn w-full">
-                Annuler
-              </button>
-            </div>
-          </div>
-        )}
-
-        {step === 'password' && !success && (
-          <div className="flex flex-col gap-5">
-            <h1 className="text-3xl font-extrabold">Confirmer la suppression</h1>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="password" className="field-label">Entre ton mot de passe</label>
-              <input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="field"
-              />
-            </div>
-            <label className="flex cursor-pointer items-center gap-3 font-bold">
-              <input
-                type="checkbox"
-                checked={exportData}
-                onChange={(e) => setExportData(e.target.checked)}
-                className="h-5 w-5 accent-ink"
-              />
-              Exporter mes données avant suppression
-            </label>
-            {error && <div className="notice notice-error">{error}</div>}
-            <div className="flex flex-col gap-3">
-              <button onClick={handleDeleteAccount} disabled={loading || !password} className="btn btn-tomato w-full">
-                {loading ? 'Suppression en cours...' : 'Supprimer mon compte'}
-              </button>
-              <button onClick={() => setStep('confirm')} disabled={loading} className="btn w-full">
-                Retour
-              </button>
-            </div>
-          </div>
-        )}
-
-        {success && (
-          <div className="flex flex-col items-center gap-3 text-center">
-            <span className="sticker rotate-2 bg-mint">Compris</span>
-            <h2 className="text-3xl font-extrabold">Compte supprimé</h2>
-            <p className="text-ink/75">Redirection en cours...</p>
-          </div>
-        )}
+    <AccountShell kicker="Action définitive" kickerColor="orange" title="Confirmer la suppression">
+      <ArcadeField id="password" label="Entre ton mot de passe" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" className="bg-white" />
+      <label className="flex cursor-pointer items-center gap-3 font-bold">
+        <input type="checkbox" checked={exportData} onChange={(e) => setExportData(e.target.checked)} className="h-5 w-5 accent-night" />
+        Exporter mes données avant suppression
+      </label>
+      {error && <FormMessage tone="error">{error}</FormMessage>}
+      <div className="flex flex-col gap-3">
+        <SkewButton onClick={handleDeleteAccount} disabled={loading || !password} className="w-full bg-orange text-night">
+          {loading ? 'Suppression en cours...' : 'Supprimer définitivement'}
+        </SkewButton>
+        <SkewButton onClick={() => setStep('confirm')} disabled={loading} className="w-full bg-white text-night">Retour</SkewButton>
       </div>
-    </div>
+    </AccountShell>
   );
 }

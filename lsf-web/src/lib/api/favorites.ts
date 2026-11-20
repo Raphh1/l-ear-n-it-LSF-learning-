@@ -1,4 +1,4 @@
-import { api } from '@/lib/api';
+import { api, ApiError } from '@/lib/api';
 import { signsApi } from '@/lib/api/signs';
 import type { SignSummary } from '@/lib/types';
 
@@ -13,7 +13,7 @@ export interface FavoritesFetchResult {
 }
 
 function isNotFoundError(error: unknown): boolean {
-  return error instanceof Error && /404/.test(error.message);
+  return error instanceof ApiError && error.status === 404;
 }
 
 export const favoritesApi = {

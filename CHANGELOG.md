@@ -13,6 +13,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Jeux : nouvelle coquille, réponses animées, combos ×2 et ×3, écran de fin animé avec étoiles et barre d'XP ; la fin de partie n'annonce plus d'XP quand la leçon les a déjà rapportés (#11).
 - Boss de module jouable : tous les signes du module, 3 vies, badge Tombeur de boss et 50 XP à la première victoire (#12).
 - Toutes les autres pages au style angles coupés : dictionnaire, favoris, profil, classement, paramètres, connexion, hors ligne ; messages d'erreur lisibles (#13).
+- Nettoyage : ancien style supprimé, /quiz redirigé vers /jeux/quiz, contour de focus visible sur les blocs découpés, vérification d'accessibilité (docs/accessibilite-refonte.md) (#14).
 - Lancement local en une commande : `./start-local.sh` (base, API et front sur http://localhost:8000).
 
 ## [0.1.0] - 2026-11-12

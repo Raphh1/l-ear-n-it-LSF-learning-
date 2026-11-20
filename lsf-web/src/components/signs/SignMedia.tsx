@@ -53,7 +53,7 @@ export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: Sign
   }, [isPlaying, videoSrc]);
 
   return (
-    <div className={`relative aspect-square w-full overflow-hidden ${videoSrc ? 'bg-white' : 'bg-chalk'} ${isPlaying ? '' : 'opacity-60'}`}>
+    <div className={`relative aspect-square w-full overflow-hidden bg-white ${isPlaying ? '' : 'opacity-60'}`}>
       {videoSrc ? (
         <video
           ref={videoRef}

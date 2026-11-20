@@ -6,7 +6,7 @@ export const ArcadeInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTML
     <input
       ref={ref}
       className={cn(
-        'w-full border-b-[3px] border-night bg-chalk px-4 py-3 text-night placeholder:text-night/50',
+        'w-full border-b-[3px] border-night bg-white px-4 py-3 text-night placeholder:text-night/50',
         'focus-visible:outline-3 focus-visible:outline-offset-0 focus-visible:outline-orange',
         className,
       )}

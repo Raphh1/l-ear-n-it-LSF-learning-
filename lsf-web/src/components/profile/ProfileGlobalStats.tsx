@@ -59,7 +59,7 @@ export function ProfileGlobalStats({ stats, isLoading }: { stats: GlobalStats | 
   if (!stats || stats.totalSignsPracticed === 0) {
     return (
       <ProfileSection title="Statistiques">
-        <div className="bg-chalk p-6 text-center">
+        <div className="bg-white p-6 text-center">
           <p className="font-bold">Aucune pratique enregistrée pour l&apos;instant.</p>
           <p className="mt-1 text-night/75">Lance-toi dans un jeu ou une leçon pour voir tes statistiques ici.</p>
         </div>
@@ -79,10 +79,10 @@ export function ProfileGlobalStats({ stats, isLoading }: { stats: GlobalStats | 
         <StatCard icon={<X className={iconClass} strokeWidth={3} aria-hidden="true" />} label="Erreurs" value={stats.totalWrong} color="orange" />
       </div>
 
-      <div className="flex flex-col gap-4 bg-chalk p-5">
+      <div className="flex flex-col gap-4 bg-white p-5">
         <p className="text-sm font-bold uppercase tracking-widest">Réussite globale</p>
         <div className="flex items-center gap-3">
-          <div className="flex-1 bg-white">
+          <div className="flex-1 bg-chalk">
             <GameProgress value={stats.successRate} label="Réussite globale" />
           </div>
           <span className="w-16 text-right font-title text-xl font-extrabold italic">{stats.successRate} %</span>

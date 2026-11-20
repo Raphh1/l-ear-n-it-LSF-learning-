@@ -16,7 +16,7 @@ export function ChoiceButton({ state, children, className, disabled, ...rest }: 
       {...rest}
       disabled={disabled || state !== 'idle'}
       className={cn(
-        'relative flex min-h-14 items-center justify-center overflow-hidden bg-chalk px-4 py-3 text-center text-lg font-bold text-night',
+        'relative flex min-h-14 items-center justify-center overflow-hidden bg-white px-4 py-3 text-center text-lg font-bold text-night',
         'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night',
         state === 'idle' && 'hover:bg-night hover:text-white',
         state === 'wrong' && 'answer-shake bg-orange',

@@ -22,7 +22,7 @@ function MeaningItem({ meaning, index }: { meaning: SignMeaning; index: number }
   const [selected, setSelected] = useState<PlayableVideo>(videos[0]);
 
   return (
-    <div className="bg-chalk">
+    <div className="bg-white">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}

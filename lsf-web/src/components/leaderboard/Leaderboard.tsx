@@ -46,7 +46,7 @@ export function Leaderboard({ game, lessonId, unit = 'points' }: LeaderboardProp
       </h2>
       <ol className="flex flex-col gap-1.5">
         {entries.map((entry, i) => (
-          <li key={i} className="flex items-center justify-between gap-3 bg-chalk px-3 py-2">
+          <li key={i} className="flex items-center justify-between gap-3 bg-white px-3 py-2">
             <span className="flex min-w-0 items-center gap-3">
               <CutBlock as="span" color={RANK_COLORS[i] ?? 'night'} cut="sm" className="flex h-7 w-7 shrink-0 items-center justify-center font-title text-sm font-extrabold">
                 {i + 1}

@@ -14,7 +14,7 @@ export function BadgesGrid({ badges }: { badges: BadgeDto[] }) {
           <li
             key={badge.slug}
             title={badge.description}
-            className={cn('cut flex flex-col items-center gap-2 p-4 text-center', badge.earned ? 'bg-yellow' : 'bg-chalk')}
+            className={cn('cut flex flex-col items-center gap-2 p-4 text-center', badge.earned ? 'bg-yellow' : 'bg-white')}
           >
             <span aria-hidden="true" className={cn('text-4xl', !badge.earned && 'opacity-30 grayscale')}>{badge.icon}</span>
             <span className="font-title font-extrabold uppercase italic leading-tight">{badge.title}</span>

@@ -55,7 +55,7 @@ export function QuizQuestion({ question, isLast, onAnswer, onNext }: Props) {
             <div className="absolute bottom-0 left-0 right-0 h-[34.5%] bg-white" />
           </div>
         ) : (
-          <div className="flex aspect-square items-center justify-center bg-chalk">
+          <div className="flex aspect-square items-center justify-center bg-white">
             <Hand className="h-20 w-20 text-night/25" aria-hidden="true" />
           </div>
         )}

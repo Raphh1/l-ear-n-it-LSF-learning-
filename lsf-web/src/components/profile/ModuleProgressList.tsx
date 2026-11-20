@@ -27,27 +27,27 @@ export function ModuleProgressList({ moduleProgress, totalModules, modulesStarte
           {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-20" />)}
         </div>
       ) : moduleProgress.length === 0 ? (
-        <p className="bg-chalk p-6 text-center font-bold">Aucun module disponible.</p>
+        <p className="bg-white p-6 text-center font-bold">Aucun module disponible.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {moduleProgress.map((item) => {
             const done = item.percent === 100;
             return (
               <li key={item.module.id}>
-                <Link href={`/modules/${item.module.id}`} className={cn('group flex items-center gap-4 p-4', done ? 'bg-green' : 'bg-chalk hover:bg-night/10')}>
+                <Link href={`/modules/${item.module.id}`} className={cn('group flex items-center gap-4 p-4', done ? 'bg-green' : 'bg-white hover:bg-night/10')}>
                   <span className="flex min-w-0 flex-1 flex-col gap-2">
                     <span className="flex items-center justify-between gap-2">
                       <span className="truncate font-title text-lg font-extrabold uppercase italic">{item.module.title}</span>
                       <SegmentMeter value={item.module.level} label="Niveau du module" />
                     </span>
                     <span className="flex items-center gap-3">
-                      <span className="flex-1 bg-white">
+                      <span className="flex-1 bg-chalk">
                         <GameProgress value={item.percent} label={`Leçons terminées dans ${item.module.title}`} />
                       </span>
                       <span className="shrink-0 font-bold tabular-nums">{item.completedLessons}/{item.totalLessons}</span>
                     </span>
                   </span>
-                  {done && <span className="shrink-0 bg-white px-2 py-0.5 text-sm font-bold">Terminé</span>}
+                  {done && <span className="shrink-0 bg-chalk px-2 py-0.5 text-sm font-bold">Terminé</span>}
                   <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={2.5} aria-hidden="true" />
                 </Link>
               </li>

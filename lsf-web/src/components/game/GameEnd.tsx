@@ -93,7 +93,7 @@ export function GameEnd({
       {extra}
 
       <div className="flex flex-wrap justify-center gap-4">
-        <SkewButton onClick={onReplay} className="bg-chalk text-night">
+        <SkewButton onClick={onReplay} className="bg-white text-night">
           <RefreshCw className="h-5 w-5" aria-hidden="true" /> Rejouer
         </SkewButton>
         <SkewButton href={continueHref}>{continueLabel}</SkewButton>

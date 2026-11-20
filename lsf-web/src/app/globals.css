@@ -69,6 +69,11 @@
   clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, 0 100%);
 }
 
+/* Fond de page : rayures très légères pour casser le blanc sans gêner la lecture */
+@utility stripes {
+  background-image: repeating-linear-gradient(-45deg, rgb(18 18 18 / 0.045) 0 2px, transparent 2px 14px);
+}
+
 /* Réponses de jeu (lot 6) : la bonne réponse se remplit en biais, la mauvaise tremble */
 @keyframes answer-fill {
   from { clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); }
@@ -171,7 +176,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-white text-night font-text;
+    @apply bg-chalk text-night font-text;
   }
   html {
     @apply font-text;

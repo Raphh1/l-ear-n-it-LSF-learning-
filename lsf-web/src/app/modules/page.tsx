@@ -76,7 +76,7 @@ export default function ModulesPage() {
               className="py-4 pl-12 pr-12 text-lg"
             />
             {search && (
-              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white" aria-label="Effacer la recherche">
+              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-chalk" aria-label="Effacer la recherche">
                 <X className="h-5 w-5" />
               </button>
             )}
@@ -116,7 +116,7 @@ export default function ModulesPage() {
             {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-52" />)}
           </div>
         ) : modules.length === 0 ? (
-          <p className="bg-chalk py-20 text-center font-bold">Aucun module disponible pour l&apos;instant.</p>
+          <p className="bg-white py-20 text-center font-bold">Aucun module disponible pour l&apos;instant.</p>
         ) : (
           <div className="flex flex-col gap-14">
             {levels.map(l => {

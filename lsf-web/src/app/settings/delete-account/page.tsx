@@ -64,7 +64,7 @@ export default function DeleteAccountPage() {
   if (!user) {
     return (
       <div className="flex flex-1 items-center justify-center px-4 py-12">
-        <p className="bg-chalk p-6 font-bold">Connecte-toi d&apos;abord pour gérer ton compte.</p>
+        <p className="bg-white p-6 font-bold">Connecte-toi d&apos;abord pour gérer ton compte.</p>
       </div>
     );
   }

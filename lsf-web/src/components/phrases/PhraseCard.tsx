@@ -9,7 +9,7 @@ import { SignFrame } from '@/components/game/SignFrame';
 import { SignMedia } from '@/components/signs/SignMedia';
 import type { Phrase } from '@/lib/types';
 
-const GLOSS_COLORS: ArcadeColor[] = ['yellow', 'chalk', 'orange', 'green'];
+const GLOSS_COLORS: ArcadeColor[] = ['yellow', 'white', 'orange', 'green'];
 
 // Recréée à chaque phrase (key) : la lecture repart du premier signe
 export function PhraseCard({ phrase }: { phrase: Phrase }) {
@@ -28,7 +28,7 @@ export function PhraseCard({ phrase }: { phrase: Phrase }) {
 
   return (
     <div className="flex flex-col gap-7">
-      <CutBlock color="chalk" className="px-6 py-5">
+      <CutBlock color="white" className="px-6 py-5">
         <p className="mb-2 text-sm font-bold uppercase tracking-widest">En français</p>
         <p className="font-title text-3xl font-extrabold italic leading-tight">« {phrase.textFr} »</p>
       </CutBlock>
@@ -67,7 +67,7 @@ export function PhraseCard({ phrase }: { phrase: Phrase }) {
               <li key={sign.id} className="flex flex-col gap-2" aria-current={isActive ? 'step' : undefined}>
                 <div className={cn('relative overflow-hidden border-2', isActive ? 'border-night' : 'border-night/20')}>
                   <SignMedia sign={sign} isPlaying={isActive} loop={false} onEnded={isActive ? playNextSign : undefined} />
-                  <CutBlock as="span" color={isActive ? 'yellow' : 'chalk'} cut="sm" className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center font-title text-sm font-extrabold">
+                  <CutBlock as="span" color={isActive ? 'yellow' : 'white'} cut="sm" className="absolute left-2 top-2 flex h-7 w-7 items-center justify-center font-title text-sm font-extrabold">
                     {i + 1}
                   </CutBlock>
                 </div>

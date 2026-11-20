@@ -15,7 +15,7 @@ export function GameProgress({ value, label = 'Progression de la partie', onDark
       aria-valuenow={percent}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`h-2.5 w-full ${onDark ? 'bg-white/20' : 'bg-chalk'}`}
+      className={`h-2.5 w-full ${onDark ? 'bg-white/20' : 'bg-white'}`}
     >
       <div
         className={`h-full transition-[width] duration-300 motion-reduce:transition-none ${onDark ? 'bg-green' : 'bg-night'}`}

@@ -135,7 +135,7 @@ export default function DefiPage() {
       </div>
 
       {challenge.alreadyPlayed && (
-        <p className="flex items-center gap-2 bg-chalk px-4 py-3 font-bold">
+        <p className="flex items-center gap-2 bg-white px-4 py-3 font-bold">
           <Lock className="h-5 w-5 shrink-0" aria-hidden="true" /> Tu as déjà joué aujourd&apos;hui. Reviens demain !
         </p>
       )}

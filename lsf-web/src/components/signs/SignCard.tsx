@@ -42,11 +42,11 @@ export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: s
 
   return (
     <div
-      className="cut group relative flex flex-col bg-chalk transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="cut group relative flex flex-col bg-white transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div className="relative aspect-square overflow-hidden bg-chalk">
         {showVideo ? (
           <video src={videoSrc} autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-contain" />
         ) : (
@@ -80,7 +80,7 @@ export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: s
               onClick={() => toggleFavorite(sign.id)}
               aria-pressed={isFav}
               aria-label={isFav ? `Retirer ${sign.word} des favoris` : `Ajouter ${sign.word} aux favoris`}
-              className={cn('p-1', isFav ? 'bg-magenta text-white' : 'bg-white hover:bg-night/10')}
+              className={cn('p-1', isFav ? 'bg-magenta text-white' : 'bg-chalk hover:bg-night/10')}
             >
               <Heart className={cn('h-4 w-4', isFav && 'fill-white')} strokeWidth={2.5} aria-hidden="true" />
             </button>

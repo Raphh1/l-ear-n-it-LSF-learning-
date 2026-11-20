@@ -33,7 +33,7 @@ export function VariantPicker({
             onClick={() => onSelect(v)}
             aria-pressed={active}
             aria-label={v.kind === 'definition' ? 'Voir la définition en LSF' : `Voir la variante ${signIndex}`}
-            className={`flex w-24 flex-col items-center gap-1 p-1.5 transition-transform hover:-translate-y-1 motion-reduce:transition-none ${active ? 'bg-yellow' : 'bg-chalk'}`}
+            className={`flex w-24 flex-col items-center gap-1 p-1.5 transition-transform hover:-translate-y-1 motion-reduce:transition-none ${active ? 'bg-yellow' : 'bg-white'}`}
           >
             <span className="relative flex h-16 w-full items-center justify-center overflow-hidden bg-white">
               {v.thumbnailUrl ? (

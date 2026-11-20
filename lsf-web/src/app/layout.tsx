@@ -43,7 +43,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
         <link rel="apple-touch-icon" href="/icon.svg" />
       </head>
-      <body className="min-h-full flex flex-col bg-white font-text text-night">
+      <body className="min-h-full flex flex-col bg-chalk stripes font-text text-night">
         <AuthProvider>
           <div className="sticky top-0 z-50">
             <Navbar />

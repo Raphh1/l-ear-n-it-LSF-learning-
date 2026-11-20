@@ -74,6 +74,19 @@
   background-image: repeating-linear-gradient(-45deg, rgb(18 18 18 / 0.045) 0 2px, transparent 2px 14px);
 }
 
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Durée fixée en style inline selon le nombre de messages */
+@utility animate-ticker {
+  animation: ticker 40s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Réponses de jeu (lot 6) : la bonne réponse se remplit en biais, la mauvaise tremble */
 @keyframes answer-fill {
   from { clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); }

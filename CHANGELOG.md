@@ -14,6 +14,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Boss de module jouable : tous les signes du module, 3 vies, badge Tombeur de boss et 50 XP à la première victoire (#12).
 - Toutes les autres pages au style angles coupés : dictionnaire, favoris, profil, classement, paramètres, connexion, hors ligne ; messages d'erreur lisibles (#13).
 - Nettoyage : ancien style supprimé, /quiz redirigé vers /jeux/quiz, contour de focus visible sur les blocs découpés, vérification d'accessibilité (docs/accessibilite-refonte.md) (#14).
+- Pages plus denses : fond rayé, grands mots en filigrane, bandeau d'actualités défilant (avec pause), tuiles défi du jour, classement, série, révision et quêtes, résumé de progression des modules, cartes du dictionnaire en couleur ; transition entre les pages ralentie.
 - Lancement local en une commande : `./start-local.sh` (base, API et front sur http://localhost:8000).
 
 ## [0.1.0] - 2026-11-12

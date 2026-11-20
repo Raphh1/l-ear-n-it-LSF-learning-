@@ -6,6 +6,7 @@ export interface MenuPreviewData {
   letter: string;
   stats: { label: string; value: string }[];
   action: string;
+  chips?: string[];
 }
 
 export interface MenuItem {

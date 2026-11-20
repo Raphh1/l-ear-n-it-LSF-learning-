@@ -17,9 +17,11 @@ interface SignMediaProps {
   isPlaying?: boolean;
   onEnded?: () => void;
   loop?: boolean;
+  // Le mot reste caché (défi du jour) : pas de texte alternatif, média ignoré des lecteurs d'écran
+  decorative?: boolean;
 }
 
-export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: SignMediaProps) {
+export function SignMedia({ sign, isPlaying = true, onEnded, loop = true, decorative = false }: SignMediaProps) {
   const [elixVideoSrc, setElixVideoSrc] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -53,7 +55,7 @@ export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: Sign
   }, [isPlaying, videoSrc]);
 
   return (
-    <div className={`relative aspect-square w-full overflow-hidden bg-white ${isPlaying ? '' : 'opacity-60'}`}>
+    <div aria-hidden={decorative || undefined} className={`relative aspect-square w-full overflow-hidden bg-white ${isPlaying ? '' : 'opacity-60'}`}>
       {videoSrc ? (
         <video
           ref={videoRef}
@@ -67,9 +69,9 @@ export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: Sign
           className="absolute inset-0 w-full h-full object-contain"
         />
       ) : sign.gifUrl ? (
-        <Image src={sign.gifUrl} alt={sign.word} fill className="object-contain" unoptimized />
+        <Image src={sign.gifUrl} alt={decorative ? '' : sign.word} fill className="object-contain" unoptimized />
       ) : sign.thumbnailUrl ? (
-        <Image src={sign.thumbnailUrl} alt={sign.word} fill className="object-contain p-2" />
+        <Image src={sign.thumbnailUrl} alt={decorative ? '' : sign.word} fill className="object-contain p-2" />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
           <Hand className="h-14 w-14 text-night/25" aria-hidden="true" />

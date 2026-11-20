@@ -8,12 +8,14 @@ export interface HomeMenuData {
   moduleCount: number | null;
   daily: { alreadyPlayed: boolean; wasCorrect: boolean | null } | null;
   leaderboard: { username: string; totalScore: number; rank: number }[];
+  dueCount: number | null;
+  quests: { done: number; total: number } | null;
 }
 
 const fr = (n: number | null) => (n === null ? '—' : n.toLocaleString('fr-FR'));
 
-function preview(kicker: string, title: string, stats: MenuPreviewData['stats'], action: string): MenuPreviewData {
-  return { kicker, title, letter: title.charAt(0).toUpperCase(), stats, action };
+function preview(kicker: string, title: string, stats: MenuPreviewData['stats'], action: string, chips?: string[]): MenuPreviewData {
+  return { kicker, title, letter: title.charAt(0).toUpperCase(), stats, action, chips };
 }
 
 function firstItem(data: HomeMenuData): MenuItem {
@@ -58,15 +60,21 @@ function rankSubtitle(data: HomeMenuData) {
 export function buildHomeMenuItems(data: HomeMenuData): MenuItem[] {
   const top3 = data.leaderboard.slice(0, 3).map(e => ({ label: e.username, value: fr(e.totalScore) }));
 
+  const playStats = [{ label: 'Modes de jeu', value: String(GAME_MODES.length) }];
+  if (data.dueCount !== null) playStats.push({ label: 'Signes à réviser', value: fr(data.dueCount) });
+
+  const dailyStats = [{ label: 'Signe du jour', value: '1' }];
+  if (data.quests) dailyStats.push({ label: 'Quêtes du jour', value: `${data.quests.done} / ${data.quests.total}` });
+
   return [
     firstItem(data),
     {
       id: 'jouer', label: 'Jouer', subtitle: `${GAME_MODES.length} modes de jeu`, href: '/jeux', color: 'blue',
-      preview: preview('Jouer', 'Choisis ton mode', [{ label: 'Modes de jeu', value: String(GAME_MODES.length) }], 'Jouer'),
+      preview: preview('Jouer', 'Choisis ton mode', playStats, 'Jouer', GAME_MODES.map(m => m.title)),
     },
     {
       id: 'defi', label: 'Défi du jour', subtitle: '1 signe, tout le monde joue le même', href: '/jeux/defi', color: 'magenta',
-      preview: preview('Défi du jour', dailyTitle(data.daily), [{ label: 'Signe du jour', value: '1' }], data.daily?.alreadyPlayed ? 'Voir' : 'Jouer'),
+      preview: preview('Défi du jour', dailyTitle(data.daily), dailyStats, data.daily?.alreadyPlayed ? 'Voir' : 'Jouer'),
     },
     {
       id: 'classement', label: 'Classement', subtitle: rankSubtitle(data), href: '/jeux/classement', color: 'night',

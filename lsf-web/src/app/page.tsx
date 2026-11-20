@@ -3,6 +3,7 @@
 import { Watermark } from '@/components/arcade/Watermark';
 import { MainMenu } from '@/components/arcade/menu/MainMenu';
 import { useHomeMenu } from '@/components/home/useHomeMenu';
+import { HomeTiles } from '@/components/home/HomeTiles';
 
 export default function HomePage() {
   const items = useHomeMenu();
@@ -13,6 +14,9 @@ export default function HomePage() {
         <Watermark className="-right-10 top-0 text-[12rem] md:-right-24 md:text-[26rem]">LSF</Watermark>
         <h1 className="sr-only">L&apos;ear&apos;n it, apprendre la LSF en jouant</h1>
         <MainMenu items={items} />
+        <div className="mt-6 md:mt-8">
+          <HomeTiles />
+        </div>
       </main>
 
       <footer className="bg-night px-4 py-6 text-white md:px-6">

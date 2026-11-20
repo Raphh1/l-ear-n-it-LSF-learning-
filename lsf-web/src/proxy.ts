@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 const PROTECTED_PREFIXES = [
   '/modules',
   '/lessons',
-  '/quiz',
   '/jeux',
   '/profile',
   '/settings',

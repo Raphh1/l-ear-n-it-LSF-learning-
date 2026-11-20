@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { Hand } from 'lucide-react';
 import { lessonsApi } from '@/lib/api/lessons';
 import { progressApi, type CompleteLessonResponse } from '@/lib/api/progress';
 import { scoresApi } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
-import { resultTitle } from '@/lib/gameFeedback';
+import { completionNote, completionXp, resultTitle } from '@/lib/gameFeedback';
 import { accuracyPercent, starsForPercent } from '@/lib/stars';
 import { useProgressStore } from '@/store/progressStore';
 import { CutBlock } from '@/components/arcade/CutBlock';
@@ -83,17 +83,16 @@ export default function QuizPage() {
     }
   }
 
-  const { reset: resetCombo } = combo;
-  const handleRestart = useCallback(() => {
+  function handleRestart() {
     if (!lesson) return;
     setQuestions(generateQuestions(lesson.signs));
     setCurrentIndex(0);
     setScore(0);
     setPhase('playing');
     setCompletion(null);
-    resetCombo();
+    combo.reset();
     attemptsRef.current = [];
-  }, [lesson, resetCombo]);
+  }
 
   if (isLoading) return <GameLoader label="Préparation du quiz..." />;
 
@@ -118,12 +117,12 @@ export default function QuizPage() {
           scoreSuffix={`/ ${questions.length}`}
           scoreLabel={`${percent} % de bonnes réponses`}
           stars={starsForPercent(percent)}
-          xpEarned={completion?.xpEarned ?? Math.round((score / questions.length) * lesson.xpReward)}
+          xpEarned={completionXp(completion)}
           xpTotalAfter={completion?.newXpTotal}
           bestCombo={combo.best}
           onReplay={handleRestart}
           continueHref={`/lessons/${lessonId}`}
-          extra={completion?.isFirstCompletion && <p className="font-bold">Première réussite de cette leçon : XP enregistrés !</p>}
+          extra={completionNote(completion) && <p className="font-bold">{completionNote(completion)}</p>}
         />
       </GamePage>
     );

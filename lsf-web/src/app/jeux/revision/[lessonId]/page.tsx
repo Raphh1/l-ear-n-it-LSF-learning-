@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { lessonsApi } from '@/lib/api/lessons';
 import { progressApi } from '@/lib/api/progress';
@@ -111,8 +111,7 @@ export default function RevisionPage() {
     }
   }
 
-  const { reset: resetCombo } = combo;
-  const handleRestart = useCallback(() => {
+  function handleRestart() {
     if (!questions.length) return;
     setQuestions([...questions].sort(() => Math.random() - 0.5));
     setCurrentIndex(0);
@@ -120,9 +119,9 @@ export default function RevisionPage() {
     setPhase('playing');
     setSelectedId(null);
     setXpTotalAfter(null);
-    resetCombo();
+    combo.reset();
     attemptsRef.current = [];
-  }, [questions, resetCombo]);
+  }
 
   if (isLoading) return <GameLoader label="Recherche de tes erreurs..." />;
 

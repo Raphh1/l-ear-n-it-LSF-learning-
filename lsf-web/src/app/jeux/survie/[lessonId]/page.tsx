@@ -1,19 +1,27 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { SignMedia } from '@/components/signs/SignMedia';
-import { GameEnd, GameHeader } from '@/components/brand/Game';
-import { Loader } from '@/components/brand/Loader';
-import { RefreshCw, Star, Timer } from 'lucide-react';
-import { Leaderboard } from '@/components/leaderboard/Leaderboard';
+import { Timer } from 'lucide-react';
 import { lessonsApi } from '@/lib/api/lessons';
 import { scoresApi, countAnswers } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
 import { progressApi } from '@/lib/api/progress';
+import { accuracyPercent, starsForPercent } from '@/lib/stars';
+import { cn } from '@/lib/utils';
 import { useProgressStore } from '@/store/progressStore';
+import { CutBlock } from '@/components/arcade/CutBlock';
+import { ChoiceButton, type ChoiceState } from '@/components/game/ChoiceButton';
+import { GameEnd } from '@/components/game/GameEnd';
+import { GameHeader } from '@/components/game/GameHeader';
+import { GameLoader } from '@/components/game/GameLoader';
+import { GamePage } from '@/components/game/GamePage';
+import { GameProgress } from '@/components/game/GameProgress';
+import { SignFrame } from '@/components/game/SignFrame';
+import { useCombo } from '@/components/game/useCombo';
+import { Leaderboard } from '@/components/leaderboard/Leaderboard';
+import { SignMedia } from '@/components/signs/SignMedia';
 import type { LessonDetail, SignInLesson } from '@/lib/types';
 
 const XP_PER_CORRECT = 3;
@@ -36,11 +44,19 @@ function buildQuestion(target: SignInLesson, allSigns: SignInLesson[]): Question
   return { target, choices, correctId: target.id };
 }
 
+function resultTitle(score: number) {
+  if (score >= 20) return 'Incroyable !';
+  if (score >= 10) return 'Très bien !';
+  if (score >= 5) return 'Pas mal !';
+  return "Continue à t'entraîner !";
+}
+
 type Phase = 'playing' | 'result';
 
 export default function SurviePage() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const router = useRouter();
+  const combo = useCombo();
 
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +66,7 @@ export default function SurviePage() {
   const [question, setQuestion] = useState<Question | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [bonusKey, setBonusKey] = useState(0);
+  const [xpTotalAfter, setXpTotalAfter] = useState<number | null>(null);
 
   const addXp = useProgressStore((s) => s.addXp);
   const poolRef = useRef<SignInLesson[]>([]);
@@ -78,7 +95,7 @@ export default function SurviePage() {
       .finally(() => setIsLoading(false));
   }, [lessonId, router]);
 
-  // Timer — 1 tick/s while playing
+  // Chrono : 1 tick par seconde pendant la partie
   useEffect(() => {
     if (phase !== 'playing') return;
     const interval = setInterval(() => {
@@ -87,14 +104,14 @@ export default function SurviePage() {
     return () => clearInterval(interval);
   }, [phase]);
 
-  // End game when time hits 0
+  // Fin de partie quand le chrono arrive à 0
   useEffect(() => {
     if (timeLeft === 0 && phase === 'playing') {
       const xp = score * XP_PER_CORRECT;
       scoresApi.submit('survie', lessonId, score, countAnswers(attemptsRef.current)).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       if (xp > 0) {
-        progressApi.awardXp(xp).catch(() => {});
+        progressApi.awardXp(xp).then((res) => setXpTotalAfter(res.newXpTotal)).catch(() => {});
         addXp(xp);
       }
       setPhase('result');
@@ -107,6 +124,7 @@ export default function SurviePage() {
     setSelectedId(id);
 
     const isCorrect = id === question.correctId;
+    combo.register(isCorrect);
     attemptsRef.current.push({ signId: question.target.id, isCorrect });
     if (isCorrect) {
       setScore((s) => s + 1);
@@ -118,7 +136,7 @@ export default function SurviePage() {
     }
   }
 
-  const handleRestart = useCallback(() => {
+  function handleRestart() {
     if (!lesson) return;
     poolRef.current = [...lesson.signs].sort(() => Math.random() - 0.5);
     const target = poolRef.current.pop()!;
@@ -128,105 +146,95 @@ export default function SurviePage() {
     setTimeLeft(INITIAL_TIME);
     setPhase('playing');
     setBonusKey(0);
+    setXpTotalAfter(null);
+    combo.reset();
     attemptsRef.current = [];
-  }, [lesson]);
+  }
 
-  if (isLoading) return <Loader label="Prépare-toi..." />;
+  if (isLoading) return <GameLoader label="Prépare-toi..." />;
 
   if (!lesson || !question) return null;
 
-  // ─── Résultats ───────────────────────────────────────────────────────────────
   if (phase === 'result') {
-    const feedback =
-      score >= 20 ? 'Incroyable !' :
-      score >= 10 ? 'Très bien !' :
-      score >= 5  ? 'Pas mal !' :
-                    "Continue à t'entraîner !";
-
+    const { correctCount } = countAnswers(attemptsRef.current);
     return (
-      <div className="px-6 py-14">
-        <div className="mx-auto max-w-xl">
-          <GameEnd
-            title={feedback}
-            color="bg-tomato"
-            subtitle={
-              <span className="flex flex-col items-center">
-                <span className="font-display text-8xl font-extrabold leading-none">{score}</span>
-                <span>bonne{score !== 1 ? 's' : ''} réponse{score !== 1 ? 's' : ''}</span>
-              </span>
-            }
-            xp={score * XP_PER_CORRECT}
-            extra={
-              <div className="panel w-full max-w-sm p-4 text-left">
-                <Leaderboard game="survie" lessonId={lessonId} unit="réponses" />
-              </div>
-            }
-          >
-            <button onClick={handleRestart} className="btn flex-1"><RefreshCw className="h-5 w-5" /> Recommencer</button>
-            <Link href="/jeux/survie" className="btn btn-ink flex-1">Changer de leçon</Link>
-          </GameEnd>
-        </div>
-      </div>
+      <GamePage>
+        <GameEnd
+          title={resultTitle(score)}
+          score={score}
+          scoreSuffix={score > 1 ? 'signes' : 'signe'}
+          scoreLabel={`${attemptsRef.current.length} réponse${attemptsRef.current.length > 1 ? 's' : ''} données`}
+          stars={starsForPercent(accuracyPercent(correctCount, attemptsRef.current.length))}
+          xpEarned={score * XP_PER_CORRECT}
+          xpTotalAfter={xpTotalAfter}
+          bestCombo={combo.best}
+          onReplay={handleRestart}
+          continueHref="/jeux/survie"
+          continueLabel="Changer de leçon"
+          extra={
+            <div className="w-full max-w-sm">
+              <Leaderboard game="survie" lessonId={lessonId} unit="signes" />
+            </div>
+          }
+        />
+      </GamePage>
     );
   }
 
-  // ─── Jeu ─────────────────────────────────────────────────────────────────────
   const isAnswered = selectedId !== null;
   const isLow = timeLeft <= 10;
 
-  function choiceClass(id: string, q: Question): string {
-    const base = 'choice w-full justify-start text-left';
-    if (!isAnswered) return base;
-    if (id === q.correctId) return `${base} choice-correct`;
-    if (id === selectedId) return `${base} choice-wrong`;
-    return `${base} choice-dim`;
+  function stateOf(id: string): ChoiceState {
+    if (!isAnswered) return 'idle';
+    if (id === question!.correctId) return 'correct';
+    return id === selectedId ? 'wrong' : 'dim';
   }
 
   return (
-    <div className={`min-h-[calc(100vh-4rem)] px-6 py-10 transition-colors ${isLow ? 'bg-tomato' : ''}`}>
-      <div className="mx-auto flex max-w-xl flex-col gap-6">
-        <GameHeader backHref="/jeux/survie" backLabel="Retour" title="Survie" right={<span className="flex items-center gap-1"><Star className="h-5 w-5 fill-sun" /> {score}</span>} />
+    <GamePage>
+      <GameHeader
+        backHref="/jeux/survie"
+        title="Survie"
+        right={<span>{score} signe{score > 1 ? 's' : ''}</span>}
+        combo={combo.multiplier}
+      />
 
-        {/* Chrono */}
-        <div className="relative flex flex-col items-center gap-3">
-          <AnimatePresence>
-            {bonusKey > 0 && (
-              <motion.span
-                key={bonusKey}
-                initial={{ opacity: 1, y: 0 }}
-                animate={{ opacity: 0, y: -48 }}
-                exit={{}}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="tile pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 select-none bg-mint text-xl"
-              >
-                +{TIME_BONUS}s
-              </motion.span>
-            )}
-          </AnimatePresence>
+      {/* Le bloc du chrono passe à l'orange sous 10 s, pas toute la page */}
+      <CutBlock color={isLow ? 'orange' : 'chalk'} className="relative flex flex-col items-center gap-3 px-4 py-4">
+        <AnimatePresence>
+          {bonusKey > 0 && (
+            <motion.span
+              key={bonusKey}
+              initial={{ opacity: 1, y: 0 }}
+              animate={{ opacity: 0, y: -40 }}
+              exit={{}}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              aria-hidden="true"
+              className="pointer-events-none absolute right-4 top-2 select-none bg-green px-2 font-title text-xl font-extrabold"
+            >
+              +{TIME_BONUS} s
+            </motion.span>
+          )}
+        </AnimatePresence>
 
-          <div className="flex items-end gap-2">
-            <Timer className="mb-2 h-7 w-7" strokeWidth={2.5} />
-            <span className="font-display text-7xl font-extrabold leading-none tabular-nums">{timeLeft}</span>
-            <span className="mb-1 font-display text-2xl font-extrabold">s</span>
-          </div>
+        <p className="flex items-end gap-2" role="timer" aria-label={`${timeLeft} secondes restantes`}>
+          <Timer className="mb-2 h-7 w-7" strokeWidth={2.5} aria-hidden="true" />
+          <span className={cn('font-title text-7xl font-extrabold italic leading-none tabular-nums', isLow && 'motion-safe:animate-pulse')}>{timeLeft}</span>
+          <span className="mb-1 font-title text-2xl font-extrabold">s</span>
+        </p>
 
-          <div className="bar h-5 w-full">
-            <span className={isLow ? 'bg-ink' : 'bg-sun'} style={{ width: `${Math.min(100, (timeLeft / INITIAL_TIME) * 100)}%`, transition: 'width 0.9s linear' }} />
-          </div>
-        </div>
+        <GameProgress value={(timeLeft / INITIAL_TIME) * 100} label="Temps restant" />
+      </CutBlock>
 
-        <div key={question.target.id} className="video-frame mx-auto aspect-square w-full max-w-72">
-          <SignMedia sign={question.target} />
-        </div>
+      <SignFrame key={question.target.id} className="max-w-72">
+        <SignMedia sign={question.target} />
+      </SignFrame>
 
-        <div className="flex flex-col gap-3">
-          {question.choices.map((sign) => (
-            <button key={sign.id} onClick={() => handleSelect(sign.id)} className={choiceClass(sign.id, question)} disabled={isAnswered}>
-              {sign.word}
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-col gap-3">
+        {question.choices.map((sign) => (
+          <ChoiceButton key={sign.id} state={stateOf(sign.id)} onClick={() => handleSelect(sign.id)}>{sign.word}</ChoiceButton>
+        ))}
       </div>
-    </div>
+    </GamePage>
   );
 }

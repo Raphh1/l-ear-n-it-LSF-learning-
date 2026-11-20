@@ -2,20 +2,16 @@
 
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import Link from 'next/link';
 import { api } from '@/lib/api';
+import { ArcadeField } from '@/components/arcade/ArcadeField';
+import { FormMessage } from '@/components/arcade/FormMessage';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { AccountShell } from '@/components/auth/AccountShell';
+import { GameLoader } from '@/components/game/GameLoader';
 
 interface ResetResponse {
   success: boolean;
   message: string;
-}
-
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
-      <div className="panel w-full max-w-md p-8 shadow-hard-lg">{children}</div>
-    </div>
-  );
 }
 
 function ResetPasswordContent() {
@@ -65,68 +61,53 @@ function ResetPasswordContent() {
 
   if (!token) {
     return (
-      <Shell>
-        <span className="sticker mb-4 -rotate-2 bg-tomato">Oups</span>
-        <h1 className="mb-3 text-4xl font-extrabold leading-none">Lien invalide</h1>
-        <p className="mb-6 text-ink/75">Ce lien de réinitialisation est invalide ou expiré.</p>
-        <Link href="/forgot-password" className="btn btn-ink w-full">Demander un nouveau lien</Link>
-      </Shell>
+      <AccountShell kicker="Oups" kickerColor="orange" title="Lien invalide" intro="Ce lien de réinitialisation est invalide ou expiré.">
+        <SkewButton href="/forgot-password" className="w-full">Demander un nouveau lien</SkewButton>
+      </AccountShell>
     );
   }
 
   return (
-    <Shell>
-      <h1 className="mb-2 text-4xl font-extrabold leading-none">Nouveau mot de passe</h1>
-      <p className="mb-6 text-ink/75">Entrez votre nouveau mot de passe ci-dessous.</p>
+    <AccountShell title="Nouveau mot de passe" intro="Entrez votre nouveau mot de passe ci-dessous.">
+      {success ? (
+        <FormMessage tone="success">Mot de passe réinitialisé avec succès ! Redirection vers la connexion...</FormMessage>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <ArcadeField
+            id="password"
+            label="Nouveau mot de passe"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
+            autoComplete="new-password"
+            required
+          />
+          <ArcadeField
+            id="confirmPassword"
+            label="Confirmer le mot de passe"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            placeholder="••••••••"
+            autoComplete="new-password"
+            required
+          />
 
-      {!success && (
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="password" className="field-label">Nouveau mot de passe</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              className="field"
-            />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="confirmPassword" className="field-label">Confirmer le mot de passe</label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-              className="field"
-            />
-          </div>
+          {error && <FormMessage tone="error">{error}</FormMessage>}
 
-          {error && <div className="notice notice-error">{error}</div>}
-
-          <button type="submit" disabled={loading} className="btn btn-ink btn-lg w-full">
+          <SkewButton type="submit" disabled={loading} className="w-full">
             {loading ? 'Traitement...' : 'Réinitialiser'}
-          </button>
+          </SkewButton>
         </form>
       )}
-
-      {success && (
-        <div className="notice notice-ok text-center">
-          <p>Mot de passe réinitialisé avec succès !</p>
-          <p className="mt-1 font-normal">Redirection vers la connexion...</p>
-        </div>
-      )}
-    </Shell>
+    </AccountShell>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="flex min-h-[calc(100vh-4rem)] items-center justify-center font-display text-xl font-bold">Chargement...</div>}>
+    <Suspense fallback={<GameLoader />}>
       <ResetPasswordContent />
     </Suspense>
   );

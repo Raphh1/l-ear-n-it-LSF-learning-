@@ -7,7 +7,7 @@ const sizes = {
 };
 
 interface Props {
-  as?: 'h1' | 'h2' | 'h3' | 'span';
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span';
   size?: keyof typeof sizes;
   className?: string;
   children: React.ReactNode;

@@ -6,6 +6,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { textLink } from '@/components/arcade/palette';
+import { FormMessage } from '@/components/arcade/FormMessage';
 
 import { useAuthStore } from '@/store/authStore';
 import { Form } from '@/components/ui/form';
@@ -61,7 +63,7 @@ export default function RegisterPage() {
       footer={
         <>
           Déjà un compte ?{' '}
-          <Link href="/login" className="link">
+          <Link href="/login" className={textLink}>
             Se connecter
           </Link>
         </>
@@ -75,7 +77,7 @@ export default function RegisterPage() {
           <AuthFormField control={form.control} name="confirmPassword" label="Confirmer le mot de passe" placeholder="••••••••" type="password" />
 
           {error && (
-            <p className="notice notice-error">{error}</p>
+            <FormMessage tone="error">{error}</FormMessage>
           )}
 
           <AuthSubmitButton isLoading={isLoading} label="Créer mon compte" loadingLabel="Création..." />

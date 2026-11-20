@@ -1,3 +1,5 @@
+import { SkewButton } from '@/components/arcade/SkewButton';
+
 interface AuthSubmitButtonProps {
   isLoading: boolean;
   label: string;
@@ -6,8 +8,8 @@ interface AuthSubmitButtonProps {
 
 export function AuthSubmitButton({ isLoading, label, loadingLabel }: AuthSubmitButtonProps) {
   return (
-    <button type="submit" disabled={isLoading} className="btn btn-ink btn-lg w-full">
+    <SkewButton type="submit" disabled={isLoading} className="w-full">
       {isLoading ? loadingLabel : label}
-    </button>
+    </SkewButton>
   );
 }

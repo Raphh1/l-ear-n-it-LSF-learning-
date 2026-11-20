@@ -75,7 +75,7 @@ export default function ModuleDetailPage() {
             {module.lessons.map((lesson, i) => (
               <li key={lesson.id}><LessonRow lesson={lesson} number={i + 1} /></li>
             ))}
-            <li className="mt-3"><BossRow progress={progress} isVisitor={!user} /></li>
+            <li className="mt-3"><BossRow progress={progress} isVisitor={!user} href={`/jeux/boss/${module.id}`} /></li>
           </ol>
         )}
       </div>

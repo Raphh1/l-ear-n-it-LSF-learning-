@@ -56,6 +56,11 @@ describe('BossRow', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
+  it('marks a beaten boss', () => {
+    render(<BossRow progress={{ ...open, bossWon: true }} isVisitor={false} href="/jeux/boss/3" />);
+    expect(screen.getByRole('link')).toHaveTextContent('Boss vaincu');
+  });
+
   it('links an open boss when it has a page', () => {
     render(<BossRow progress={open} isVisitor={false} href="/jeux/boss/3" />);
     expect(screen.getByRole('link')).toHaveAttribute('href', '/jeux/boss/3');

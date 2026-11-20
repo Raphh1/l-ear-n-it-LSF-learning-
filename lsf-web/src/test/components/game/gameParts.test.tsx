@@ -88,3 +88,12 @@ describe('GameLoader', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Prépare-toi...');
   });
 });
+
+describe('GameProgress on a dark background', () => {
+  it('uses a visible fill', () => {
+    render(<GameProgress value={55} onDark />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar.className).toContain('bg-white/20');
+    expect((bar.firstChild as HTMLElement).className).toContain('bg-green');
+  });
+});

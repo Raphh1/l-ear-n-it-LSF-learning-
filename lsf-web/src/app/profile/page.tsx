@@ -22,9 +22,11 @@ import { DailyQuestsWidget } from '@/components/profile/DailyQuestsWidget';
 import { GameHistoryList } from '@/components/profile/GameHistoryList';
 import type { Module, GlobalStats, DailyQuest, GameSession } from '@/lib/types';
 
+const accountLink = 'font-title text-base font-extrabold uppercase italic hover:underline hover:decoration-2 hover:underline-offset-4';
+
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, updateProfile } = useAuthStore();
+  const { user, hasHydrated, updateProfile } = useAuthStore();
   const { favoriteIds } = useFavoriteStore();
 
   const [progress, setProgress] = useState<ProgressResponse | null>(null);
@@ -46,7 +48,10 @@ export default function ProfilePage() {
     let cancelled = false;
 
     const load = async () => {
-      if (!user) { router.push('/login'); return; }
+      if (!user) {
+        if (hasHydrated) router.push('/login');
+        return;
+      }
 
       try {
         setIsLoading(true);
@@ -87,7 +92,7 @@ export default function ProfilePage() {
 
     load();
     return () => { cancelled = true; };
-  }, [user, router]);
+  }, [user, hasHydrated, router]);
 
   const handleEditOpen = () => {
     if (!user) return;
@@ -124,12 +129,12 @@ export default function ProfilePage() {
   const modulesStarted = sortedModuleProgress.filter((m) => m.completedLessons > 0).length;
 
   return (
-    <div className="px-6 py-12">
+    <div className="px-4 py-10 md:px-6 md:py-12">
       <div className="mx-auto flex max-w-4xl flex-col gap-10">
-        <div className="flex justify-end gap-3">
-          <Link href="/favorites" className="btn btn-sm">Mes favoris</Link>
-          <Link href="/settings" className="btn btn-sm">Paramètres du compte</Link>
-        </div>
+        <nav aria-label="Compte" className="flex flex-wrap justify-end gap-x-6 gap-y-2">
+          <Link href="/favorites" className={accountLink}>Mes favoris</Link>
+          <Link href="/settings" className={accountLink}>Paramètres du compte</Link>
+        </nav>
 
         <ProfileHeader
           user={user}

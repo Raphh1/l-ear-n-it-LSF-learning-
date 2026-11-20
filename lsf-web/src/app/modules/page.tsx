@@ -12,6 +12,8 @@ import { SkewButton } from '@/components/arcade/SkewButton';
 import type { ArcadeColor } from '@/components/arcade/palette';
 import { DailyModules } from '@/components/modules/DailyModules';
 import { ModuleSection } from '@/components/modules/ModuleSection';
+import { ModulesSummary } from '@/components/modules/ModulesSummary';
+import { summarizeModules } from '@/lib/moduleSummary';
 import type { Module } from '@/lib/types';
 
 const levels = [
@@ -43,6 +45,7 @@ export default function ModulesPage() {
   const phraseModules = sorted.filter(m => m.hasPhraseLessons);
   const byLevel = (level: number) => sorted.filter(m => m.level === level && !m.hasPhraseLessons);
   const resultCount = sorted.length;
+  const summary = summarizeModules(modules);
 
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
@@ -93,6 +96,8 @@ export default function ModulesPage() {
             </nav>
           )}
         </div>
+
+        {summary && !search && <ModulesSummary summary={summary} />}
 
         {!search && <DailyModules modules={modules} isLoading={isLoading} />}
 

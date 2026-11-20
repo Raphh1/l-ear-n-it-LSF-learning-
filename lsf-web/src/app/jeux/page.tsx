@@ -21,7 +21,7 @@ export default function JeuxPage() {
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
-        <ArcadeHeader
+        <ArcadeHeader watermark="Jouer"
           kicker="Jouer"
           kickerColor="orange"
           title="Choisis ton mode"

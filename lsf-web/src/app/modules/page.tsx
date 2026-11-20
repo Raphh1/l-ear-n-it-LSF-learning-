@@ -48,7 +48,7 @@ export default function ModulesPage() {
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <ArcadeHeader kicker="Apprendre" title="Modules">
+          <ArcadeHeader watermark="Apprendre" kicker="Apprendre" title="Modules">
             Apprends la LSF à ton rythme, du vocabulaire de base jusqu&apos;aux expressions avancées.
           </ArcadeHeader>
 

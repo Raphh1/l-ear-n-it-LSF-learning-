@@ -58,7 +58,7 @@ export default function SettingsPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 md:py-14">
       <ArcadeBackLink href="/profile">Profil</ArcadeBackLink>
 
-      <ArcadeHeader kicker="Compte" kickerColor="blue" title="Paramètres">
+      <ArcadeHeader watermark="Compte" kicker="Compte" kickerColor="blue" title="Paramètres">
         Gère ta sécurité et tes données personnelles.
       </ArcadeHeader>
 

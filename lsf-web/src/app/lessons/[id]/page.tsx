@@ -60,7 +60,7 @@ export default function LessonDetailPage() {
         <div className="flex flex-col gap-6">
           <ArcadeBackLink href={`/modules/${lesson.moduleId}`}>Module</ArcadeBackLink>
 
-          <ArcadeHeader kicker="Leçon" title={lesson.title}>{lesson.description}</ArcadeHeader>
+          <ArcadeHeader watermark="Leçon" kicker="Leçon" title={lesson.title}>{lesson.description}</ArcadeHeader>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-bold">
             <span>{signCount} signe{signCount > 1 ? 's' : ''}</span>

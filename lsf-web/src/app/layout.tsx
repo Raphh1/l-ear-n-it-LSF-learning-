@@ -49,7 +49,7 @@ export default function RootLayout({
             <Navbar />
             <ConnectedPlayerBar />
           </div>
-          <div className="flex flex-1 flex-col">{children}</div>
+          <div className="flex flex-1 flex-col overflow-x-clip">{children}</div>
         </AuthProvider>
       </body>
     </html>

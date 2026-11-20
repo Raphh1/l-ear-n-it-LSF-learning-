@@ -75,7 +75,7 @@ export default function LeconPhrasesPage() {
       <div className="mx-auto flex max-w-2xl flex-col gap-8">
         <ArcadeBackLink href="/modules">Modules</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Phrases" kickerColor="blue" title={lesson.title}>
+        <ArcadeHeader watermark="Phrases" kicker="Phrases" kickerColor="blue" title={lesson.title}>
           {total} phrase{total > 1 ? 's' : ''} · {lesson.xpReward} XP
         </ArcadeHeader>
 

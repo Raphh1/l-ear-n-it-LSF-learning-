@@ -43,7 +43,7 @@ export default function GameLessonSelectPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <ArcadeBackLink href="/jeux">Jeux</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Jouer" kickerColor={mode.color} title={mode.title}>
+        <ArcadeHeader watermark="Jouer" kicker="Jouer" kickerColor={mode.color} title={mode.title}>
           Choisis une leçon pour commencer.
         </ArcadeHeader>
 

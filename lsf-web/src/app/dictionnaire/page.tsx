@@ -60,7 +60,7 @@ export default function DictionnairePage() {
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <ArcadeHeader kicker="Dictionnaire" kickerColor="green" title="Tous les signes">
+        <ArcadeHeader watermark="Signes" kicker="Dictionnaire" kickerColor="green" title="Tous les signes">
           Cherche un mot, survole une carte : la vidéo du signe se lance.
         </ArcadeHeader>
 

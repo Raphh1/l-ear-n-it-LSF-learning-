@@ -35,7 +35,7 @@ export default function ClassementPage() {
       <div className="mx-auto flex max-w-2xl flex-col gap-10">
         <ArcadeBackLink href="/jeux">Jeux</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Les meilleurs joueurs" kickerColor="yellow" title="Classement">
+        <ArcadeHeader watermark="Top" kicker="Les meilleurs joueurs" kickerColor="yellow" title="Classement">
           Somme des meilleurs scores sur tous les jeux et toutes les leçons.
         </ArcadeHeader>
 

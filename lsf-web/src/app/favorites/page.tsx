@@ -59,7 +59,7 @@ export default function FavoritesPage() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <ArcadeBackLink href="/profile">Profil</ArcadeBackLink>
 
-        <ArcadeHeader
+        <ArcadeHeader watermark="Favoris"
           kicker="Ma collection"
           kickerColor="magenta"
           title="Mes favoris"

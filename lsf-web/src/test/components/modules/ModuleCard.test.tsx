@@ -19,13 +19,13 @@ describe('ModuleCard', () => {
   });
 
   it('shows earned stars to logged-in users', () => {
-    render(<ModuleCard module={makeModule({ starsEarned: 4, starsMax: 15, bossUnlocked: false })} />);
+    render(<ModuleCard module={makeModule({ starsEarned: 4, starsMax: 15, bossUnlocked: false, bossWon: false })} />);
     expect(screen.getByText('4 / 15 étoiles')).toBeInTheDocument();
     expect(screen.queryByText('Boss prêt')).not.toBeInTheDocument();
   });
 
   it('announces an unlocked boss', () => {
-    render(<ModuleCard module={makeModule({ starsEarned: 5, starsMax: 15, bossUnlocked: true })} />);
+    render(<ModuleCard module={makeModule({ starsEarned: 5, starsMax: 15, bossUnlocked: true, bossWon: false })} />);
     expect(screen.getByText('Boss prêt')).toBeInTheDocument();
   });
 });

@@ -4,7 +4,7 @@ import type { Module, ModuleDetail, LessonSummary, ModuleProgress, LessonProgres
 
 const mod = (id: number, lessonCount: number, progress?: Partial<ModuleProgress> | null): Module => ({
   id, title: `M${id}`, description: null, level: 1, sortOrder: id, lessonCount, hasPhraseLessons: false,
-  progress: progress === null ? null : progress ? { starsEarned: 0, starsMax: 3 * lessonCount, bossUnlocked: false, ...progress } : undefined,
+  progress: progress === null ? null : progress ? { starsEarned: 0, starsMax: 3 * lessonCount, bossUnlocked: false, bossWon: false, ...progress } : undefined,
 });
 
 const lesson = (n: number, progress: LessonProgress | null): LessonSummary => ({

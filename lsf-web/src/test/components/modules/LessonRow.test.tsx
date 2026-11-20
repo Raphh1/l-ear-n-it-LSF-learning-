@@ -36,8 +36,8 @@ describe('LessonRow', () => {
 });
 
 describe('BossRow', () => {
-  const open = { starsEarned: 6, starsMax: 9, bossUnlocked: true };
-  const locked = { starsEarned: 2, starsMax: 9, bossUnlocked: false };
+  const open = { starsEarned: 6, starsMax: 9, bossUnlocked: true, bossWon: false };
+  const locked = { starsEarned: 2, starsMax: 9, bossUnlocked: false, bossWon: false };
 
   it('invites visitors to log in', () => {
     render(<BossRow progress={null} isVisitor />);

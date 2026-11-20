@@ -8,6 +8,7 @@ import { useAuthStore } from '@/store/authStore';
 import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
 import { SkewButton } from '@/components/arcade/SkewButton';
 import { ModeCardRow } from '@/components/games/ModeCardRow';
+import { GamesTiles } from '@/components/games/GamesTiles';
 
 export default function JeuxPage() {
   const user = useAuthStore(s => s.user);
@@ -35,6 +36,7 @@ export default function JeuxPage() {
         </ArcadeHeader>
 
         <ModeCardRow modes={GAME_MODES} records={user ? records : []} showRecords={!!user} />
+        <GamesTiles />
       </div>
     </div>
   );

@@ -12,6 +12,8 @@ Vérification faite le 20 novembre 2026, à la fin de la refonte (lots 1 à 9, t
 | Flèches haut et bas dans le menu principal | Test `MainMenu.test.tsx` | Conforme |
 | Animations réduites (`prefers-reduced-motion`) | Préférence émulée dans Chrome : navigation entre deux pages, mauvaise réponse à un quiz ; tests de l'écran de fin | Conforme : pas de volet entre les pages, pas de tremblement, score et étoiles affichés tout de suite |
 | Aucune information portée uniquement par la couleur | Tests des composants | Conforme : étoiles (« 2 étoiles sur 3 »), cadenas (« Verrouillée »), vies (« 2 vies sur 3 »), réponses juste ou fausse (icône et texte lu), combo (« Combo ×2 ») |
+| Contenu en mouvement (bandeau d'actualités, ajouté avec la densification) | Test `NewsTicker.test.tsx` | Bouton pause, arrêt au survol, aucun défilement si l'utilisateur réduit les animations ; chaque message n'est lu qu'une fois ; bandeau absent pendant les parties |
+| Décors ajoutés (fond rayé, mots en filigrane) | Test `Watermark.test.tsx` | Masqués aux lecteurs d'écran, posés derrière le contenu, sans effet sur le contraste du texte |
 | Formulaires | Test `ArcadeField.test.tsx` et captures avec erreur | Libellé relié à chaque champ ; erreur annoncée (`role="alert"`) et reliée au champ |
 
 ## Défauts trouvés et corrigés pendant la refonte

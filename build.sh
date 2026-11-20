@@ -5,6 +5,8 @@ API_URL=${API_URL:-http://localhost:5097}
 
 echo "==> Building .NET API..."
 cd lsf-api
+# Repart d'une sortie vide : publish/ est ignoré par git et entièrement régénéré
+rm -rf publish
 dotnet publish -c Release -o publish
 cd ..
 

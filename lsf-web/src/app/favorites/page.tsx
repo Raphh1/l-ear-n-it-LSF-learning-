@@ -15,7 +15,7 @@ import { GameLoader } from '@/components/game/GameLoader';
 
 export default function FavoritesPage() {
   const router = useRouter();
-  const { user } = useAuthStore();
+  const { user, hasHydrated } = useAuthStore();
   const { favoriteIds } = useFavoriteStore();
 
   const [favoriteSigns, setFavoriteSigns] = useState<SignSummary[]>([]);
@@ -24,7 +24,7 @@ export default function FavoritesPage() {
 
   useEffect(() => {
     if (!user) {
-      router.push('/login');
+      if (hasHydrated) router.push('/login');
       return;
     }
 
@@ -43,7 +43,7 @@ export default function FavoritesPage() {
     };
 
     fetchFavorites();
-  }, [user, router]); // volontairement sans favoriteIds pour ne pas refetch à chaque clic
+  }, [user, hasHydrated, router]); // volontairement sans favoriteIds pour ne pas refetch à chaque clic
 
   useEffect(() => {
     // Retire de l'affichage les signes retirés des favoris

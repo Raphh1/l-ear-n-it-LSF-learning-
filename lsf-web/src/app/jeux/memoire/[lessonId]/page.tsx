@@ -192,7 +192,7 @@ export default function MemoirePage() {
           <GameEnd
             title="Toutes les paires trouvées !"
             score={moves}
-            scoreSuffix="coups"
+            scoreSuffix={moves > 1 ? 'coups' : 'coup'}
             scoreLabel={`${totalPairs} paires en ${formatTime(seconds)}`}
             stars={starsForPercent(accuracyPercent(totalPairs, moves))}
             xpEarned={completionXp(completion)}
@@ -222,7 +222,7 @@ export default function MemoirePage() {
           backHref="/jeux/memoire"
           title="Mémoire"
           color="night"
-          right={<span className="flex gap-3"><span>{formatTime(seconds)}</span><span>{moves} coups</span></span>}
+          right={<span className="flex gap-3"><span>{formatTime(seconds)}</span><span>{moves} coup{moves > 1 ? 's' : ''}</span></span>}
         />
 
         <div className="flex flex-col gap-2">

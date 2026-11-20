@@ -9,6 +9,16 @@ import { cn } from '@/lib/utils';
 import { useFavoriteStore } from '@/store/favoriteStore';
 import { useAuthStore } from '@/store/authStore';
 import { SegmentMeter } from '@/components/arcade/SegmentMeter';
+import { surfaceClass, type ArcadeColor } from '@/components/arcade/palette';
+
+const CARD_COLORS: ArcadeColor[] = ['yellow', 'blue', 'green', 'orange', 'magenta'];
+
+// Couleur stable par mot : la grille du dictionnaire se colore sans changer à chaque visite
+export function cardColor(word: string): ArcadeColor {
+  let hash = 0;
+  for (const char of word) hash = (hash * 31 + char.charCodeAt(0)) % 9973;
+  return CARD_COLORS[hash % CARD_COLORS.length];
+}
 
 interface CardSign {
   id: string;
@@ -46,19 +56,22 @@ export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: s
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="relative aspect-square overflow-hidden bg-chalk">
+      <div className={cn('relative aspect-square overflow-hidden', showVideo ? 'bg-white' : surfaceClass[cardColor(sign.word)])}>
         {showVideo ? (
           <video src={videoSrc} autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-contain" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center p-3">
-            <span aria-hidden="true" className="text-center font-title text-3xl font-extrabold uppercase italic leading-none [overflow-wrap:anywhere]">
+            <span aria-hidden="true" className="pointer-events-none absolute -bottom-8 -right-1 font-title text-[9rem] font-extrabold uppercase italic leading-none opacity-15">
+              {sign.word.charAt(0)}
+            </span>
+            <span aria-hidden="true" className="relative text-center font-title text-3xl font-extrabold uppercase italic leading-none [overflow-wrap:anywhere]">
               {sign.word}
             </span>
           </div>
         )}
         {!showVideo && (
-          <span aria-hidden="true" className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center bg-yellow opacity-0 transition-opacity group-hover:opacity-100">
-            <Play className="h-4 w-4 fill-night" />
+          <span aria-hidden="true" className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center bg-night opacity-0 transition-opacity group-hover:opacity-100">
+            <Play className="h-4 w-4 fill-white text-white" />
           </span>
         )}
       </div>

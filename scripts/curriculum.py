@@ -40,7 +40,6 @@ THEMES = [
     ("grammaire", "Mots pour faire des phrases"),
 ]
 
-DUPLICATE_RATIO = 0.8
 MODULES_RANGE = (80, 100)
 LESSONS_RANGE = (2, 12)
 
@@ -132,6 +131,11 @@ def lessons_by_new_module(cur, origin):
     return out
 
 
+def is_covered(lesson, kept):
+    # Seuil de 80 % en entiers : en flottants, 12/15 tombait sous 0,8 * 15.
+    return 5 * len(lesson & kept) >= 4 * len(lesson)
+
+
 def compute_duplicates(cur, origin):
     """
     Plus grandes leçons d'abord (à égalité, la première des sources) : une leçon est une doublure
@@ -143,7 +147,7 @@ def compute_duplicates(cur, origin):
         signs = [(i, l) for i, l in enumerate(lessons) if l["type"] == "signs" and l["slugs"]]
         kept = []
         for _, l in sorted(signs, key=lambda x: (-len(x[1]["slugs"]), x[0])):
-            cover = next((k for k in kept if len(l["slugs"] & k["slugs"]) >= DUPLICATE_RATIO * len(l["slugs"])), None)
+            cover = next((k for k in kept if is_covered(l["slugs"], k["slugs"])), None)
             if cover is None:
                 kept.append(l)
             else:
@@ -188,6 +192,8 @@ def cmd_check(args):
             errors.append(f"module {k} : niveau hors 1-3 ({m.get('level')})")
         if str(m.get("title", "")).startswith(("Vocabulaire", "Phrases")):
             errors.append(f"module {k} : le titre commence par « Vocabulaire » ou « Phrases »")
+        if m.get("sizeException") and not str(m.get("note") or "").strip():
+            errors.append(f"module {k} : sizeException sans note")
     if not MODULES_RANGE[0] <= len(modules) <= MODULES_RANGE[1]:
         errors.append(f"{len(modules)} modules (attendu {MODULES_RANGE[0]}-{MODULES_RANGE[1]})")
 

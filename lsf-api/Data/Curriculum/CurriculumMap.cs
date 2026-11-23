@@ -35,6 +35,8 @@ public sealed class CurriculumMap
         return new CurriculumMap(file);
     }
 
+    public IReadOnlyList<CurriculumTheme> Themes => _file.Themes;
+
     public IReadOnlyList<CurriculumModule> Modules => _file.Modules;
 
     public IReadOnlyList<CurriculumDuplicate> Duplicates => _file.Duplicates;

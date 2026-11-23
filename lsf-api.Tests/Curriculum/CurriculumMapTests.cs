@@ -70,6 +70,21 @@ public class CurriculumMapTests
     }
 
     [Fact]
+    public void Load_RealFile_Has16ThemesAnd97ModulesResolvingToThemselves()
+    {
+        var map = CurriculumMap.Load(Path.Combine(AppContext.BaseDirectory, "Data", "curriculum.json"));
+
+        Assert.Equal(16, map.Themes.Count);
+        Assert.Equal(97, map.Modules.Count);
+        var themes = map.Themes.Select(t => t.Slug).ToHashSet();
+        Assert.All(map.Modules, m =>
+        {
+            Assert.Contains(m.Theme, themes);
+            Assert.Equal(m.Key, map.Resolve(m.Title, "Any", "signs")?.Module.Key);
+        });
+    }
+
+    [Fact]
     public void IsRetiredTitle_FalseForKeptTitle()
     {
         Assert.False(_map.IsRetiredTitle("Beta"));

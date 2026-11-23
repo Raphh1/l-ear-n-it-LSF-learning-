@@ -113,7 +113,7 @@ Le porteur peut relire ce fichier avant la migration : c'est le seul endroit où
 
 ## 9. Vérification attendue
 
-- Sur une **copie de la base locale** : avant/après, mêmes nombres de lignes dans `GameScores` et `UserSignStats` ; `UserLessonCompletions` ne baisse que des fusions de l'étape 3 ; chaque ligne de progression pointe vers une leçon publiée d'un module existant ; pour chaque utilisateur, le total d'étoiles ne baisse pas.
+- Sur une **copie de la base locale** : avant/après, mêmes nombres de lignes dans `GameScores` et `UserSignStats` ; `UserLessonCompletions` ne baisse que des fusions de l'étape 3 ; chaque ligne de progression pointe vers une leçon publiée d'un module existant ; pour chaque utilisateur, une leçon gardée a au moins autant d'étoiles que la meilleure des leçons fusionnées en elle (le total peut baisser d'autant que de leçons fusionnées : deux leçons à 3 étoiles n'en font plus qu'une).
 - **Base neuve** (volume Postgres vide) : le seeder arrive au même catalogue (mêmes modules, thèmes, nombre de leçons publiées) que la base migrée.
 - **Deuxième démarrage** : aucune ligne créée ni modifiée.
 - Nombre de modules entre 80 et 100, aucun module de plus de 12 leçons publiées ni de moins de 2 (sauf exception notée dans `curriculum.json`).

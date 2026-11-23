@@ -20,6 +20,8 @@ public class ModuleService(AppDbContext db, ProgressionService progression)
                 m.SortOrder,
                 m.Lessons.Count(l => l.IsPublished),
                 m.Lessons.Any(l => l.IsPublished && l.LessonType == "phrases"),
+                m.Lessons.Any(l => l.IsPublished && l.LessonType != "phrases"),
+                m.Theme,
                 null
             ))
             .ToListAsync();
@@ -40,6 +42,7 @@ public class ModuleService(AppDbContext db, ProgressionService progression)
                 m.Description,
                 m.Level,
                 m.SortOrder,
+                m.Theme,
                 m.Lessons
                     .Where(l => l.IsPublished)
                     .OrderBy(l => l.SortOrder)

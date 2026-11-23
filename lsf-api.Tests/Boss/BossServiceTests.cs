@@ -127,6 +127,51 @@ public class BossServiceTests
         Assert.Empty(seed.Db.UserBossVictories);
     }
 
+    private static void AddSignsToLessonA(ProgressionSeed seed, int count)
+    {
+        for (var i = 0; i < count; i++)
+        {
+            var sign = new Sign { Id = Guid.NewGuid(), Word = $"extra{i}", Slug = $"extra{i}", IsPublished = true };
+            seed.Db.Signs.Add(sign);
+            seed.Db.LessonSigns.Add(new LessonSign { LessonId = seed.A, SignId = sign.Id, SortOrder = 10 + i });
+        }
+        seed.Db.SaveChanges();
+    }
+
+    [Fact]
+    public async Task Get_ModuleWithFewSigns_ReturnsAll()
+    {
+        var (svc, seed) = Setup();
+
+        var boss = (await svc.GetAsync(seed.UserId, 1)).Value!;
+
+        Assert.Equal(4, boss.Signs.Count());
+    }
+
+    [Fact]
+    public async Task Get_ModuleWith30Signs_Returns20_SameOnEveryCall()
+    {
+        var (svc, seed) = Setup();
+        AddSignsToLessonA(seed, 26);
+
+        var first = (await svc.GetAsync(seed.UserId, 1)).Value!.Signs.Select(s => s.Id).ToList();
+        var second = (await svc.GetAsync(seed.UserId, 1)).Value!.Signs.Select(s => s.Id).ToList();
+
+        Assert.Equal(BossService.MaxSigns, first.Count);
+        Assert.Equal(first, second);
+    }
+
+    [Fact]
+    public async Task Complete_ModuleWith30Signs_WinsWith20Correct()
+    {
+        var (svc, seed) = Setup();
+        AddSignsToLessonA(seed, 26);
+
+        var result = (await svc.CompleteAsync(seed.UserId, 1, BossService.MaxSigns, 0)).Value!;
+
+        Assert.True(result.Won);
+    }
+
     [Fact]
     public async Task Complete_WrongCount_NotWon()
     {

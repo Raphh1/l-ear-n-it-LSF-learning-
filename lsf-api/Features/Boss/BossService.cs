@@ -12,6 +12,7 @@ public class BossService(AppDbContext db, ProgressionService progression, Progre
 {
     public const int XpBonus = 50;
     public const int MaxErrors = 3;
+    public const int MaxSigns = 20;
 
     public async Task<Result<BossDto>> GetAsync(Guid userId, int moduleId)
     {
@@ -49,7 +50,7 @@ public class BossService(AppDbContext db, ProgressionService progression, Progre
         return Result<BossResultDto>.Ok(new BossResultDto(true, true, XpBonus, award?.NewXpTotal));
     }
 
-    // Signes des leçons de signes et des phrases des leçons de phrases, sans doublon
+    // Signes des leçons de signes et des phrases des leçons de phrases, sans doublon, limités à MaxSigns par ordre d'Id (liste stable : CompleteAsync compte sur la même)
     private async Task<List<SignInLessonDto>> GetSignsAsync(int moduleId)
     {
         var lessons = db.Lessons.Where(l => l.ModuleId == moduleId && l.IsPublished);
@@ -61,6 +62,6 @@ public class BossService(AppDbContext db, ProgressionService progression, Progre
             .Select(s => new SignInLessonDto(s.Id, s.Word, s.Slug, s.ThumbnailUrl, s.VideoUrl, s.GifUrl, s.Difficulty))
             .ToListAsync();
 
-        return signs.DistinctBy(s => s.Id).ToList();
+        return signs.DistinctBy(s => s.Id).OrderBy(s => s.Id).Take(MaxSigns).ToList();
     }
 }

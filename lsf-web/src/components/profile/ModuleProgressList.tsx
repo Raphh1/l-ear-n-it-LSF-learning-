@@ -17,6 +17,8 @@ interface Props {
 }
 
 export function ModuleProgressList({ moduleProgress, totalModules, modulesStarted, isLoading }: Props) {
+  const started = moduleProgress.filter(item => item.completedLessons > 0);
+
   return (
     <ProfileSection
       title="Progression par module"
@@ -26,11 +28,14 @@ export function ModuleProgressList({ moduleProgress, totalModules, modulesStarte
         <div className="flex flex-col gap-3">
           {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-20" />)}
         </div>
-      ) : moduleProgress.length === 0 ? (
-        <p className="bg-white p-6 text-center font-bold">Aucun module disponible.</p>
+      ) : started.length === 0 ? (
+        <p className="bg-white p-6 text-center font-bold">
+          Aucun module commencé pour l&apos;instant.{' '}
+          <Link href="/modules" className="underline decoration-2 underline-offset-4">Voir les modules</Link>
+        </p>
       ) : (
         <ul className="flex flex-col gap-2">
-          {moduleProgress.map((item) => {
+          {started.map((item) => {
             const done = item.percent === 100;
             return (
               <li key={item.module.id}>

@@ -3,7 +3,7 @@ import { pickModuleToContinue, pickLessonToContinue } from '@/lib/continueLesson
 import type { Module, ModuleDetail, LessonSummary, ModuleProgress, LessonProgress } from '@/lib/types';
 
 const mod = (id: number, lessonCount: number, progress?: Partial<ModuleProgress> | null): Module => ({
-  id, title: `M${id}`, description: null, level: 1, sortOrder: id, lessonCount, hasPhraseLessons: false,
+  id, title: `M${id}`, description: null, level: 1, sortOrder: id, lessonCount, hasPhraseLessons: false, hasSignLessons: true, theme: 'bases',
   progress: progress === null ? null : progress ? { starsEarned: 0, starsMax: 3 * lessonCount, bossUnlocked: false, bossWon: false, ...progress } : undefined,
 });
 

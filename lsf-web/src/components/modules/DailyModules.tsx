@@ -14,7 +14,7 @@ export function getDailyModules(modules: Module[]): Module[] {
   const seed  = dateHash(today);
 
   return ([1, 2, 3] as const).flatMap(level => {
-    const pool = modules.filter(m => m.level === level && !m.hasPhraseLessons && m.lessonCount > 0);
+    const pool = modules.filter(m => m.level === level && m.lessonCount > 0);
     if (pool.length === 0) return [];
     return [pool[seed % pool.length]];
   });

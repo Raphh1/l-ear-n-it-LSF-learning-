@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, Hand, Search, X } from 'lucide-react';
+import { ArrowRight, Hand, Search, X } from 'lucide-react';
 import { modulesApi } from '@/lib/api/modules';
 import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
 import { ArcadeInput } from '@/components/arcade/ArcadeInput';
 import { CutBlock } from '@/components/arcade/CutBlock';
 import { Skeleton } from '@/components/arcade/Skeleton';
-import { SkewButton } from '@/components/arcade/SkewButton';
 import type { ArcadeColor } from '@/components/arcade/palette';
 import { DailyModules } from '@/components/modules/DailyModules';
 import { ModuleSection } from '@/components/modules/ModuleSection';
@@ -42,8 +41,7 @@ export default function ModulesPage() {
   const q = search.trim().toLowerCase();
   const matches = (m: Module) => !q || m.title.toLowerCase().includes(q) || !!m.description?.toLowerCase().includes(q);
   const sorted = [...modules].sort((a, b) => a.sortOrder - b.sortOrder).filter(matches);
-  const phraseModules = sorted.filter(m => m.hasPhraseLessons);
-  const byLevel = (level: number) => sorted.filter(m => m.level === level && !m.hasPhraseLessons);
+  const byLevel = (level: number) => sorted.filter(m => m.level === level);
   const resultCount = sorted.length;
   const summary = summarizeModules(modules);
 
@@ -91,9 +89,7 @@ export default function ModulesPage() {
             </p>
           ) : (
             <nav aria-label="Niveaux" className="flex flex-wrap gap-x-6 gap-y-2">
-              {levels.map(l => <a key={l.id} href={`#${l.id}`} className={anchorClass}>{l.label}</a>)}
-              <a href="#phrases-section" className={anchorClass}>Phrases</a>
-            </nav>
+              {levels.map(l => <a key={l.id} href={`#${l.id}`} className={anchorClass}>{l.label}</a>)}            </nav>
           )}
         </div>
 
@@ -130,26 +126,9 @@ export default function ModulesPage() {
                 <ModuleSection key={l.id} id={l.id} title={l.label} description={l.description} modules={items} />
               );
             })}
-            {phraseModules.length > 0 && (
-              <ModuleSection
-                id="phrases-section"
-                title="Construction de phrases"
-                description="Construis des phrases complètes en LSF, avec la grammaire visuelle propre à la langue des signes."
-                modules={phraseModules}
-              />
-            )}
           </div>
         )}
       </div>
-
-      <SkewButton
-        onClick={() => document.getElementById('phrases-section')?.scrollIntoView({ behavior: 'smooth' })}
-        className="fixed bottom-6 right-6 z-40"
-        aria-label="Aller aux phrases"
-      >
-        <span className="hidden sm:inline">Phrases</span>
-        <ArrowDown className="h-5 w-5" aria-hidden="true" />
-      </SkewButton>
     </div>
   );
 }

@@ -28,7 +28,7 @@ export default function GameLessonSelectPage() {
     modulesApi.getAll()
       .then(data => {
         const forGame = data
-          .filter(m => (lessonType === 'phrases' ? m.hasPhraseLessons : !m.hasPhraseLessons))
+          .filter(m => (lessonType === 'phrases' ? m.hasPhraseLessons : m.hasSignLessons))
           .sort((a, b) => a.sortOrder - b.sortOrder);
         setModules(forGame);
         setOpenModuleId(forGame[0]?.id ?? null);

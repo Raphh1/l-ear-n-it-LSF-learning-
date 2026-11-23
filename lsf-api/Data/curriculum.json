@@ -1,0 +1,4246 @@
+{
+  "themes": [
+    {
+      "slug": "bases",
+      "label": "Les bases"
+    },
+    {
+      "slug": "gens",
+      "label": "Les gens et la famille"
+    },
+    {
+      "slug": "emotions",
+      "label": "Émotions et opinions"
+    },
+    {
+      "slug": "corps-sante",
+      "label": "Corps et santé"
+    },
+    {
+      "slug": "nourriture",
+      "label": "Nourriture et cuisine"
+    },
+    {
+      "slug": "maison",
+      "label": "Maison et objets"
+    },
+    {
+      "slug": "vetements-achats",
+      "label": "Vêtements et achats"
+    },
+    {
+      "slug": "ville-voyage",
+      "label": "Ville, transports et voyages"
+    },
+    {
+      "slug": "nature",
+      "label": "Nature et animaux"
+    },
+    {
+      "slug": "temps",
+      "label": "Temps et météo"
+    },
+    {
+      "slug": "ecole-travail",
+      "label": "École et travail"
+    },
+    {
+      "slug": "loisirs",
+      "label": "Loisirs, sports et arts"
+    },
+    {
+      "slug": "societe",
+      "label": "Société et institutions"
+    },
+    {
+      "slug": "sciences-tech",
+      "label": "Sciences et technologie"
+    },
+    {
+      "slug": "communication",
+      "label": "Communication et culture sourde"
+    },
+    {
+      "slug": "grammaire",
+      "label": "Mots pour faire des phrases"
+    }
+  ],
+  "modules": [
+    {
+      "key": "bases-alphabet",
+      "title": "L'alphabet",
+      "description": "Épelle chaque lettre de A à Z avec la dactylologie, puis ton prénom.",
+      "theme": "bases",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "bases-chiffres",
+      "title": "Les chiffres et les nombres",
+      "description": "Compte de zéro à vingt, puis jusqu'aux grands nombres et aux fractions.",
+      "theme": "bases",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "bases-salutations",
+      "title": "Salutations et politesse",
+      "description": "Dis bonjour, merci et au revoir, et présente-toi en quelques signes.",
+      "theme": "bases",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "bases-questions",
+      "title": "Questions et pronoms",
+      "description": "Pose des questions avec qui, quoi, où, quand, et désigne les personnes.",
+      "theme": "bases",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "bases-couleurs",
+      "title": "Les couleurs",
+      "description": "Les couleurs de base, puis leurs nuances, pour décrire ce que tu vois.",
+      "theme": "bases",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "gens-famille",
+      "title": "La famille",
+      "description": "Parents, enfants, grands-parents et cousins : parle de tes proches.",
+      "theme": "gens",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "gens-vie-sociale",
+      "title": "Les gens et la vie sociale",
+      "description": "Les personnes autour de toi, les rencontres, inviter et s'excuser.",
+      "theme": "gens",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "gens-caractere",
+      "title": "Apparence et caractère",
+      "description": "Décris l'allure et la personnalité de quelqu'un, ses qualités et ses défauts.",
+      "theme": "gens",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "gens-relations",
+      "title": "Amitié et amour",
+      "description": "Câlins, complicité, couple et rupture : les mots des relations.",
+      "theme": "gens",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-base",
+      "title": "Les émotions",
+      "description": "Joie, tristesse, peur, colère : dis ce que tu ressens.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-sentiments-1",
+      "title": "Sentiments profonds",
+      "description": "Angoisse, chagrin, passion, pitié : exprime des sentiments plus forts.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-sentiments-2",
+      "title": "Humeurs et ressentis",
+      "description": "Rire, regret, stress, tendresse : nuance ton humeur du moment.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-avis",
+      "title": "Donner son avis",
+      "description": "Dis si tu es d'accord ou non, compare, choisis et argumente.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-idees-1",
+      "title": "Idées et concepts · 1",
+      "description": "Les mots abstraits pour parler d'une idée, d'une cause ou d'un effet.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-idees-2",
+      "title": "Idées et concepts · 2",
+      "description": "Méthode, problème, solution : d'autres mots pour raisonner.",
+      "theme": "emotions",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-corps",
+      "title": "Les parties du corps",
+      "description": "La tête, le visage, les bras et les jambes : nomme les parties du corps.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-corps-detail",
+      "title": "Le corps en détail",
+      "description": "Organes, articulations, respiration : va plus loin dans le corps.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-sante",
+      "title": "La santé",
+      "description": "Maladies, symptômes et médicaments : explique au médecin ce qui ne va pas.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-soins",
+      "title": "Se soigner",
+      "description": "L'hôpital, les soins et la santé mentale : prends soin de toi.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-urgences",
+      "title": "Urgences et sécurité",
+      "description": "Accident, incendie, secours : sache demander de l'aide vite.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-hygiene",
+      "title": "Beauté et hygiène",
+      "description": "Douche, coiffure, maquillage et ménage : les gestes pour prendre soin de soi.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-sexualite-2",
+      "title": "Consentement et identité",
+      "description": "Consentement, respect, orientation et identité de genre.",
+      "theme": "corps-sante",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-sexualite-1",
+      "title": "Sexualité et reproduction",
+      "description": "Anatomie, grossesse, contraception : les mots de la santé sexuelle.",
+      "theme": "corps-sante",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nourriture-aliments",
+      "title": "Les aliments",
+      "description": "Pain, fromage, viande et desserts : les aliments de tous les jours.",
+      "theme": "nourriture",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nourriture-repas",
+      "title": "Repas et gastronomie",
+      "description": "Au restaurant, les goûts et les spécialités françaises.",
+      "theme": "nourriture",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nourriture-boissons",
+      "title": "Les boissons",
+      "description": "Eau, café, jus ou thé : commande ce que tu veux boire.",
+      "theme": "nourriture",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nourriture-fruits-legumes",
+      "title": "Fruits et légumes",
+      "description": "Les fruits et les légumes du marché, de la pomme au brocoli.",
+      "theme": "nourriture",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nourriture-cuisine",
+      "title": "En cuisine",
+      "description": "Ustensiles et gestes : coupe, mélange et fais cuire.",
+      "theme": "nourriture",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "maison-maison",
+      "title": "La maison",
+      "description": "Les pièces, les meubles et les objets de la maison.",
+      "theme": "maison",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "maison-objets",
+      "title": "Les objets du quotidien",
+      "description": "Clé, montre, parapluie : les objets que tu utilises chaque jour.",
+      "theme": "maison",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "maison-bricolage",
+      "title": "Bricolage et réparations",
+      "description": "Outils, robinet, serrure : répare et entretiens la maison.",
+      "theme": "maison",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "maison-matieres",
+      "title": "Matières et textures",
+      "description": "Bois, métal, laine : dis de quoi c'est fait et ce que tu sens au toucher.",
+      "theme": "maison",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "vetements-achats-vetements",
+      "title": "Les vêtements",
+      "description": "Pantalon, pull, chaussures : nomme ce que tu portes.",
+      "theme": "vetements-achats",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "vetements-achats-mode",
+      "title": "La mode",
+      "description": "Bijoux, tenues et style : parle de mode et d'accessoires.",
+      "theme": "vetements-achats",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "vetements-achats-courses",
+      "title": "Faire les courses",
+      "description": "En magasin : demande un prix, paie et repars avec tes achats.",
+      "theme": "vetements-achats",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "vetements-achats-argent",
+      "title": "L'argent",
+      "description": "Billets, banque et prix : les mots de l'argent au quotidien.",
+      "theme": "vetements-achats",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "vetements-achats-budget",
+      "title": "Budget et finances",
+      "description": "Salaire, épargne, crédit : gère ton budget.",
+      "theme": "vetements-achats",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-ville",
+      "title": "La ville",
+      "description": "Rues, magasins et lieux publics : repère-toi en ville.",
+      "theme": "ville-voyage",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-architecture",
+      "title": "Architecture et monuments",
+      "description": "Bâtiments, châteaux et monuments : décris ce qui est construit.",
+      "theme": "ville-voyage",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-transports",
+      "title": "Les transports",
+      "description": "Bus, train, avion, vélo : choisis comment tu te déplaces.",
+      "theme": "ville-voyage",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-circuler",
+      "title": "Circuler et conduire",
+      "description": "Moteur, panne, quai et trajet : tout ce qui fait avancer le voyage.",
+      "theme": "ville-voyage",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-voyages",
+      "title": "Voyages et tourisme",
+      "description": "Hôtel, bagages, visites : prépare tes vacances.",
+      "theme": "ville-voyage",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ville-voyage-pays",
+      "title": "Pays et géographie",
+      "description": "Pays, nationalités, continents et paysages du monde.",
+      "theme": "ville-voyage",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-animaux",
+      "title": "Animaux familiers et sauvages",
+      "description": "Chien, chat, lion, éléphant : les animaux familiers et sauvages.",
+      "theme": "nature",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-monde-animal",
+      "title": "Le monde animal",
+      "description": "Plumes, pattes et nids, puis les animaux de la mer.",
+      "theme": "nature",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-ferme",
+      "title": "La ferme",
+      "description": "Vaches, poules, récoltes : la vie à la ferme et aux champs.",
+      "theme": "nature",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-jardin",
+      "title": "Le jardin et les petites bêtes",
+      "description": "Fleurs, plantes, insectes : observe ce qui vit au jardin.",
+      "theme": "nature",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-nature",
+      "title": "La nature",
+      "description": "Forêts, montagnes, rivières : décris les paysages.",
+      "theme": "nature",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "nature-ecologie",
+      "title": "Écologie et environnement",
+      "description": "Déchets, énergie, climat : agis pour la planète.",
+      "theme": "nature",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "temps-calendrier",
+      "title": "Les jours et le calendrier",
+      "description": "Hier, aujourd'hui, demain et les jours de la semaine.",
+      "theme": "temps",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "temps-mois-saisons",
+      "title": "Les mois et les saisons",
+      "description": "De janvier à décembre, du printemps à l'hiver.",
+      "theme": "temps",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "temps-meteo",
+      "title": "La météo",
+      "description": "Soleil, pluie, orage : dis le temps qu'il fait.",
+      "theme": "temps",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "temps-heure-duree",
+      "title": "L'heure et la durée",
+      "description": "Donne l'heure, parle de ta journée, du passé et de tes projets.",
+      "theme": "temps",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-ecole",
+      "title": "À l'école",
+      "description": "La classe, le professeur, les cahiers : la vie à l'école.",
+      "theme": "ecole-travail",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-maths",
+      "title": "Les maths et les mesures",
+      "description": "Calculs, formes, mètres et kilos : compte et mesure.",
+      "theme": "ecole-travail",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-metiers",
+      "title": "Les métiers",
+      "description": "Médecin, boulanger, facteur : qui fait quoi ?",
+      "theme": "ecole-travail",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-travail",
+      "title": "Le monde du travail",
+      "description": "Emploi, chef, contrat, réunion : les mots du travail.",
+      "theme": "ecole-travail",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-carriere",
+      "title": "Carrière et entreprise",
+      "description": "Projets, promotion, usine ou stage : avance dans ta vie professionnelle.",
+      "theme": "ecole-travail",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-matieres",
+      "title": "Les matières scolaires",
+      "description": "Français, histoire, sciences : ce que tu apprends en classe.",
+      "theme": "ecole-travail",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-sports",
+      "title": "Les sports",
+      "description": "Football, natation, course : parle des sports que tu pratiques.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-competitions",
+      "title": "Sports d'équipe et compétitions",
+      "description": "Match, arbitre, médaille : joue en équipe et vise la victoire.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-jeux",
+      "title": "Jeux et loisirs",
+      "description": "Jeux de cartes, balades, collections : occupe ton temps libre.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-musique",
+      "title": "La musique",
+      "description": "Chanter, jouer d'un instrument, aller au concert.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-arts",
+      "title": "Dessin et arts",
+      "description": "Crayon, pinceau, exposition : crée et parle d'art.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-spectacle",
+      "title": "Cinéma, danse et spectacle",
+      "description": "Film, scène, chorégraphie : sors voir un spectacle.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-fetes",
+      "title": "Les fêtes",
+      "description": "Anniversaire, Noël, mariage : souhaite et célèbre.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-livres",
+      "title": "Livres, contes et magie",
+      "description": "Romans, poèmes, dragons et sorciers : raconte des histoires.",
+      "theme": "loisirs",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-justice",
+      "title": "Droits et justice",
+      "description": "Loi, procès, témoin, verdict : les droits et la justice.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-crime",
+      "title": "Crime et police",
+      "description": "Vol, enquête, suspect : le vocabulaire des faits divers.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-armee",
+      "title": "L'armée et la guerre",
+      "description": "Soldats, armes, batailles : parle de la guerre et de la défense.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-histoire",
+      "title": "Rois et histoire",
+      "description": "Rois, chevaliers, empires : voyage dans l'histoire.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-religion",
+      "title": "Religions et croyances",
+      "description": "Églises, prières, fêtes religieuses : les religions du monde.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-deuil",
+      "title": "La mort et le deuil",
+      "description": "Décès, enterrement, cimetière : parler de la perte d'un proche.",
+      "theme": "societe",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-etat",
+      "title": "L'État et la société",
+      "description": "Nation, région, peuple, révolution : les mots de la vie collective.",
+      "theme": "societe",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-medias",
+      "title": "Les médias",
+      "description": "Journal, radio, télé, réseaux : suis l'actualité.",
+      "theme": "societe",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-politique",
+      "title": "La vie politique",
+      "description": "Élections, président, parlement : comprends la démocratie.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-philosophie",
+      "title": "Philosophie et valeurs",
+      "description": "Respect, courage, sagesse : réfléchis à ce qui compte.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "sciences-tech-sciences",
+      "title": "Sciences et espace",
+      "description": "Laboratoire, expériences, planètes et étoiles : découvre la science.",
+      "theme": "sciences-tech",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "sciences-tech-appareils",
+      "title": "Les appareils",
+      "description": "Téléphone, ordinateur, écran : les machines de tous les jours.",
+      "theme": "sciences-tech",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "sciences-tech-internet",
+      "title": "Internet et jeux vidéo",
+      "description": "Réseaux sociaux, applis, manettes : la vie en ligne.",
+      "theme": "sciences-tech",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "communication-sourds",
+      "title": "La communauté sourde",
+      "description": "Surdité, LSF, interprètes : découvre la culture sourde.",
+      "theme": "communication",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "communication-courrier",
+      "title": "Courrier et documents",
+      "description": "Lettre, colis, formulaire, signature : gère tes papiers.",
+      "theme": "communication",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "communication-langues",
+      "title": "Langues et communication",
+      "description": "Langues du monde, conversation, malentendus : parle des langues.",
+      "theme": "communication",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-adjectifs",
+      "title": "Adjectifs et adverbes",
+      "description": "Grand, petit, rapide, beaucoup, ici : décris et précise.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-adjectifs-quotidien",
+      "title": "Adjectifs du quotidien",
+      "description": "Drôle, parfait, sérieux, étrange : d'autres adjectifs pour tous les jours.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-verbes-courants-1",
+      "title": "Verbes courants · 1",
+      "description": "Raconter, sauver, oser : enrichis tes phrases avec de nouveaux verbes.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-verbes-courants-2",
+      "title": "Verbes courants · 2",
+      "description": "Douter, remercier, inventer : encore des verbes pour tout dire.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-1",
+      "title": "Verbes d'action · A à C",
+      "description": "Des participes et les verbes d'action qui vont avec, de A à C.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-2",
+      "title": "Verbes d'action · C à E",
+      "description": "Des participes et les verbes d'action qui vont avec, de C à E.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-3",
+      "title": "Verbes d'action · E à H",
+      "description": "Des participes et les verbes d'action qui vont avec, de E à H.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-4",
+      "title": "Verbes d'action · H à P",
+      "description": "Des participes et les verbes d'action qui vont avec, de H à P.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-5",
+      "title": "Verbes d'action · P à R",
+      "description": "Des participes et les verbes d'action qui vont avec, de P à R.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-actions-6",
+      "title": "Verbes d'action · R à Z",
+      "description": "Des participes et les verbes d'action qui vont avec, de R à Z.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-positions",
+      "title": "Positions et directions",
+      "description": "Devant, derrière, à gauche, au nord : situe les choses dans l'espace.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-situations",
+      "title": "Situations et événements",
+      "description": "Crise, incident, occasion : raconte ce qui arrive.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-argot",
+      "title": "Argot et insultes",
+      "description": "Les mots familiers et les insultes, pour les comprendre quand on te les signe.",
+      "theme": "grammaire",
+      "level": 1,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-verbes",
+      "title": "Les verbes du quotidien",
+      "description": "Manger, dormir, aller, parler : les verbes de base.",
+      "theme": "grammaire",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    }
+  ],
+  "sources": [
+    {
+      "module": "L'alphabet LSF",
+      "to": "bases-alphabet"
+    },
+    {
+      "module": "Phrases : Alphabet",
+      "to": "bases-alphabet"
+    },
+    {
+      "module": "Les chiffres en LSF",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Les chiffres et nombres",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Phrases : Chiffres",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Les grands nombres",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Vocabulaire : Nombres avancés",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Phrases : Nombres avancés",
+      "to": "bases-chiffres"
+    },
+    {
+      "module": "Salutations & Politesse",
+      "to": "bases-salutations"
+    },
+    {
+      "module": "Salutations et politesse",
+      "to": "bases-salutations"
+    },
+    {
+      "module": "Vocabulaire : Salutations",
+      "to": "bases-salutations"
+    },
+    {
+      "module": "Salutations et présentations",
+      "to": "bases-salutations"
+    },
+    {
+      "module": "Phrases : Salutations",
+      "to": "bases-salutations"
+    },
+    {
+      "module": "Poser des questions",
+      "to": "bases-questions"
+    },
+    {
+      "module": "Les pronoms",
+      "to": "bases-questions"
+    },
+    {
+      "module": "Questions et pronoms",
+      "to": "bases-questions"
+    },
+    {
+      "module": "Phrases : Questions & Pronoms",
+      "to": "bases-questions"
+    },
+    {
+      "module": "Les couleurs en LSF",
+      "to": "bases-couleurs"
+    },
+    {
+      "module": "Les couleurs",
+      "to": "bases-couleurs"
+    },
+    {
+      "module": "Vocabulaire : Couleurs",
+      "to": "bases-couleurs"
+    },
+    {
+      "module": "Nuances de couleurs",
+      "to": "bases-couleurs"
+    },
+    {
+      "module": "Phrases : Couleurs",
+      "to": "bases-couleurs"
+    },
+    {
+      "module": "La famille",
+      "to": "gens-famille"
+    },
+    {
+      "module": "La famille en LSF",
+      "to": "gens-famille"
+    },
+    {
+      "module": "Vocabulaire : Famille",
+      "to": "gens-famille"
+    },
+    {
+      "module": "Phrases : Famille",
+      "to": "gens-famille"
+    },
+    {
+      "module": "Vocabulaire : Les gens",
+      "to": "gens-vie-sociale"
+    },
+    {
+      "module": "La vie sociale",
+      "to": "gens-vie-sociale"
+    },
+    {
+      "module": "Phrases : Les gens",
+      "to": "gens-vie-sociale"
+    },
+    {
+      "module": "Vocabulaire : Caractère & Qualités",
+      "to": "gens-caractere"
+    },
+    {
+      "module": "Décrire les gens",
+      "to": "gens-caractere"
+    },
+    {
+      "module": "Phrases : Caractère & Qualités",
+      "to": "gens-caractere"
+    },
+    {
+      "module": "Vocabulaire : Relations sociales",
+      "to": "gens-relations"
+    },
+    {
+      "module": "Phrases : Relations sociales",
+      "to": "gens-relations"
+    },
+    {
+      "module": "Les relations amoureuses",
+      "to": "gens-relations"
+    },
+    {
+      "module": "Les émotions",
+      "to": "emotions-base"
+    },
+    {
+      "module": "Les émotions et les sentiments",
+      "to": "emotions-base"
+    },
+    {
+      "module": "Les émotions en LSF",
+      "to": "emotions-base"
+    },
+    {
+      "module": "Phrases : Émotions",
+      "to": "emotions-base"
+    },
+    {
+      "module": "Parler de ses émotions",
+      "to": "emotions-base"
+    },
+    {
+      "module": "Vocabulaire : Sentiments & Émotions avancés",
+      "lessons": [
+        {
+          "title": "Sentiments & Émotions avancés — partie 1",
+          "type": "signs",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — partie 2",
+          "type": "signs",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — partie 3",
+          "type": "signs",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — partie 4",
+          "type": "signs",
+          "to": "emotions-sentiments-2"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — partie 5",
+          "type": "signs",
+          "to": "emotions-sentiments-2"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — partie 6",
+          "type": "signs",
+          "to": "emotions-sentiments-2"
+        }
+      ]
+    },
+    {
+      "module": "Nuances émotionnelles",
+      "to": "emotions-sentiments-1"
+    },
+    {
+      "module": "Phrases : Sentiments & Émotions avancés",
+      "lessons": [
+        {
+          "title": "Sentiments & Émotions avancés — phrases",
+          "type": "phrases",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 2",
+          "type": "phrases",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 3",
+          "type": "phrases",
+          "to": "emotions-sentiments-1"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 4",
+          "type": "phrases",
+          "to": "emotions-sentiments-2"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 5",
+          "type": "phrases",
+          "to": "emotions-sentiments-2"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 6",
+          "type": "phrases",
+          "to": "emotions-sentiments-2"
+        },
+        {
+          "title": "Sentiments & Émotions avancés — phrases 7",
+          "type": "phrases",
+          "to": "emotions-sentiments-2"
+        }
+      ]
+    },
+    {
+      "module": "Sentiments avancés",
+      "to": "emotions-sentiments-1"
+    },
+    {
+      "module": "Donner son avis",
+      "to": "emotions-avis"
+    },
+    {
+      "module": "Vocabulaire : Opinions & Débat",
+      "to": "emotions-avis"
+    },
+    {
+      "module": "Phrases : Opinions & Débat",
+      "to": "emotions-avis"
+    },
+    {
+      "module": "Donner son opinion",
+      "to": "emotions-avis"
+    },
+    {
+      "module": "Vocabulaire : Idées & Concepts",
+      "lessons": [
+        {
+          "title": "Idées & Concepts — partie 1",
+          "type": "signs",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — partie 2",
+          "type": "signs",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — partie 3",
+          "type": "signs",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — partie 4",
+          "type": "signs",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — partie 5",
+          "type": "signs",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — partie 6",
+          "type": "signs",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — partie 7",
+          "type": "signs",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — partie 8",
+          "type": "signs",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — partie 9",
+          "type": "signs",
+          "to": "emotions-idees-2"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Idées & Concepts",
+      "lessons": [
+        {
+          "title": "Idées & Concepts — phrases",
+          "type": "phrases",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — phrases 2",
+          "type": "phrases",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — phrases 3",
+          "type": "phrases",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — phrases 4",
+          "type": "phrases",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — phrases 5",
+          "type": "phrases",
+          "to": "emotions-idees-1"
+        },
+        {
+          "title": "Idées & Concepts — phrases 6",
+          "type": "phrases",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — phrases 7",
+          "type": "phrases",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — phrases 8",
+          "type": "phrases",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — phrases 9",
+          "type": "phrases",
+          "to": "emotions-idees-2"
+        },
+        {
+          "title": "Idées & Concepts — phrases 10",
+          "type": "phrases",
+          "to": "emotions-idees-2"
+        }
+      ]
+    },
+    {
+      "module": "Le corps humain",
+      "lessons": [
+        {
+          "title": "La tête et le visage",
+          "type": "signs",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Les parties du corps",
+          "type": "signs",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Le corps",
+          "type": "signs",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Organes et articulations",
+          "type": "phrases",
+          "to": "corps-sante-corps-detail"
+        },
+        {
+          "title": "Le corps humain — leçon 2",
+          "type": "phrases",
+          "to": "corps-sante-corps-detail"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Corps humain",
+      "lessons": [
+        {
+          "title": "Corps humain — partie 1",
+          "type": "signs",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Corps humain — partie 2",
+          "type": "signs",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Corps humain — partie 3",
+          "type": "signs",
+          "to": "corps-sante-corps-detail"
+        },
+        {
+          "title": "Corps humain — partie 4",
+          "type": "signs",
+          "to": "corps-sante-corps-detail"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Corps humain",
+      "lessons": [
+        {
+          "title": "Corps humain — phrases",
+          "type": "phrases",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Corps humain — phrases 2",
+          "type": "phrases",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Corps humain — phrases 3",
+          "type": "phrases",
+          "to": "corps-sante-corps"
+        },
+        {
+          "title": "Corps humain — phrases 4",
+          "type": "phrases",
+          "to": "corps-sante-corps-detail"
+        },
+        {
+          "title": "Corps humain — phrases 5",
+          "type": "phrases",
+          "to": "corps-sante-corps-detail"
+        },
+        {
+          "title": "Corps humain — phrases 6",
+          "type": "phrases",
+          "to": "corps-sante-corps-detail"
+        }
+      ]
+    },
+    {
+      "module": "Le corps en détail",
+      "to": "corps-sante-corps-detail"
+    },
+    {
+      "module": "La santé",
+      "to": "corps-sante-sante"
+    },
+    {
+      "module": "La santé et le corps médical",
+      "lessons": [
+        {
+          "title": "Les maladies et symptômes",
+          "type": "signs",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "L'hôpital et les soins",
+          "type": "signs",
+          "to": "corps-sante-soins"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Santé & Médecine",
+      "lessons": [
+        {
+          "title": "Santé & Médecine — partie 1",
+          "type": "signs",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — partie 2",
+          "type": "signs",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — partie 3",
+          "type": "signs",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — partie 4",
+          "type": "signs",
+          "to": "corps-sante-soins"
+        },
+        {
+          "title": "Santé & Médecine — partie 5",
+          "type": "signs",
+          "to": "corps-sante-soins"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Santé & Médecine",
+      "lessons": [
+        {
+          "title": "Santé & Médecine — phrases",
+          "type": "phrases",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — phrases 2",
+          "type": "phrases",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — phrases 3",
+          "type": "phrases",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — phrases 4",
+          "type": "phrases",
+          "to": "corps-sante-sante"
+        },
+        {
+          "title": "Santé & Médecine — phrases 5",
+          "type": "phrases",
+          "to": "corps-sante-soins"
+        },
+        {
+          "title": "Santé & Médecine — phrases 6",
+          "type": "phrases",
+          "to": "corps-sante-soins"
+        },
+        {
+          "title": "Santé & Médecine — phrases 7",
+          "type": "phrases",
+          "to": "corps-sante-soins"
+        }
+      ]
+    },
+    {
+      "module": "La santé et le médecin",
+      "to": "corps-sante-sante"
+    },
+    {
+      "module": "Santé mentale",
+      "to": "corps-sante-soins"
+    },
+    {
+      "module": "Santé et urgences",
+      "lessons": [
+        {
+          "title": "Chez le médecin",
+          "type": "phrases",
+          "to": "corps-sante-soins"
+        },
+        {
+          "title": "Situations d'urgence",
+          "type": "phrases",
+          "to": "corps-sante-urgences"
+        }
+      ]
+    },
+    {
+      "module": "La santé mentale",
+      "to": "corps-sante-soins"
+    },
+    {
+      "module": "Urgences et sécurité",
+      "to": "corps-sante-urgences"
+    },
+    {
+      "module": "Vocabulaire : Urgences & Sécurité",
+      "to": "corps-sante-urgences"
+    },
+    {
+      "module": "Phrases : Urgences & Sécurité",
+      "to": "corps-sante-urgences"
+    },
+    {
+      "module": "Beauté et hygiène",
+      "to": "corps-sante-hygiene"
+    },
+    {
+      "module": "Vocabulaire : Beauté & Hygiène",
+      "to": "corps-sante-hygiene"
+    },
+    {
+      "module": "Phrases : Beauté & Hygiène",
+      "to": "corps-sante-hygiene"
+    },
+    {
+      "module": "Éducation sexuelle et santé reproductive",
+      "lessons": [
+        {
+          "title": "Anatomie et physiologie",
+          "type": "signs",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Reproduction et sexualité",
+          "type": "signs",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Contraception et prévention",
+          "type": "signs",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Hygiène et santé sexuelle",
+          "type": "signs",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Consentement et relations saines",
+          "type": "signs",
+          "to": "corps-sante-sexualite-2"
+        },
+        {
+          "title": "Identité et orientation sexuelle",
+          "type": "signs",
+          "to": "corps-sante-sexualite-2"
+        },
+        {
+          "title": "Enjeux et bien-être",
+          "type": "signs",
+          "to": "corps-sante-sexualite-2"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Éducation Sexuelle",
+      "to": "corps-sante-sexualite-1"
+    },
+    {
+      "module": "Phrases : Éducation Sexuelle",
+      "lessons": [
+        {
+          "title": "Éducation Sexuelle — phrases",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 2",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 3",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-1"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 4",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-2"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 5",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-2"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 6",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-2"
+        },
+        {
+          "title": "Éducation Sexuelle — phrases 7",
+          "type": "phrases",
+          "to": "corps-sante-sexualite-2"
+        }
+      ]
+    },
+    {
+      "module": "La nourriture",
+      "to": "nourriture-aliments"
+    },
+    {
+      "module": "La nourriture et les boissons",
+      "lessons": [
+        {
+          "title": "Les aliments de base",
+          "type": "signs",
+          "to": "nourriture-aliments"
+        },
+        {
+          "title": "Les boissons",
+          "type": "signs",
+          "to": "nourriture-boissons"
+        },
+        {
+          "title": "Les fruits et légumes",
+          "type": "signs",
+          "to": "nourriture-fruits-legumes"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Nourriture",
+      "to": "nourriture-aliments"
+    },
+    {
+      "module": "Phrases : Nourriture",
+      "lessons": [
+        {
+          "title": "Nourriture — phrases",
+          "type": "phrases",
+          "to": "nourriture-aliments"
+        },
+        {
+          "title": "Nourriture — phrases 2",
+          "type": "phrases",
+          "to": "nourriture-aliments"
+        },
+        {
+          "title": "Nourriture — phrases 3",
+          "type": "phrases",
+          "to": "nourriture-aliments"
+        },
+        {
+          "title": "Nourriture — phrases 4",
+          "type": "phrases",
+          "to": "nourriture-repas"
+        },
+        {
+          "title": "Nourriture — phrases 5",
+          "type": "phrases",
+          "to": "nourriture-repas"
+        },
+        {
+          "title": "Nourriture — phrases 6",
+          "type": "phrases",
+          "to": "nourriture-repas"
+        }
+      ]
+    },
+    {
+      "module": "Goûts et saveurs",
+      "to": "nourriture-repas"
+    },
+    {
+      "module": "La gastronomie française",
+      "to": "nourriture-repas"
+    },
+    {
+      "module": "Nourriture et repas",
+      "to": "nourriture-repas"
+    },
+    {
+      "module": "Phrases : Divers",
+      "lessons": [
+        {
+          "title": "Divers — phrases 2",
+          "type": "phrases",
+          "to": "nourriture-repas"
+        },
+        {
+          "title": "Divers — phrases 3",
+          "type": "phrases",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Divers — phrases",
+          "type": "phrases",
+          "to": "sciences-tech-sciences"
+        },
+        {
+          "title": "Divers — phrases 4",
+          "type": "phrases",
+          "to": "grammaire-situations"
+        }
+      ]
+    },
+    {
+      "module": "Les boissons",
+      "to": "nourriture-boissons"
+    },
+    {
+      "module": "Vocabulaire : Boissons",
+      "to": "nourriture-boissons"
+    },
+    {
+      "module": "Phrases : Boissons",
+      "to": "nourriture-boissons"
+    },
+    {
+      "module": "Les fruits",
+      "to": "nourriture-fruits-legumes"
+    },
+    {
+      "module": "Les légumes",
+      "to": "nourriture-fruits-legumes"
+    },
+    {
+      "module": "Fruits et légumes",
+      "to": "nourriture-fruits-legumes"
+    },
+    {
+      "module": "Phrases : Fruits & Légumes",
+      "to": "nourriture-fruits-legumes"
+    },
+    {
+      "module": "La cuisine",
+      "to": "nourriture-cuisine"
+    },
+    {
+      "module": "En cuisine",
+      "to": "nourriture-cuisine"
+    },
+    {
+      "module": "Vocabulaire : Cuisine & Ustensiles",
+      "to": "nourriture-cuisine"
+    },
+    {
+      "module": "Dans la cuisine",
+      "to": "nourriture-cuisine"
+    },
+    {
+      "module": "Phrases : Cuisine & Ustensiles",
+      "to": "nourriture-cuisine"
+    },
+    {
+      "module": "La maison",
+      "to": "maison-maison"
+    },
+    {
+      "module": "La maison et les pièces",
+      "to": "maison-maison"
+    },
+    {
+      "module": "Vocabulaire : Maison & Meubles",
+      "lessons": [
+        {
+          "title": "Maison & Meubles — partie 1",
+          "type": "signs",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — partie 2",
+          "type": "signs",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — partie 3",
+          "type": "signs",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — partie 4",
+          "type": "signs",
+          "to": "maison-bricolage"
+        },
+        {
+          "title": "Maison & Meubles — partie 5",
+          "type": "signs",
+          "to": "maison-bricolage"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Maison & Meubles",
+      "lessons": [
+        {
+          "title": "Maison & Meubles — phrases",
+          "type": "phrases",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — phrases 2",
+          "type": "phrases",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — phrases 3",
+          "type": "phrases",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — phrases 4",
+          "type": "phrases",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — phrases 5",
+          "type": "phrases",
+          "to": "maison-maison"
+        },
+        {
+          "title": "Maison & Meubles — phrases 6",
+          "type": "phrases",
+          "to": "maison-bricolage"
+        },
+        {
+          "title": "Maison & Meubles — phrases 7",
+          "type": "phrases",
+          "to": "maison-bricolage"
+        }
+      ]
+    },
+    {
+      "module": "Les objets du quotidien",
+      "to": "maison-objets"
+    },
+    {
+      "module": "Vocabulaire : Objets du quotidien",
+      "to": "maison-objets"
+    },
+    {
+      "module": "Phrases : Objets du quotidien",
+      "to": "maison-objets"
+    },
+    {
+      "module": "Le bricolage",
+      "to": "maison-bricolage"
+    },
+    {
+      "module": "Vocabulaire : Outils & Bricolage",
+      "to": "maison-bricolage"
+    },
+    {
+      "module": "Outils et bricolage",
+      "to": "maison-bricolage"
+    },
+    {
+      "module": "Phrases : Outils & Bricolage",
+      "to": "maison-bricolage"
+    },
+    {
+      "module": "Matières et textures",
+      "to": "maison-matieres"
+    },
+    {
+      "module": "Vocabulaire : Matières & Textures",
+      "to": "maison-matieres"
+    },
+    {
+      "module": "Phrases : Matières & Textures",
+      "to": "maison-matieres"
+    },
+    {
+      "module": "Les matières et textures",
+      "to": "maison-matieres"
+    },
+    {
+      "module": "Les vêtements",
+      "to": "vetements-achats-vetements"
+    },
+    {
+      "module": "Vocabulaire : Vêtements",
+      "lessons": [
+        {
+          "title": "Vêtements — partie 1",
+          "type": "signs",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — partie 2",
+          "type": "signs",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — partie 3",
+          "type": "signs",
+          "to": "vetements-achats-mode"
+        },
+        {
+          "title": "Vêtements — partie 4",
+          "type": "signs",
+          "to": "vetements-achats-mode"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Vêtements",
+      "lessons": [
+        {
+          "title": "Vêtements — phrases",
+          "type": "phrases",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — phrases 2",
+          "type": "phrases",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — phrases 3",
+          "type": "phrases",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — phrases 4",
+          "type": "phrases",
+          "to": "vetements-achats-vetements"
+        },
+        {
+          "title": "Vêtements — phrases 5",
+          "type": "phrases",
+          "to": "vetements-achats-mode"
+        },
+        {
+          "title": "Vêtements — phrases 6",
+          "type": "phrases",
+          "to": "vetements-achats-mode"
+        },
+        {
+          "title": "Vêtements — phrases 7",
+          "type": "phrases",
+          "to": "vetements-achats-mode"
+        }
+      ]
+    },
+    {
+      "module": "Les achats et la mode",
+      "to": "vetements-achats-mode"
+    },
+    {
+      "module": "Le shopping et l'argent",
+      "lessons": [
+        {
+          "title": "Faire les courses",
+          "type": "signs",
+          "to": "vetements-achats-courses"
+        },
+        {
+          "title": "L'argent",
+          "type": "signs",
+          "to": "vetements-achats-argent"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Shopping & Argent",
+      "to": "vetements-achats-courses"
+    },
+    {
+      "module": "Les achats et l'argent",
+      "lessons": [
+        {
+          "title": "En magasin",
+          "type": "phrases",
+          "to": "vetements-achats-courses"
+        },
+        {
+          "title": "La banque et l'argent",
+          "type": "phrases",
+          "to": "vetements-achats-argent"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Shopping & Argent",
+      "to": "vetements-achats-courses"
+    },
+    {
+      "module": "Argent et finances",
+      "to": "vetements-achats-argent"
+    },
+    {
+      "module": "Vocabulaire : Argent & Finances",
+      "lessons": [
+        {
+          "title": "Argent & Finances — partie 1",
+          "type": "signs",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — partie 2",
+          "type": "signs",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — partie 3",
+          "type": "signs",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — partie 4",
+          "type": "signs",
+          "to": "vetements-achats-budget"
+        },
+        {
+          "title": "Argent & Finances — partie 5",
+          "type": "signs",
+          "to": "vetements-achats-budget"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Argent & Finances",
+      "lessons": [
+        {
+          "title": "Argent & Finances — phrases",
+          "type": "phrases",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — phrases 2",
+          "type": "phrases",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — phrases 3",
+          "type": "phrases",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — phrases 4",
+          "type": "phrases",
+          "to": "vetements-achats-argent"
+        },
+        {
+          "title": "Argent & Finances — phrases 5",
+          "type": "phrases",
+          "to": "vetements-achats-budget"
+        },
+        {
+          "title": "Argent & Finances — phrases 6",
+          "type": "phrases",
+          "to": "vetements-achats-budget"
+        }
+      ]
+    },
+    {
+      "module": "Finances du quotidien",
+      "to": "vetements-achats-budget"
+    },
+    {
+      "module": "L'argent et les finances",
+      "to": "vetements-achats-budget"
+    },
+    {
+      "module": "Phrases : Économie & Argent",
+      "to": "vetements-achats-budget"
+    },
+    {
+      "module": "Les lieux",
+      "to": "ville-voyage-ville"
+    },
+    {
+      "module": "La ville et ses lieux",
+      "to": "ville-voyage-ville"
+    },
+    {
+      "module": "Vocabulaire : Ville & Lieux",
+      "to": "ville-voyage-ville"
+    },
+    {
+      "module": "La vie quotidienne",
+      "lessons": [
+        {
+          "title": "Se déplacer en ville",
+          "type": "phrases",
+          "to": "ville-voyage-ville"
+        },
+        {
+          "title": "Les activités du jour",
+          "type": "phrases",
+          "to": "temps-heure-duree"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Ville & Lieux",
+      "to": "ville-voyage-ville"
+    },
+    {
+      "module": "Architecture et bâtiments",
+      "to": "ville-voyage-architecture"
+    },
+    {
+      "module": "Vocabulaire : Architecture & Bâtiments",
+      "to": "ville-voyage-architecture"
+    },
+    {
+      "module": "Phrases : Architecture & Bâtiments",
+      "to": "ville-voyage-architecture"
+    },
+    {
+      "module": "Les transports",
+      "to": "ville-voyage-transports"
+    },
+    {
+      "module": "Vocabulaire : Transport",
+      "lessons": [
+        {
+          "title": "Transport — partie 1",
+          "type": "signs",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — partie 2",
+          "type": "signs",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — partie 3",
+          "type": "signs",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — partie 4",
+          "type": "signs",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — partie 5",
+          "type": "signs",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — partie 6",
+          "type": "signs",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — partie 7",
+          "type": "signs",
+          "to": "ville-voyage-circuler"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Transport",
+      "lessons": [
+        {
+          "title": "Transport — phrases",
+          "type": "phrases",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — phrases 2",
+          "type": "phrases",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — phrases 3",
+          "type": "phrases",
+          "to": "ville-voyage-transports"
+        },
+        {
+          "title": "Transport — phrases 4",
+          "type": "phrases",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — phrases 5",
+          "type": "phrases",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — phrases 6",
+          "type": "phrases",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — phrases 7",
+          "type": "phrases",
+          "to": "ville-voyage-circuler"
+        },
+        {
+          "title": "Transport — phrases 8",
+          "type": "phrases",
+          "to": "ville-voyage-circuler"
+        }
+      ]
+    },
+    {
+      "module": "Voyages et tourisme",
+      "to": "ville-voyage-voyages"
+    },
+    {
+      "module": "Vocabulaire : Voyages & Tourisme",
+      "to": "ville-voyage-voyages"
+    },
+    {
+      "module": "Phrases : Voyages & Tourisme",
+      "to": "ville-voyage-voyages"
+    },
+    {
+      "module": "Vocabulaire : Pays & Nationalités",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Géographie et pays",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Les pays et nationalités",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Géographie avancée",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Phrases : Pays & Nationalités",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Phrases : Géographie & Pays",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Voyage et géographie",
+      "to": "ville-voyage-pays"
+    },
+    {
+      "module": "Les animaux",
+      "lessons": [
+        {
+          "title": "Animaux familiers et sauvages",
+          "type": "signs",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux marins",
+          "type": "phrases",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux de la ferme",
+          "type": "phrases",
+          "to": "nature-ferme"
+        }
+      ]
+    },
+    {
+      "module": "Les animaux en LSF",
+      "to": "nature-animaux"
+    },
+    {
+      "module": "Vocabulaire : Animaux",
+      "lessons": [
+        {
+          "title": "Animaux — partie 1",
+          "type": "signs",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — partie 2",
+          "type": "signs",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — partie 3",
+          "type": "signs",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — partie 4",
+          "type": "signs",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux — partie 5",
+          "type": "signs",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux — partie 6",
+          "type": "signs",
+          "to": "nature-monde-animal"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Animaux",
+      "lessons": [
+        {
+          "title": "Animaux — phrases",
+          "type": "phrases",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — phrases 2",
+          "type": "phrases",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — phrases 3",
+          "type": "phrases",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — phrases 4",
+          "type": "phrases",
+          "to": "nature-animaux"
+        },
+        {
+          "title": "Animaux — phrases 5",
+          "type": "phrases",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux — phrases 6",
+          "type": "phrases",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux — phrases 7",
+          "type": "phrases",
+          "to": "nature-monde-animal"
+        },
+        {
+          "title": "Animaux — phrases 8",
+          "type": "phrases",
+          "to": "nature-monde-animal"
+        }
+      ]
+    },
+    {
+      "module": "Les animaux marins",
+      "to": "nature-monde-animal"
+    },
+    {
+      "module": "Phrases : Animaux marins",
+      "to": "nature-monde-animal"
+    },
+    {
+      "module": "La ferme",
+      "to": "nature-ferme"
+    },
+    {
+      "module": "Vocabulaire : Ferme & Agriculture",
+      "to": "nature-ferme"
+    },
+    {
+      "module": "Phrases : Ferme & Agriculture",
+      "to": "nature-ferme"
+    },
+    {
+      "module": "Le jardin",
+      "to": "nature-jardin"
+    },
+    {
+      "module": "Les insectes",
+      "to": "nature-jardin"
+    },
+    {
+      "module": "Fleurs et plantes",
+      "to": "nature-jardin"
+    },
+    {
+      "module": "Les insectes et petites bêtes",
+      "to": "nature-jardin"
+    },
+    {
+      "module": "La nature",
+      "to": "nature-nature"
+    },
+    {
+      "module": "La nature et l'environnement",
+      "lessons": [
+        {
+          "title": "Les paysages",
+          "type": "signs",
+          "to": "nature-nature"
+        },
+        {
+          "title": "La nature et l'environnement",
+          "type": "signs",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Observer la nature",
+          "type": "phrases",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Agir pour la planète",
+          "type": "phrases",
+          "to": "nature-ecologie"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Nature & Environnement",
+      "lessons": [
+        {
+          "title": "Nature & Environnement — partie 1",
+          "type": "signs",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — partie 2",
+          "type": "signs",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — partie 3",
+          "type": "signs",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — partie 4",
+          "type": "signs",
+          "to": "nature-ecologie"
+        },
+        {
+          "title": "Nature & Environnement — partie 5",
+          "type": "signs",
+          "to": "nature-ecologie"
+        },
+        {
+          "title": "Nature & Environnement — partie 6",
+          "type": "signs",
+          "to": "nature-ecologie"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Nature & Environnement",
+      "lessons": [
+        {
+          "title": "Nature & Environnement — phrases",
+          "type": "phrases",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — phrases 2",
+          "type": "phrases",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — phrases 3",
+          "type": "phrases",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — phrases 4",
+          "type": "phrases",
+          "to": "nature-nature"
+        },
+        {
+          "title": "Nature & Environnement — phrases 5",
+          "type": "phrases",
+          "to": "nature-ecologie"
+        },
+        {
+          "title": "Nature & Environnement — phrases 6",
+          "type": "phrases",
+          "to": "nature-ecologie"
+        },
+        {
+          "title": "Nature & Environnement — phrases 7",
+          "type": "phrases",
+          "to": "nature-ecologie"
+        }
+      ]
+    },
+    {
+      "module": "Agir pour la planète",
+      "to": "nature-ecologie"
+    },
+    {
+      "module": "L'environnement et l'écologie",
+      "to": "nature-ecologie"
+    },
+    {
+      "module": "Le temps et le calendrier",
+      "to": "temps-calendrier"
+    },
+    {
+      "module": "Le temps et la météo",
+      "lessons": [
+        {
+          "title": "Les jours de la semaine",
+          "type": "signs",
+          "to": "temps-calendrier"
+        },
+        {
+          "title": "Les mois de l'année",
+          "type": "signs",
+          "to": "temps-mois-saisons"
+        },
+        {
+          "title": "La météo",
+          "type": "signs",
+          "to": "temps-meteo"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Temps & Calendrier",
+      "to": "temps-calendrier"
+    },
+    {
+      "module": "Phrases : Temps & Calendrier",
+      "to": "temps-calendrier"
+    },
+    {
+      "module": "Les mois",
+      "to": "temps-mois-saisons"
+    },
+    {
+      "module": "Les saisons",
+      "to": "temps-mois-saisons"
+    },
+    {
+      "module": "Les mois et les saisons",
+      "to": "temps-mois-saisons"
+    },
+    {
+      "module": "Phrases : Temps & Saisons",
+      "to": "temps-mois-saisons"
+    },
+    {
+      "module": "La météo et les saisons",
+      "lessons": [
+        {
+          "title": "Les quatre saisons",
+          "type": "phrases",
+          "to": "temps-mois-saisons"
+        },
+        {
+          "title": "Le temps qu'il fait",
+          "type": "phrases",
+          "to": "temps-meteo"
+        }
+      ]
+    },
+    {
+      "module": "La météo",
+      "to": "temps-meteo"
+    },
+    {
+      "module": "Vocabulaire : Météo",
+      "to": "temps-meteo"
+    },
+    {
+      "module": "Phénomènes météo",
+      "to": "temps-meteo"
+    },
+    {
+      "module": "Phrases : Météo",
+      "to": "temps-meteo"
+    },
+    {
+      "module": "La durée et le temps",
+      "to": "temps-heure-duree"
+    },
+    {
+      "module": "Parler du passé",
+      "to": "temps-heure-duree"
+    },
+    {
+      "module": "Parler de ses projets",
+      "to": "temps-heure-duree"
+    },
+    {
+      "module": "À l'école",
+      "to": "ecole-travail-ecole"
+    },
+    {
+      "module": "L'école et le travail",
+      "lessons": [
+        {
+          "title": "À l'école",
+          "type": "signs",
+          "to": "ecole-travail-ecole"
+        },
+        {
+          "title": "Le travail",
+          "type": "signs",
+          "to": "ecole-travail-metiers"
+        }
+      ]
+    },
+    {
+      "module": "École et travail",
+      "to": "ecole-travail-ecole"
+    },
+    {
+      "module": "Vocabulaire : Vie scolaire",
+      "to": "ecole-travail-ecole"
+    },
+    {
+      "module": "La vie scolaire",
+      "to": "ecole-travail-ecole"
+    },
+    {
+      "module": "Phrases : Vie scolaire",
+      "to": "ecole-travail-ecole"
+    },
+    {
+      "module": "Les matières scolaires",
+      "to": "ecole-travail-matieres"
+    },
+    {
+      "module": "Les matières à l'école",
+      "to": "ecole-travail-matieres"
+    },
+    {
+      "module": "Phrases : Matières scolaires",
+      "to": "ecole-travail-matieres"
+    },
+    {
+      "module": "À l'école et au travail",
+      "lessons": [
+        {
+          "title": "En classe",
+          "type": "phrases",
+          "to": "ecole-travail-matieres"
+        },
+        {
+          "title": "Au travail",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        }
+      ]
+    },
+    {
+      "module": "Les maths",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Vocabulaire : Mathématiques",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Vocabulaire : Mesures & Quantités",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Les mathématiques",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Phrases : Mathématiques",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Phrases : Mesures & Quantités",
+      "to": "ecole-travail-maths"
+    },
+    {
+      "module": "Les métiers",
+      "to": "ecole-travail-metiers"
+    },
+    {
+      "module": "Vocabulaire : Professions",
+      "to": "ecole-travail-metiers"
+    },
+    {
+      "module": "Phrases : Professions",
+      "lessons": [
+        {
+          "title": "Professions — phrases",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 2",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 3",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 4",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 5",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 6",
+          "type": "phrases",
+          "to": "ecole-travail-metiers"
+        },
+        {
+          "title": "Professions — phrases 7",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Monde du travail",
+      "lessons": [
+        {
+          "title": "Monde du travail — partie 1",
+          "type": "signs",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — partie 2",
+          "type": "signs",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — partie 3",
+          "type": "signs",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — partie 4",
+          "type": "signs",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — partie 5",
+          "type": "signs",
+          "to": "ecole-travail-carriere"
+        },
+        {
+          "title": "Monde du travail — partie 6",
+          "type": "signs",
+          "to": "ecole-travail-carriere"
+        },
+        {
+          "title": "Monde du travail — partie 7",
+          "type": "signs",
+          "to": "ecole-travail-carriere"
+        }
+      ]
+    },
+    {
+      "module": "Au travail",
+      "to": "ecole-travail-travail"
+    },
+    {
+      "module": "Phrases : Monde du travail",
+      "lessons": [
+        {
+          "title": "Monde du travail — phrases",
+          "type": "phrases",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — phrases 2",
+          "type": "phrases",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — phrases 3",
+          "type": "phrases",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — phrases 4",
+          "type": "phrases",
+          "to": "ecole-travail-travail"
+        },
+        {
+          "title": "Monde du travail — phrases 5",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        },
+        {
+          "title": "Monde du travail — phrases 6",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        },
+        {
+          "title": "Monde du travail — phrases 7",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        },
+        {
+          "title": "Monde du travail — phrases 8",
+          "type": "phrases",
+          "to": "ecole-travail-carriere"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : École & Travail",
+      "to": "ecole-travail-carriere"
+    },
+    {
+      "module": "Sports et loisirs",
+      "lessons": [
+        {
+          "title": "Activités sportives",
+          "type": "signs",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Les sports",
+          "type": "signs",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Les sports",
+          "type": "phrases",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Les loisirs",
+          "type": "signs",
+          "to": "loisirs-jeux"
+        },
+        {
+          "title": "Loisirs et culture",
+          "type": "phrases",
+          "to": "loisirs-jeux"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Sports & Loisirs",
+      "lessons": [
+        {
+          "title": "Sports & Loisirs — partie 1",
+          "type": "signs",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — partie 2",
+          "type": "signs",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — partie 3",
+          "type": "signs",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — partie 4",
+          "type": "signs",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Sports & Loisirs — partie 5",
+          "type": "signs",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Sports & Loisirs — partie 6",
+          "type": "signs",
+          "to": "loisirs-competitions"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Sports & Loisirs",
+      "lessons": [
+        {
+          "title": "Sports & Loisirs — phrases",
+          "type": "phrases",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 2",
+          "type": "phrases",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 3",
+          "type": "phrases",
+          "to": "loisirs-sports"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 4",
+          "type": "phrases",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 5",
+          "type": "phrases",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 6",
+          "type": "phrases",
+          "to": "loisirs-competitions"
+        },
+        {
+          "title": "Sports & Loisirs — phrases 7",
+          "type": "phrases",
+          "to": "loisirs-competitions"
+        }
+      ]
+    },
+    {
+      "module": "Sports d'équipe",
+      "to": "loisirs-competitions"
+    },
+    {
+      "module": "Les sports en équipe",
+      "to": "loisirs-competitions"
+    },
+    {
+      "module": "Les sports collectifs",
+      "to": "loisirs-competitions"
+    },
+    {
+      "module": "Vocabulaire : Jeux & Loisirs",
+      "to": "loisirs-jeux"
+    },
+    {
+      "module": "Les loisirs créatifs",
+      "lessons": [
+        {
+          "title": "Jeux et divertissements",
+          "type": "phrases",
+          "to": "loisirs-jeux"
+        },
+        {
+          "title": "Arts et créativité",
+          "type": "phrases",
+          "to": "loisirs-arts"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Jeux & Loisirs",
+      "to": "loisirs-jeux"
+    },
+    {
+      "module": "Vocabulaire musical",
+      "to": "loisirs-musique"
+    },
+    {
+      "module": "La musique et les arts",
+      "lessons": [
+        {
+          "title": "La musique",
+          "type": "signs",
+          "to": "loisirs-musique"
+        },
+        {
+          "title": "Les arts visuels",
+          "type": "signs",
+          "to": "loisirs-arts"
+        }
+      ]
+    },
+    {
+      "module": "Musique et arts",
+      "to": "loisirs-musique"
+    },
+    {
+      "module": "Les instruments de musique",
+      "to": "loisirs-musique"
+    },
+    {
+      "module": "Vocabulaire : Musique & Arts",
+      "lessons": [
+        {
+          "title": "Musique & Arts — partie 1",
+          "type": "signs",
+          "to": "loisirs-musique"
+        },
+        {
+          "title": "Musique & Arts — partie 2",
+          "type": "signs",
+          "to": "loisirs-musique"
+        },
+        {
+          "title": "Musique & Arts — partie 3",
+          "type": "signs",
+          "to": "loisirs-arts"
+        },
+        {
+          "title": "Musique & Arts — partie 4",
+          "type": "signs",
+          "to": "loisirs-arts"
+        }
+      ]
+    },
+    {
+      "module": "La musique",
+      "to": "loisirs-musique"
+    },
+    {
+      "module": "Phrases : Instruments de musique",
+      "to": "loisirs-musique"
+    },
+    {
+      "module": "Phrases : Musique & Arts",
+      "lessons": [
+        {
+          "title": "Musique & Arts — phrases",
+          "type": "phrases",
+          "to": "loisirs-musique"
+        },
+        {
+          "title": "Musique & Arts — phrases 2",
+          "type": "phrases",
+          "to": "loisirs-musique"
+        },
+        {
+          "title": "Musique & Arts — phrases 3",
+          "type": "phrases",
+          "to": "loisirs-arts"
+        },
+        {
+          "title": "Musique & Arts — phrases 4",
+          "type": "phrases",
+          "to": "loisirs-arts"
+        }
+      ]
+    },
+    {
+      "module": "Dessin et peinture",
+      "to": "loisirs-arts"
+    },
+    {
+      "module": "Les arts plastiques",
+      "to": "loisirs-arts"
+    },
+    {
+      "module": "Vocabulaire : Cinéma & Spectacle",
+      "to": "loisirs-spectacle"
+    },
+    {
+      "module": "Danse et expression",
+      "to": "loisirs-spectacle"
+    },
+    {
+      "module": "Phrases : Cinéma & Spectacle",
+      "to": "loisirs-spectacle"
+    },
+    {
+      "module": "La danse et les arts",
+      "to": "loisirs-spectacle"
+    },
+    {
+      "module": "Fêtes et célébrations",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Fêtes et occasions spéciales",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Vocabulaire : Fêtes & Événements",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Les fêtes et célébrations",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Phrases : Fêtes & Événements",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Phrases : Fêtes & Occasions",
+      "to": "loisirs-fetes"
+    },
+    {
+      "module": "Vocabulaire : Littérature & Écriture",
+      "to": "loisirs-livres"
+    },
+    {
+      "module": "Vocabulaire : Fantastique & Magie",
+      "to": "loisirs-livres"
+    },
+    {
+      "module": "Phrases : Littérature & Écriture",
+      "to": "loisirs-livres"
+    },
+    {
+      "module": "Phrases : Fantastique & Magie",
+      "to": "loisirs-livres"
+    },
+    {
+      "module": "Vie politique",
+      "to": "societe-politique"
+    },
+    {
+      "module": "La politique et la société",
+      "to": "societe-politique"
+    },
+    {
+      "module": "Vocabulaire : Politique & Société",
+      "lessons": [
+        {
+          "title": "Politique & Société — partie 1",
+          "type": "signs",
+          "to": "societe-politique"
+        },
+        {
+          "title": "Politique & Société — partie 2",
+          "type": "signs",
+          "to": "societe-politique"
+        },
+        {
+          "title": "Politique & Société — partie 3",
+          "type": "signs",
+          "to": "societe-etat"
+        },
+        {
+          "title": "Politique & Société — partie 4",
+          "type": "signs",
+          "to": "societe-etat"
+        },
+        {
+          "title": "Politique & Société — partie 5",
+          "type": "signs",
+          "to": "societe-etat"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Politique & Société",
+      "lessons": [
+        {
+          "title": "Politique & Société — phrases",
+          "type": "phrases",
+          "to": "societe-politique"
+        },
+        {
+          "title": "Politique & Société — phrases 2",
+          "type": "phrases",
+          "to": "societe-politique"
+        },
+        {
+          "title": "Politique & Société — phrases 3",
+          "type": "phrases",
+          "to": "societe-politique"
+        },
+        {
+          "title": "Politique & Société — phrases 4",
+          "type": "phrases",
+          "to": "societe-etat"
+        },
+        {
+          "title": "Politique & Société — phrases 5",
+          "type": "phrases",
+          "to": "societe-etat"
+        },
+        {
+          "title": "Politique & Société — phrases 6",
+          "type": "phrases",
+          "to": "societe-etat"
+        }
+      ]
+    },
+    {
+      "module": "Droits et justice",
+      "to": "societe-justice"
+    },
+    {
+      "module": "Vocabulaire : Droits & Justice",
+      "to": "societe-justice"
+    },
+    {
+      "module": "Vocabulaire : Crime & Police",
+      "lessons": [
+        {
+          "title": "Crime & Police — partie 7",
+          "type": "signs",
+          "to": "societe-justice"
+        },
+        {
+          "title": "Crime & Police — partie 1",
+          "type": "signs",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — partie 2",
+          "type": "signs",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — partie 3",
+          "type": "signs",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — partie 4",
+          "type": "signs",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — partie 5",
+          "type": "signs",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — partie 6",
+          "type": "signs",
+          "to": "societe-crime"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Droits & Justice",
+      "to": "societe-justice"
+    },
+    {
+      "module": "Phrases : Crime & Police",
+      "lessons": [
+        {
+          "title": "Crime & Police — phrases 7",
+          "type": "phrases",
+          "to": "societe-justice"
+        },
+        {
+          "title": "Crime & Police — phrases",
+          "type": "phrases",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — phrases 2",
+          "type": "phrases",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — phrases 3",
+          "type": "phrases",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — phrases 4",
+          "type": "phrases",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — phrases 5",
+          "type": "phrases",
+          "to": "societe-crime"
+        },
+        {
+          "title": "Crime & Police — phrases 6",
+          "type": "phrases",
+          "to": "societe-crime"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Armée & Guerre",
+      "to": "societe-armee"
+    },
+    {
+      "module": "Phrases : Armée & Guerre",
+      "lessons": [
+        {
+          "title": "Armée & Guerre — phrases",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 2",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 3",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 4",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 5",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 6",
+          "type": "phrases",
+          "to": "societe-armee"
+        },
+        {
+          "title": "Armée & Guerre — phrases 7",
+          "type": "phrases",
+          "to": "societe-histoire"
+        }
+      ]
+    },
+    {
+      "module": "Vocabulaire : Royauté & Histoire",
+      "to": "societe-histoire"
+    },
+    {
+      "module": "Phrases : Royauté & Histoire",
+      "to": "societe-histoire"
+    },
+    {
+      "module": "Religion et spiritualité",
+      "to": "societe-religion"
+    },
+    {
+      "module": "Vocabulaire : Religion & Spiritualité",
+      "to": "societe-religion"
+    },
+    {
+      "module": "Phrases : Religion & Spiritualité",
+      "to": "societe-religion"
+    },
+    {
+      "module": "Valeurs et philosophie",
+      "to": "societe-philosophie"
+    },
+    {
+      "module": "Vocabulaire : Philosophie & Valeurs",
+      "to": "societe-philosophie"
+    },
+    {
+      "module": "Philosophie et valeurs",
+      "to": "societe-philosophie"
+    },
+    {
+      "module": "Phrases : Philosophie & Valeurs",
+      "to": "societe-philosophie"
+    },
+    {
+      "module": "Vocabulaire : Mort & Deuil",
+      "to": "societe-deuil"
+    },
+    {
+      "module": "Phrases : Mort & Deuil",
+      "to": "societe-deuil"
+    },
+    {
+      "module": "Les médias",
+      "to": "societe-medias"
+    },
+    {
+      "module": "Vocabulaire : Médias & Presse",
+      "to": "societe-medias"
+    },
+    {
+      "module": "Les médias et la presse",
+      "to": "societe-medias"
+    },
+    {
+      "module": "Phrases : Médias & Presse",
+      "to": "societe-medias"
+    },
+    {
+      "module": "Vocabulaire : Sciences & Recherche",
+      "to": "sciences-tech-sciences"
+    },
+    {
+      "module": "L'espace",
+      "to": "sciences-tech-sciences"
+    },
+    {
+      "module": "Phrases : Sciences & Recherche",
+      "to": "sciences-tech-sciences"
+    },
+    {
+      "module": "Sciences et découvertes",
+      "to": "sciences-tech-sciences"
+    },
+    {
+      "module": "La technologie et le numérique",
+      "lessons": [
+        {
+          "title": "Les appareils",
+          "type": "signs",
+          "to": "sciences-tech-appareils"
+        },
+        {
+          "title": "Internet et réseaux",
+          "type": "signs",
+          "to": "sciences-tech-internet"
+        }
+      ]
+    },
+    {
+      "module": "Technologie & Numérique",
+      "to": "sciences-tech-appareils"
+    },
+    {
+      "module": "Vocabulaire : Technologie & Internet",
+      "to": "sciences-tech-appareils"
+    },
+    {
+      "module": "Technologies et communication",
+      "lessons": [
+        {
+          "title": "L'ordinateur et le numérique",
+          "type": "phrases",
+          "to": "sciences-tech-appareils"
+        },
+        {
+          "title": "Le téléphone et internet",
+          "type": "phrases",
+          "to": "sciences-tech-internet"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Technologie",
+      "to": "sciences-tech-appareils"
+    },
+    {
+      "module": "Phrases : Technologie & Internet",
+      "to": "sciences-tech-appareils"
+    },
+    {
+      "module": "Le monde numérique",
+      "to": "sciences-tech-internet"
+    },
+    {
+      "module": "Informatique et jeux vidéo",
+      "to": "sciences-tech-internet"
+    },
+    {
+      "module": "L'informatique et les jeux vidéo",
+      "to": "sciences-tech-internet"
+    },
+    {
+      "module": "La communauté sourde",
+      "to": "communication-sourds"
+    },
+    {
+      "module": "Culture et communauté sourde",
+      "to": "communication-sourds"
+    },
+    {
+      "module": "Langues du monde",
+      "to": "communication-langues"
+    },
+    {
+      "module": "Vocabulaire : Langues & Communication",
+      "to": "communication-langues"
+    },
+    {
+      "module": "Langues et communication",
+      "to": "communication-langues"
+    },
+    {
+      "module": "Phrases : Langues & Communication",
+      "to": "communication-langues"
+    },
+    {
+      "module": "Vocabulaire : Courrier & Documents",
+      "to": "communication-courrier"
+    },
+    {
+      "module": "Phrases : Courrier & Documents",
+      "to": "communication-courrier"
+    },
+    {
+      "module": "Les adjectifs essentiels",
+      "to": "grammaire-adjectifs"
+    },
+    {
+      "module": "Les adjectifs",
+      "to": "grammaire-adjectifs"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs du quotidien",
+      "lessons": [
+        {
+          "title": "Adjectifs du quotidien — partie 1",
+          "type": "signs",
+          "to": "grammaire-adjectifs"
+        },
+        {
+          "title": "Adjectifs du quotidien — partie 2",
+          "type": "signs",
+          "to": "grammaire-adjectifs"
+        },
+        {
+          "title": "Adjectifs du quotidien — partie 3",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs du quotidien — partie 4",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs du quotidien — partie 5",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        }
+      ]
+    },
+    {
+      "module": "Adverbes et prépositions",
+      "to": "grammaire-adjectifs"
+    },
+    {
+      "module": "Vocabulaire : Adverbes & Prépositions",
+      "to": "grammaire-adjectifs"
+    },
+    {
+      "module": "Phrases : Adjectifs du quotidien",
+      "lessons": [
+        {
+          "title": "Adjectifs du quotidien — phrases",
+          "type": "phrases",
+          "to": "grammaire-adjectifs"
+        },
+        {
+          "title": "Adjectifs du quotidien — phrases 2",
+          "type": "phrases",
+          "to": "grammaire-adjectifs"
+        },
+        {
+          "title": "Adjectifs du quotidien — phrases 3",
+          "type": "phrases",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs du quotidien — phrases 4",
+          "type": "phrases",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs du quotidien — phrases 5",
+          "type": "phrases",
+          "to": "grammaire-adjectifs-quotidien"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Adverbes & Prépositions",
+      "to": "grammaire-adjectifs"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lessons": [
+        {
+          "title": "Adjectifs — partie 35",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs — partie 36",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs — partie 37",
+          "type": "signs",
+          "to": "grammaire-adjectifs-quotidien"
+        },
+        {
+          "title": "Adjectifs — partie 1",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 2",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 3",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 4",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 5",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 6",
+          "type": "signs",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Adjectifs — partie 7",
+          "type": "signs",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Adjectifs — partie 8",
+          "type": "signs",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Adjectifs — partie 9",
+          "type": "signs",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Adjectifs — partie 10",
+          "type": "signs",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Adjectifs — partie 11",
+          "type": "signs",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Adjectifs — partie 12",
+          "type": "signs",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Adjectifs — partie 13",
+          "type": "signs",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Adjectifs — partie 14",
+          "type": "signs",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Adjectifs — partie 15",
+          "type": "signs",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Adjectifs — partie 16",
+          "type": "signs",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Adjectifs — partie 17",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 18",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 19",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 20",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 21",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 22",
+          "type": "signs",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Adjectifs — partie 23",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 24",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 25",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 26",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 27",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 28",
+          "type": "signs",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Adjectifs — partie 29",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Adjectifs — partie 30",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Adjectifs — partie 31",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Adjectifs — partie 32",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Adjectifs — partie 33",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Adjectifs — partie 34",
+          "type": "signs",
+          "to": "grammaire-actions-6"
+        }
+      ]
+    },
+    {
+      "module": "Les verbes du quotidien",
+      "to": "grammaire-verbes"
+    },
+    {
+      "module": "Verbes du quotidien avancés",
+      "to": "grammaire-verbes"
+    },
+    {
+      "module": "Vocabulaire : Verbes courants",
+      "lessons": [
+        {
+          "title": "Verbes courants — partie 5",
+          "type": "signs",
+          "to": "grammaire-verbes"
+        },
+        {
+          "title": "Verbes courants — partie 6",
+          "type": "signs",
+          "to": "grammaire-verbes"
+        },
+        {
+          "title": "Verbes courants — partie 1",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 2",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 3",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 4",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 7",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 8",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 9",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-1"
+        },
+        {
+          "title": "Verbes courants — partie 10",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 11",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 12",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 13",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 14",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 15",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 16",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 17",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 18",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        },
+        {
+          "title": "Verbes courants — partie 19",
+          "type": "signs",
+          "to": "grammaire-verbes-courants-2"
+        }
+      ]
+    },
+    {
+      "module": "Phrases : Verbes courants",
+      "to": "grammaire-verbes-courants-1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lessons": [
+        {
+          "title": "Verbes d'action — phrases",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 2",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 3",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 4",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 5",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 6",
+          "type": "phrases",
+          "to": "grammaire-actions-1"
+        },
+        {
+          "title": "Verbes d'action — phrases 7",
+          "type": "phrases",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Verbes d'action — phrases 8",
+          "type": "phrases",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Verbes d'action — phrases 9",
+          "type": "phrases",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Verbes d'action — phrases 10",
+          "type": "phrases",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Verbes d'action — phrases 11",
+          "type": "phrases",
+          "to": "grammaire-actions-2"
+        },
+        {
+          "title": "Verbes d'action — phrases 12",
+          "type": "phrases",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Verbes d'action — phrases 13",
+          "type": "phrases",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Verbes d'action — phrases 14",
+          "type": "phrases",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Verbes d'action — phrases 15",
+          "type": "phrases",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Verbes d'action — phrases 16",
+          "type": "phrases",
+          "to": "grammaire-actions-3"
+        },
+        {
+          "title": "Verbes d'action — phrases 17",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 18",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 19",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 20",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 21",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 22",
+          "type": "phrases",
+          "to": "grammaire-actions-4"
+        },
+        {
+          "title": "Verbes d'action — phrases 23",
+          "type": "phrases",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Verbes d'action — phrases 24",
+          "type": "phrases",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Verbes d'action — phrases 25",
+          "type": "phrases",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Verbes d'action — phrases 26",
+          "type": "phrases",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Verbes d'action — phrases 27",
+          "type": "phrases",
+          "to": "grammaire-actions-5"
+        },
+        {
+          "title": "Verbes d'action — phrases 28",
+          "type": "phrases",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Verbes d'action — phrases 29",
+          "type": "phrases",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Verbes d'action — phrases 30",
+          "type": "phrases",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Verbes d'action — phrases 31",
+          "type": "phrases",
+          "to": "grammaire-actions-6"
+        },
+        {
+          "title": "Verbes d'action — phrases 32",
+          "type": "phrases",
+          "to": "grammaire-actions-6"
+        }
+      ]
+    },
+    {
+      "module": "L'espace en LSF",
+      "to": "grammaire-positions"
+    },
+    {
+      "module": "Vocabulaire : Positions & Espace",
+      "to": "grammaire-positions"
+    },
+    {
+      "module": "Positions et directions",
+      "to": "grammaire-positions"
+    },
+    {
+      "module": "Phrases : Positions & Espace",
+      "to": "grammaire-positions"
+    },
+    {
+      "module": "Vocabulaire : Situations & Événements",
+      "to": "grammaire-situations"
+    },
+    {
+      "module": "Phrases : Situations & Événements",
+      "to": "grammaire-situations"
+    },
+    {
+      "module": "Vocabulaire : Argot & Insultes",
+      "to": "grammaire-argot"
+    },
+    {
+      "module": "Phrases : Argot & Insultes",
+      "to": "grammaire-argot"
+    }
+  ],
+  "renames": [
+    {
+      "module": "Salutations et présentations",
+      "lesson": "Se présenter",
+      "type": "phrases",
+      "title": "Présentations · Se présenter"
+    },
+    {
+      "module": "Questions et pronoms",
+      "lesson": "Les mots interrogatifs",
+      "type": "signs",
+      "title": "Questions · Les mots interrogatifs"
+    },
+    {
+      "module": "La famille en LSF",
+      "lesson": "Les membres de la famille",
+      "type": "phrases",
+      "title": "Famille · Les membres de la famille"
+    },
+    {
+      "module": "Le corps humain",
+      "lesson": "Organes et articulations",
+      "type": "phrases",
+      "title": "Corps humain · Organes et articulations"
+    },
+    {
+      "module": "Fruits et légumes",
+      "lesson": "Fruits du quotidien",
+      "type": "phrases",
+      "title": "Fruits et légumes · Fruits du quotidien"
+    },
+    {
+      "module": "L'argent et les finances",
+      "lesson": "Budget et épargne",
+      "type": "phrases",
+      "title": "Finances · Budget et épargne"
+    },
+    {
+      "module": "Les mois et les saisons",
+      "lesson": "Les mois de l'année",
+      "type": "phrases",
+      "title": "Mois et saisons · Les mois de l'année"
+    },
+    {
+      "module": "Les mois et les saisons",
+      "lesson": "Les quatre saisons",
+      "type": "phrases",
+      "title": "Mois et saisons · Les quatre saisons"
+    },
+    {
+      "module": "La météo et les saisons",
+      "lesson": "Les quatre saisons",
+      "type": "phrases",
+      "title": "Météo et saisons · Les quatre saisons"
+    },
+    {
+      "module": "La météo et les saisons",
+      "lesson": "Le temps qu'il fait",
+      "type": "phrases",
+      "title": "Météo et saisons · Le temps qu'il fait"
+    },
+    {
+      "module": "Les mathématiques",
+      "lesson": "Opérations et formes",
+      "type": "phrases",
+      "title": "Maths · Opérations et formes"
+    },
+    {
+      "module": "Sports et loisirs",
+      "lesson": "Les sports",
+      "type": "phrases",
+      "title": "Sports et loisirs · Les sports"
+    },
+    {
+      "module": "La politique et la société",
+      "lesson": "Démocratie et institutions",
+      "type": "phrases",
+      "title": "Politique · Démocratie et institutions"
+    },
+    {
+      "module": "Les médias et la presse",
+      "lesson": "Presse et information",
+      "type": "phrases",
+      "title": "Médias · Presse et information"
+    },
+    {
+      "module": "La communauté sourde",
+      "lesson": "Identité et communauté",
+      "type": "phrases",
+      "title": "Communauté sourde · Identité et communauté"
+    }
+  ],
+  "duplicates": [
+    {
+      "module": "bases-chiffres",
+      "lesson": "0 à 10",
+      "type": "signs",
+      "keep": "De 0 à 20"
+    },
+    {
+      "module": "bases-salutations",
+      "lesson": "Se saluer",
+      "type": "signs",
+      "keep": "Bonjour, merci et compagnie"
+    },
+    {
+      "module": "bases-questions",
+      "lesson": "Les pronoms personnels",
+      "type": "signs",
+      "keep": "Pronoms personnels"
+    },
+    {
+      "module": "bases-questions",
+      "lesson": "Questions · Les mots interrogatifs",
+      "type": "signs",
+      "keep": "Les mots interrogatifs"
+    },
+    {
+      "module": "bases-couleurs",
+      "lesson": "Les couleurs essentielles",
+      "type": "signs",
+      "keep": "Les couleurs de base"
+    },
+    {
+      "module": "corps-sante-sante",
+      "lesson": "Les maladies et symptômes",
+      "type": "signs",
+      "keep": "Le corps qui souffre"
+    },
+    {
+      "module": "maison-maison",
+      "lesson": "Les pièces de la maison",
+      "type": "signs",
+      "keep": "Pièces et meubles"
+    },
+    {
+      "module": "ville-voyage-transports",
+      "lesson": "Les moyens de transport",
+      "type": "signs",
+      "keep": "Se déplacer en LSF"
+    },
+    {
+      "module": "temps-calendrier",
+      "lesson": "Les jours de la semaine",
+      "type": "signs",
+      "keep": "Jours, mois et moments"
+    },
+    {
+      "module": "temps-mois-saisons",
+      "lesson": "Janvier à décembre",
+      "type": "signs",
+      "keep": "Les mois de l'année"
+    },
+    {
+      "module": "loisirs-musique",
+      "lesson": "La musique",
+      "type": "signs",
+      "keep": "Sons et créations"
+    },
+    {
+      "module": "loisirs-fetes",
+      "lesson": "Les fêtes",
+      "type": "signs",
+      "keep": "Jours de fête"
+    },
+    {
+      "module": "societe-politique",
+      "lesson": "La vie politique",
+      "type": "signs",
+      "keep": "Démocratie et institutions"
+    }
+  ]
+}

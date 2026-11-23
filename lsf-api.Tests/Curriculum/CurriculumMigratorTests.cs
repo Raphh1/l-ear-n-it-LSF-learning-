@@ -154,6 +154,42 @@ public class CurriculumMigratorTests
     }
 
     [Fact]
+    public async Task Apply_KeptTitleOwnLessonsComeFirst_InMigratedAndFreshDatabases()
+    {
+        // Base migrée : les leçons sont dans leurs anciens modules.
+        var beta = AddModule("Beta");
+        AddLesson(beta, "Beta 1", 1);
+        AddLesson(beta, "Beta 2", 2);
+        var oldSplit = AddModule("Old Split");
+        AddLesson(oldSplit, "Split A", 1);
+        await Apply();
+
+        // Base neuve : les leçons sont créées directement sous leur cible, avec SortKey.
+        var fresh = DbHelper.CreateDb();
+        var map = TestCurriculum.Map;
+        await new CurriculumMigrator(fresh, map).ApplyAsync();
+        foreach (var (module, title, order) in new[] { ("Old Split", "Split A", 1), ("Beta", "Beta 1", 1), ("Beta", "Beta 2", 2) })
+        {
+            var target = map.Resolve(module, title, "signs")!;
+            fresh.Lessons.Add(new Lesson
+            {
+                Id = Guid.NewGuid(), ModuleId = fresh.Modules.Single(m => m.Title == target.Module.Title).Id,
+                Title = target.LessonTitle, SortOrder = target.SortKey(order), LessonType = "signs", IsPublished = true,
+            });
+        }
+        fresh.SaveChanges();
+        await new CurriculumMigrator(fresh, map).ApplyAsync();
+
+        string[] Order(AppDbContext db)
+        {
+            var id = db.Modules.Single(m => m.Title == "Beta").Id;
+            return db.Lessons.Where(l => l.ModuleId == id).OrderBy(l => l.SortOrder).Select(l => l.Title).ToArray();
+        }
+        Assert.Equal(new[] { "Beta 1", "Beta 2", "Split A" }, Order(_db));
+        Assert.Equal(Order(_db), Order(fresh));
+    }
+
+    [Fact]
     public async Task Apply_MergesRowsSharingAnOldTitle()
     {
         var user = Guid.NewGuid();

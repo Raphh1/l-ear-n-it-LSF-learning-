@@ -46,16 +46,21 @@ public class CurriculumMapTests
 
         Assert.Equal("delta", t!.Module.Key);
         Assert.Equal("Any", t.LessonTitle);
-        Assert.Equal(3, t.SourceIndex);
+        Assert.Equal(-1, t.SourceIndex);
+        Assert.Equal(3, t.SortKey(3));
     }
 
     [Fact]
-    public void Resolve_SortKey_IsSourceIndexThenSeedOrder()
+    public void Resolve_SortKey_PutsModuleOwnLessonsFirstThenSourceOrder()
     {
-        var t = _map.Resolve("Beta", "Any", "signs");
+        var own = _map.Resolve("Beta", "Any", "signs");
+        var fromOldOne = _map.Resolve("Old One", "Any", "signs");
+        var fromOldSplit = _map.Resolve("Old Split", "Split A", "signs");
 
-        Assert.Equal(2, t!.SourceIndex);
-        Assert.Equal(2003, t.SortKey(3));
+        Assert.Equal(-1, own!.SourceIndex);
+        Assert.Equal(3, own.SortKey(3));
+        Assert.Equal(1003, fromOldOne!.SortKey(3));
+        Assert.Equal(2003, fromOldSplit!.SortKey(3));
     }
 
     [Fact]

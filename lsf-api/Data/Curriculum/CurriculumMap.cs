@@ -4,8 +4,10 @@ namespace LsfApi.Data.Curriculum;
 
 public record LessonTarget(CurriculumModule Module, string LessonTitle, int SourceIndex)
 {
-    // Les leçons d'un même ancien module restent groupées, dans leur ordre d'origine.
-    public int SortKey(int originalSortOrder) => SourceIndex * 1000 + originalSortOrder;
+    // Les leçons d'un même ancien module restent groupées, dans leur ordre d'origine. Celles du
+    // module lui-même (SourceIndex -1) passent avant les arrivées : c'est déjà le cas en base migrée,
+    // où elles ne sont pas renumérotées, et une base neuve doit aboutir au même ordre.
+    public int SortKey(int originalSortOrder) => (SourceIndex + 1) * 1000 + originalSortOrder;
 }
 
 public sealed class CurriculumMap
@@ -58,11 +60,12 @@ public sealed class CurriculumMap
 
             var renamed = _file.Renames.FirstOrDefault(r =>
                 r.Module == moduleTitle && r.Lesson == lessonTitle && r.Type == lessonType);
-            return new LessonTarget(_byKey[key], renamed?.Title ?? lessonTitle, index);
+            var module = _byKey[key];
+            return new LessonTarget(module, renamed?.Title ?? lessonTitle, module.Title == moduleTitle ? -1 : index);
         }
 
         return _byTitle.TryGetValue(moduleTitle, out var target)
-            ? new LessonTarget(target, lessonTitle, _file.Sources.Count)
+            ? new LessonTarget(target, lessonTitle, -1)
             : null;
     }
 }

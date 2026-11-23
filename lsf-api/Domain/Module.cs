@@ -6,6 +6,7 @@ public class Module
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public short Level { get; set; } = 1;
+    public string Theme { get; set; } = string.Empty;
     public int SortOrder { get; set; }
     public bool IsPublished { get; set; } = false;
 

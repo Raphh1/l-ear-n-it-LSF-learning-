@@ -84,6 +84,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Module>(e =>
         {
             e.HasKey(m => m.Id);
+            e.Property(m => m.Theme).HasMaxLength(32).IsRequired();
         });
 
         // Lesson

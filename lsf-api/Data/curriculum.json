@@ -134,7 +134,7 @@
       "title": "Apparence et caractère",
       "description": "Décris l'allure et la personnalité de quelqu'un, ses qualités et ses défauts.",
       "theme": "gens",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -143,7 +143,7 @@
       "title": "Amitié et amour",
       "description": "Câlins, complicité, couple et rupture : les mots des relations.",
       "theme": "gens",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -157,20 +157,11 @@
       "note": null
     },
     {
-      "key": "emotions-sentiments-1",
-      "title": "Sentiments profonds",
-      "description": "Angoisse, chagrin, passion, pitié : exprime des sentiments plus forts.",
-      "theme": "emotions",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "emotions-sentiments-2",
+      "key": "emotions-humeurs",
       "title": "Humeurs et ressentis",
       "description": "Rire, regret, stress, tendresse : nuance ton humeur du moment.",
       "theme": "emotions",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -179,7 +170,16 @@
       "title": "Donner son avis",
       "description": "Dis si tu es d'accord ou non, compare, choisis et argumente.",
       "theme": "emotions",
-      "level": 1,
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "emotions-sentiments",
+      "title": "Sentiments profonds",
+      "description": "Angoisse, chagrin, passion, pitié : exprime des sentiments plus forts.",
+      "theme": "emotions",
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -188,7 +188,7 @@
       "title": "Idées et concepts · 1",
       "description": "Les mots abstraits pour parler d'une idée, d'une cause ou d'un effet.",
       "theme": "emotions",
-      "level": 1,
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -197,7 +197,7 @@
       "title": "Idées et concepts · 2",
       "description": "Méthode, problème, solution : d'autres mots pour raisonner.",
       "theme": "emotions",
-      "level": 1,
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -205,42 +205,6 @@
       "key": "corps-sante-corps",
       "title": "Les parties du corps",
       "description": "La tête, le visage, les bras et les jambes : nomme les parties du corps.",
-      "theme": "corps-sante",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "corps-sante-corps-detail",
-      "title": "Le corps en détail",
-      "description": "Organes, articulations, respiration : va plus loin dans le corps.",
-      "theme": "corps-sante",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "corps-sante-sante",
-      "title": "La santé",
-      "description": "Maladies, symptômes et médicaments : explique au médecin ce qui ne va pas.",
-      "theme": "corps-sante",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "corps-sante-soins",
-      "title": "Se soigner",
-      "description": "L'hôpital, les soins et la santé mentale : prends soin de toi.",
-      "theme": "corps-sante",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "corps-sante-urgences",
-      "title": "Urgences et sécurité",
-      "description": "Accident, incendie, secours : sache demander de l'aide vite.",
       "theme": "corps-sante",
       "level": 1,
       "sizeException": false,
@@ -256,18 +220,54 @@
       "note": null
     },
     {
-      "key": "corps-sante-sexualite-2",
-      "title": "Consentement et identité",
-      "description": "Consentement, respect, orientation et identité de genre.",
+      "key": "corps-sante-sante",
+      "title": "La santé",
+      "description": "Maladies, symptômes et médicaments : explique au médecin ce qui ne va pas.",
       "theme": "corps-sante",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
     {
-      "key": "corps-sante-sexualite-1",
+      "key": "corps-sante-urgences",
+      "title": "Urgences et sécurité",
+      "description": "Accident, incendie, secours : sache demander de l'aide vite.",
+      "theme": "corps-sante",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-corps-detail",
+      "title": "Le corps en détail",
+      "description": "Organes, articulations, respiration : va plus loin dans le corps.",
+      "theme": "corps-sante",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-soins",
+      "title": "Se soigner",
+      "description": "L'hôpital, les soins et la santé mentale : prends soin de toi.",
+      "theme": "corps-sante",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-sexualite",
       "title": "Sexualité et reproduction",
       "description": "Anatomie, grossesse, contraception : les mots de la santé sexuelle.",
+      "theme": "corps-sante",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "corps-sante-consentement",
+      "title": "Consentement et identité",
+      "description": "Consentement, respect, orientation et identité de genre.",
       "theme": "corps-sante",
       "level": 3,
       "sizeException": false,
@@ -277,15 +277,6 @@
       "key": "nourriture-aliments",
       "title": "Les aliments",
       "description": "Pain, fromage, viande et desserts : les aliments de tous les jours.",
-      "theme": "nourriture",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "nourriture-repas",
-      "title": "Repas et gastronomie",
-      "description": "Au restaurant, les goûts et les spécialités françaises.",
       "theme": "nourriture",
       "level": 1,
       "sizeException": false,
@@ -310,11 +301,20 @@
       "note": null
     },
     {
+      "key": "nourriture-repas",
+      "title": "Repas et gastronomie",
+      "description": "Au restaurant, les goûts et les spécialités françaises.",
+      "theme": "nourriture",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "nourriture-cuisine",
       "title": "En cuisine",
       "description": "Ustensiles et gestes : coupe, mélange et fais cuire.",
       "theme": "nourriture",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -341,7 +341,7 @@
       "title": "Bricolage et réparations",
       "description": "Outils, robinet, serrure : répare et entretiens la maison.",
       "theme": "maison",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -350,7 +350,7 @@
       "title": "Matières et textures",
       "description": "Bois, métal, laine : dis de quoi c'est fait et ce que tu sens au toucher.",
       "theme": "maison",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -358,15 +358,6 @@
       "key": "vetements-achats-vetements",
       "title": "Les vêtements",
       "description": "Pantalon, pull, chaussures : nomme ce que tu portes.",
-      "theme": "vetements-achats",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "vetements-achats-mode",
-      "title": "La mode",
-      "description": "Bijoux, tenues et style : parle de mode et d'accessoires.",
       "theme": "vetements-achats",
       "level": 1,
       "sizeException": false,
@@ -382,11 +373,20 @@
       "note": null
     },
     {
+      "key": "vetements-achats-mode",
+      "title": "La mode",
+      "description": "Bijoux, tenues et style : parle de mode et d'accessoires.",
+      "theme": "vetements-achats",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "vetements-achats-argent",
       "title": "L'argent",
       "description": "Billets, banque et prix : les mots de l'argent au quotidien.",
       "theme": "vetements-achats",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -395,25 +395,7 @@
       "title": "Budget et finances",
       "description": "Salaire, épargne, crédit : gère ton budget.",
       "theme": "vetements-achats",
-      "level": 2,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "ville-voyage-ville",
-      "title": "La ville",
-      "description": "Rues, magasins et lieux publics : repère-toi en ville.",
-      "theme": "ville-voyage",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "ville-voyage-architecture",
-      "title": "Architecture et monuments",
-      "description": "Bâtiments, châteaux et monuments : décris ce qui est construit.",
-      "theme": "ville-voyage",
-      "level": 1,
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -427,11 +409,20 @@
       "note": null
     },
     {
+      "key": "ville-voyage-ville",
+      "title": "La ville",
+      "description": "Rues, magasins et lieux publics : repère-toi en ville.",
+      "theme": "ville-voyage",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "ville-voyage-circuler",
       "title": "Circuler et conduire",
       "description": "Moteur, panne, quai et trajet : tout ce qui fait avancer le voyage.",
       "theme": "ville-voyage",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -440,7 +431,7 @@
       "title": "Voyages et tourisme",
       "description": "Hôtel, bagages, visites : prépare tes vacances.",
       "theme": "ville-voyage",
-      "level": 1,
+      "level": 2,
       "sizeException": false,
       "note": null
     },
@@ -454,18 +445,18 @@
       "note": null
     },
     {
-      "key": "nature-animaux",
-      "title": "Animaux familiers et sauvages",
-      "description": "Chien, chat, lion, éléphant : les animaux familiers et sauvages.",
-      "theme": "nature",
-      "level": 1,
+      "key": "ville-voyage-architecture",
+      "title": "Architecture et monuments",
+      "description": "Bâtiments, châteaux et monuments : décris ce qui est construit.",
+      "theme": "ville-voyage",
+      "level": 3,
       "sizeException": false,
       "note": null
     },
     {
-      "key": "nature-monde-animal",
-      "title": "Le monde animal",
-      "description": "Plumes, pattes et nids, puis les animaux de la mer.",
+      "key": "nature-animaux",
+      "title": "Animaux familiers et sauvages",
+      "description": "Chien, chat, lion, éléphant : les animaux familiers et sauvages.",
       "theme": "nature",
       "level": 1,
       "sizeException": false,
@@ -490,6 +481,15 @@
       "note": null
     },
     {
+      "key": "nature-monde-animal",
+      "title": "Le monde animal",
+      "description": "Plumes, pattes et nids, puis les animaux de la mer.",
+      "theme": "nature",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "nature-nature",
       "title": "La nature",
       "description": "Forêts, montagnes, rivières : décris les paysages.",
@@ -503,7 +503,7 @@
       "title": "Écologie et environnement",
       "description": "Déchets, énergie, climat : agis pour la planète.",
       "theme": "nature",
-      "level": 2,
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -553,36 +553,9 @@
       "note": null
     },
     {
-      "key": "ecole-travail-maths",
-      "title": "Les maths et les mesures",
-      "description": "Calculs, formes, mètres et kilos : compte et mesure.",
-      "theme": "ecole-travail",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
       "key": "ecole-travail-metiers",
       "title": "Les métiers",
-      "description": "Médecin, boulanger, facteur : qui fait quoi ?",
-      "theme": "ecole-travail",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "ecole-travail-travail",
-      "title": "Le monde du travail",
-      "description": "Emploi, chef, contrat, réunion : les mots du travail.",
-      "theme": "ecole-travail",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "ecole-travail-carriere",
-      "title": "Carrière et entreprise",
-      "description": "Projets, promotion, usine ou stage : avance dans ta vie professionnelle.",
+      "description": "Médecin, boulanger, facteur : découvre qui fait quoi.",
       "theme": "ecole-travail",
       "level": 1,
       "sizeException": false,
@@ -598,54 +571,36 @@
       "note": null
     },
     {
+      "key": "ecole-travail-maths",
+      "title": "Les maths et les mesures",
+      "description": "Calculs, formes, mètres et kilos : compte et mesure.",
+      "theme": "ecole-travail",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-travail",
+      "title": "Le monde du travail",
+      "description": "Emploi, chef, contrat, réunion : les mots du travail.",
+      "theme": "ecole-travail",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "ecole-travail-carriere",
+      "title": "Carrière et entreprise",
+      "description": "Projets, promotion, usine ou stage : avance dans ta vie professionnelle.",
+      "theme": "ecole-travail",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "loisirs-sports",
       "title": "Les sports",
       "description": "Football, natation, course : parle des sports que tu pratiques.",
-      "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "loisirs-competitions",
-      "title": "Sports d'équipe et compétitions",
-      "description": "Match, arbitre, médaille : joue en équipe et vise la victoire.",
-      "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "loisirs-jeux",
-      "title": "Jeux et loisirs",
-      "description": "Jeux de cartes, balades, collections : occupe ton temps libre.",
-      "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "loisirs-musique",
-      "title": "La musique",
-      "description": "Chanter, jouer d'un instrument, aller au concert.",
-      "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "loisirs-arts",
-      "title": "Dessin et arts",
-      "description": "Crayon, pinceau, exposition : crée et parle d'art.",
-      "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "loisirs-spectacle",
-      "title": "Cinéma, danse et spectacle",
-      "description": "Film, scène, chorégraphie : sors voir un spectacle.",
       "theme": "loisirs",
       "level": 1,
       "sizeException": false,
@@ -661,73 +616,55 @@
       "note": null
     },
     {
+      "key": "loisirs-competitions",
+      "title": "Sports d'équipe et compétitions",
+      "description": "Match, arbitre, médaille : joue en équipe et vise la victoire.",
+      "theme": "loisirs",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-jeux",
+      "title": "Jeux et loisirs",
+      "description": "Jeux de cartes, balades, collections : occupe ton temps libre.",
+      "theme": "loisirs",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-musique",
+      "title": "La musique",
+      "description": "Chanter, jouer d'un instrument, aller au concert.",
+      "theme": "loisirs",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-arts",
+      "title": "Dessin et arts",
+      "description": "Crayon, pinceau, exposition : crée et parle d'art.",
+      "theme": "loisirs",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "loisirs-spectacle",
+      "title": "Cinéma, danse et spectacle",
+      "description": "Film, scène, chorégraphie : sors voir un spectacle.",
+      "theme": "loisirs",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "loisirs-livres",
       "title": "Livres, contes et magie",
       "description": "Romans, poèmes, dragons et sorciers : raconte des histoires.",
       "theme": "loisirs",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-justice",
-      "title": "Droits et justice",
-      "description": "Loi, procès, témoin, verdict : les droits et la justice.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-crime",
-      "title": "Crime et police",
-      "description": "Vol, enquête, suspect : le vocabulaire des faits divers.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-armee",
-      "title": "L'armée et la guerre",
-      "description": "Soldats, armes, batailles : parle de la guerre et de la défense.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-histoire",
-      "title": "Rois et histoire",
-      "description": "Rois, chevaliers, empires : voyage dans l'histoire.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-religion",
-      "title": "Religions et croyances",
-      "description": "Églises, prières, fêtes religieuses : les religions du monde.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-deuil",
-      "title": "La mort et le deuil",
-      "description": "Décès, enterrement, cimetière : parler de la perte d'un proche.",
-      "theme": "societe",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "societe-etat",
-      "title": "L'État et la société",
-      "description": "Nation, région, peuple, révolution : les mots de la vie collective.",
-      "theme": "societe",
       "level": 2,
       "sizeException": false,
       "note": null
@@ -751,6 +688,60 @@
       "note": null
     },
     {
+      "key": "societe-etat",
+      "title": "L'État et la société",
+      "description": "Nation, région, peuple, révolution : les mots de la vie collective.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-justice",
+      "title": "Droits et justice",
+      "description": "Loi, procès, témoin, verdict : les droits et la justice.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-crime",
+      "title": "Crime et police",
+      "description": "Vol, enquête, suspect : le vocabulaire des faits divers.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-armee",
+      "title": "L'armée et la guerre",
+      "description": "Soldats, armes, batailles : parle de la guerre et de la défense.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-histoire",
+      "title": "Rois et histoire",
+      "description": "Rois, chevaliers, empires : voyage dans l'histoire.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "societe-religion",
+      "title": "Religions et croyances",
+      "description": "Églises, prières, fêtes religieuses : les religions du monde.",
+      "theme": "societe",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "societe-philosophie",
       "title": "Philosophie et valeurs",
       "description": "Respect, courage, sagesse : réfléchis à ce qui compte.",
@@ -760,11 +751,11 @@
       "note": null
     },
     {
-      "key": "sciences-tech-sciences",
-      "title": "Sciences et espace",
-      "description": "Laboratoire, expériences, planètes et étoiles : découvre la science.",
-      "theme": "sciences-tech",
-      "level": 2,
+      "key": "societe-deuil",
+      "title": "La mort et le deuil",
+      "description": "Décès, enterrement, cimetière : parler de la perte d'un proche.",
+      "theme": "societe",
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -787,18 +778,18 @@
       "note": null
     },
     {
-      "key": "communication-sourds",
-      "title": "La communauté sourde",
-      "description": "Surdité, LSF, interprètes : découvre la culture sourde.",
-      "theme": "communication",
-      "level": 1,
+      "key": "sciences-tech-sciences",
+      "title": "Sciences et espace",
+      "description": "Laboratoire, expériences, planètes et étoiles : découvre la science.",
+      "theme": "sciences-tech",
+      "level": 3,
       "sizeException": false,
       "note": null
     },
     {
-      "key": "communication-courrier",
-      "title": "Courrier et documents",
-      "description": "Lettre, colis, formulaire, signature : gère tes papiers.",
+      "key": "communication-sourds",
+      "title": "La communauté sourde",
+      "description": "Surdité, LSF, interprètes : découvre la culture sourde.",
       "theme": "communication",
       "level": 1,
       "sizeException": false,
@@ -809,7 +800,16 @@
       "title": "Langues et communication",
       "description": "Langues du monde, conversation, malentendus : parle des langues.",
       "theme": "communication",
-      "level": 2,
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "communication-courrier",
+      "title": "Courrier et documents",
+      "description": "Lettre, colis, formulaire, signature : gère tes papiers.",
+      "theme": "communication",
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -823,81 +823,9 @@
       "note": null
     },
     {
-      "key": "grammaire-adjectifs-quotidien",
-      "title": "Adjectifs du quotidien",
-      "description": "Drôle, parfait, sérieux, étrange : d'autres adjectifs pour tous les jours.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-verbes-courants-1",
-      "title": "Verbes courants · 1",
-      "description": "Raconter, sauver, oser : enrichis tes phrases avec de nouveaux verbes.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-verbes-courants-2",
-      "title": "Verbes courants · 2",
-      "description": "Douter, remercier, inventer : encore des verbes pour tout dire.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-1",
-      "title": "Verbes d'action · A à C",
-      "description": "Des participes et les verbes d'action qui vont avec, de A à C.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-2",
-      "title": "Verbes d'action · C à E",
-      "description": "Des participes et les verbes d'action qui vont avec, de C à E.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-3",
-      "title": "Verbes d'action · E à H",
-      "description": "Des participes et les verbes d'action qui vont avec, de E à H.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-4",
-      "title": "Verbes d'action · H à P",
-      "description": "Des participes et les verbes d'action qui vont avec, de H à P.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-5",
-      "title": "Verbes d'action · P à R",
-      "description": "Des participes et les verbes d'action qui vont avec, de P à R.",
-      "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-actions-6",
-      "title": "Verbes d'action · R à Z",
-      "description": "Des participes et les verbes d'action qui vont avec, de R à Z.",
+      "key": "grammaire-verbes",
+      "title": "Les verbes du quotidien",
+      "description": "Manger, dormir, aller, parler : les verbes de base.",
       "theme": "grammaire",
       "level": 1,
       "sizeException": false,
@@ -913,11 +841,92 @@
       "note": null
     },
     {
+      "key": "grammaire-adjectifs-quotidien",
+      "title": "Adjectifs du quotidien",
+      "description": "Drôle, parfait, sérieux, étrange : d'autres adjectifs pour tous les jours.",
+      "theme": "grammaire",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-verbes-courants-1",
+      "title": "Verbes courants · 1",
+      "description": "Raconter, sauver, oser : enrichis tes phrases avec de nouveaux verbes.",
+      "theme": "grammaire",
+      "level": 2,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-verbes-courants-2",
+      "title": "Verbes courants · 2",
+      "description": "Douter, remercier, inventer : encore des verbes pour tout dire.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-reactions",
+      "title": "Réactions et impressions",
+      "description": "Choquant, fascinant, indigné, réjouissant : dis ce qui t'émeut ou t'agace.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-dire-penser",
+      "title": "Dire, penser, décider",
+      "description": "Approuvé, déclaré, décrit, raisonné : raconte ce qui a été dit, pensé ou décidé.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-agir",
+      "title": "Agir et accomplir",
+      "description": "Achevé, gagné, transformé, vendu : décris ce qui a été fait et par qui.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-bouger",
+      "title": "Bouger et se déplacer",
+      "description": "Glissant, penché, tombant, reculé : décris comment ça bouge et où ça s'arrête.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-aspect",
+      "title": "Aspect et état des choses",
+      "description": "Barbouillé, délabré, bouillant, scintillant : décris l'aspect et l'état d'un objet.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
+      "key": "grammaire-violence",
+      "title": "Violence et blessures",
+      "description": "Enfermé, ligoté, menaçant, mutilé : les mots des agressions et des blessures.",
+      "theme": "grammaire",
+      "level": 3,
+      "sizeException": false,
+      "note": null
+    },
+    {
       "key": "grammaire-situations",
       "title": "Situations et événements",
       "description": "Crise, incident, occasion : raconte ce qui arrive.",
       "theme": "grammaire",
-      "level": 1,
+      "level": 3,
       "sizeException": false,
       "note": null
     },
@@ -926,16 +935,7 @@
       "title": "Argot et insultes",
       "description": "Les mots familiers et les insultes, pour les comprendre quand on te les signe.",
       "theme": "grammaire",
-      "level": 1,
-      "sizeException": false,
-      "note": null
-    },
-    {
-      "key": "grammaire-verbes",
-      "title": "Les verbes du quotidien",
-      "description": "Manger, dormir, aller, parler : les verbes de base.",
-      "theme": "grammaire",
-      "level": 2,
+      "level": 3,
       "sizeException": false,
       "note": null
     }
@@ -1107,38 +1107,38 @@
         {
           "title": "Sentiments & Émotions avancés — partie 1",
           "type": "signs",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — partie 2",
           "type": "signs",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — partie 3",
           "type": "signs",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — partie 4",
           "type": "signs",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         },
         {
           "title": "Sentiments & Émotions avancés — partie 5",
           "type": "signs",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         },
         {
           "title": "Sentiments & Émotions avancés — partie 6",
           "type": "signs",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         }
       ]
     },
     {
       "module": "Nuances émotionnelles",
-      "to": "emotions-sentiments-1"
+      "to": "emotions-sentiments"
     },
     {
       "module": "Phrases : Sentiments & Émotions avancés",
@@ -1146,43 +1146,43 @@
         {
           "title": "Sentiments & Émotions avancés — phrases",
           "type": "phrases",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 2",
           "type": "phrases",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 3",
           "type": "phrases",
-          "to": "emotions-sentiments-1"
+          "to": "emotions-sentiments"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 4",
           "type": "phrases",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 5",
           "type": "phrases",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 6",
           "type": "phrases",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         },
         {
           "title": "Sentiments & Émotions avancés — phrases 7",
           "type": "phrases",
-          "to": "emotions-sentiments-2"
+          "to": "emotions-humeurs"
         }
       ]
     },
     {
       "module": "Sentiments avancés",
-      "to": "emotions-sentiments-1"
+      "to": "emotions-sentiments"
     },
     {
       "module": "Donner son avis",
@@ -1545,43 +1545,43 @@
         {
           "title": "Anatomie et physiologie",
           "type": "signs",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Reproduction et sexualité",
           "type": "signs",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Contraception et prévention",
           "type": "signs",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Hygiène et santé sexuelle",
           "type": "signs",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Consentement et relations saines",
           "type": "signs",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         },
         {
           "title": "Identité et orientation sexuelle",
           "type": "signs",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         },
         {
           "title": "Enjeux et bien-être",
           "type": "signs",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         }
       ]
     },
     {
       "module": "Vocabulaire : Éducation Sexuelle",
-      "to": "corps-sante-sexualite-1"
+      "to": "corps-sante-sexualite"
     },
     {
       "module": "Phrases : Éducation Sexuelle",
@@ -1589,37 +1589,37 @@
         {
           "title": "Éducation Sexuelle — phrases",
           "type": "phrases",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Éducation Sexuelle — phrases 2",
           "type": "phrases",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Éducation Sexuelle — phrases 3",
           "type": "phrases",
-          "to": "corps-sante-sexualite-1"
+          "to": "corps-sante-sexualite"
         },
         {
           "title": "Éducation Sexuelle — phrases 4",
           "type": "phrases",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         },
         {
           "title": "Éducation Sexuelle — phrases 5",
           "type": "phrases",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         },
         {
           "title": "Éducation Sexuelle — phrases 6",
           "type": "phrases",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         },
         {
           "title": "Éducation Sexuelle — phrases 7",
           "type": "phrases",
-          "to": "corps-sante-sexualite-2"
+          "to": "corps-sante-consentement"
         }
       ]
     },
@@ -3590,174 +3590,174 @@
           "to": "grammaire-adjectifs-quotidien"
         },
         {
-          "title": "Adjectifs — partie 1",
-          "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Adjectifs — partie 2",
-          "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Adjectifs — partie 3",
-          "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Adjectifs — partie 4",
-          "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Adjectifs — partie 5",
-          "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
           "title": "Adjectifs — partie 6",
           "type": "signs",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Adjectifs — partie 7",
-          "type": "signs",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Adjectifs — partie 8",
-          "type": "signs",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Adjectifs — partie 9",
-          "type": "signs",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Adjectifs — partie 10",
-          "type": "signs",
-          "to": "grammaire-actions-2"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Adjectifs — partie 11",
           "type": "signs",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Adjectifs — partie 12",
-          "type": "signs",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Adjectifs — partie 13",
-          "type": "signs",
-          "to": "grammaire-actions-3"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Adjectifs — partie 14",
           "type": "signs",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Adjectifs — partie 15",
-          "type": "signs",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Adjectifs — partie 16",
-          "type": "signs",
-          "to": "grammaire-actions-3"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Adjectifs — partie 17",
           "type": "signs",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Adjectifs — partie 18",
-          "type": "signs",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Adjectifs — partie 19",
-          "type": "signs",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Adjectifs — partie 20",
-          "type": "signs",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Adjectifs — partie 21",
-          "type": "signs",
-          "to": "grammaire-actions-4"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Adjectifs — partie 22",
           "type": "signs",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Adjectifs — partie 23",
-          "type": "signs",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Adjectifs — partie 24",
-          "type": "signs",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Adjectifs — partie 25",
-          "type": "signs",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Adjectifs — partie 26",
-          "type": "signs",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Adjectifs — partie 27",
-          "type": "signs",
-          "to": "grammaire-actions-5"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Adjectifs — partie 28",
           "type": "signs",
-          "to": "grammaire-actions-5"
+          "to": "grammaire-reactions"
         },
         {
-          "title": "Adjectifs — partie 29",
+          "title": "Adjectifs — partie 2",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
         },
         {
-          "title": "Adjectifs — partie 30",
+          "title": "Adjectifs — partie 8",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
         },
         {
-          "title": "Adjectifs — partie 31",
+          "title": "Adjectifs — partie 9",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Adjectifs — partie 21",
+          "type": "signs",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Adjectifs — partie 25",
+          "type": "signs",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Adjectifs — partie 27",
+          "type": "signs",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Adjectifs — partie 1",
+          "type": "signs",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Adjectifs — partie 3",
+          "type": "signs",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Adjectifs — partie 16",
+          "type": "signs",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Adjectifs — partie 18",
+          "type": "signs",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Adjectifs — partie 24",
+          "type": "signs",
+          "to": "grammaire-agir"
         },
         {
           "title": "Adjectifs — partie 32",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-agir"
         },
         {
           "title": "Adjectifs — partie 33",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Adjectifs — partie 7",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 13",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 15",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 23",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 26",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 31",
+          "type": "signs",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Adjectifs — partie 4",
+          "type": "signs",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Adjectifs — partie 5",
+          "type": "signs",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Adjectifs — partie 10",
+          "type": "signs",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Adjectifs — partie 29",
+          "type": "signs",
+          "to": "grammaire-aspect"
         },
         {
           "title": "Adjectifs — partie 34",
           "type": "signs",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Adjectifs — partie 12",
+          "type": "signs",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Adjectifs — partie 19",
+          "type": "signs",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Adjectifs — partie 20",
+          "type": "signs",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Adjectifs — partie 30",
+          "type": "signs",
+          "to": "grammaire-violence"
         }
       ]
     },
@@ -3877,164 +3877,164 @@
       "module": "Phrases : Verbes d'action",
       "lessons": [
         {
-          "title": "Verbes d'action — phrases",
-          "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Verbes d'action — phrases 2",
-          "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Verbes d'action — phrases 3",
-          "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Verbes d'action — phrases 4",
-          "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Verbes d'action — phrases 5",
-          "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
           "title": "Verbes d'action — phrases 6",
           "type": "phrases",
-          "to": "grammaire-actions-1"
-        },
-        {
-          "title": "Verbes d'action — phrases 7",
-          "type": "phrases",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Verbes d'action — phrases 8",
-          "type": "phrases",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Verbes d'action — phrases 9",
-          "type": "phrases",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Verbes d'action — phrases 10",
-          "type": "phrases",
-          "to": "grammaire-actions-2"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Verbes d'action — phrases 11",
           "type": "phrases",
-          "to": "grammaire-actions-2"
-        },
-        {
-          "title": "Verbes d'action — phrases 12",
-          "type": "phrases",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Verbes d'action — phrases 13",
-          "type": "phrases",
-          "to": "grammaire-actions-3"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Verbes d'action — phrases 14",
           "type": "phrases",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Verbes d'action — phrases 15",
-          "type": "phrases",
-          "to": "grammaire-actions-3"
-        },
-        {
-          "title": "Verbes d'action — phrases 16",
-          "type": "phrases",
-          "to": "grammaire-actions-3"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Verbes d'action — phrases 17",
           "type": "phrases",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Verbes d'action — phrases 18",
-          "type": "phrases",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Verbes d'action — phrases 19",
-          "type": "phrases",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Verbes d'action — phrases 20",
-          "type": "phrases",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Verbes d'action — phrases 21",
-          "type": "phrases",
-          "to": "grammaire-actions-4"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Verbes d'action — phrases 22",
           "type": "phrases",
-          "to": "grammaire-actions-4"
-        },
-        {
-          "title": "Verbes d'action — phrases 23",
-          "type": "phrases",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Verbes d'action — phrases 24",
-          "type": "phrases",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Verbes d'action — phrases 25",
-          "type": "phrases",
-          "to": "grammaire-actions-5"
-        },
-        {
-          "title": "Verbes d'action — phrases 26",
-          "type": "phrases",
-          "to": "grammaire-actions-5"
+          "to": "grammaire-reactions"
         },
         {
           "title": "Verbes d'action — phrases 27",
           "type": "phrases",
-          "to": "grammaire-actions-5"
+          "to": "grammaire-reactions"
         },
         {
-          "title": "Verbes d'action — phrases 28",
+          "title": "Verbes d'action — phrases 2",
           "type": "phrases",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
         },
         {
-          "title": "Verbes d'action — phrases 29",
+          "title": "Verbes d'action — phrases 8",
           "type": "phrases",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
         },
         {
-          "title": "Verbes d'action — phrases 30",
+          "title": "Verbes d'action — phrases 9",
           "type": "phrases",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Verbes d'action — phrases 21",
+          "type": "phrases",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Verbes d'action — phrases 24",
+          "type": "phrases",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Verbes d'action — phrases 26",
+          "type": "phrases",
+          "to": "grammaire-dire-penser"
+        },
+        {
+          "title": "Verbes d'action — phrases",
+          "type": "phrases",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Verbes d'action — phrases 3",
+          "type": "phrases",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Verbes d'action — phrases 16",
+          "type": "phrases",
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Verbes d'action — phrases 18",
+          "type": "phrases",
+          "to": "grammaire-agir"
         },
         {
           "title": "Verbes d'action — phrases 31",
           "type": "phrases",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-agir"
+        },
+        {
+          "title": "Verbes d'action — phrases 7",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 13",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 15",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 23",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 25",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 30",
+          "type": "phrases",
+          "to": "grammaire-bouger"
+        },
+        {
+          "title": "Verbes d'action — phrases 4",
+          "type": "phrases",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Verbes d'action — phrases 5",
+          "type": "phrases",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Verbes d'action — phrases 10",
+          "type": "phrases",
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Verbes d'action — phrases 28",
+          "type": "phrases",
+          "to": "grammaire-aspect"
         },
         {
           "title": "Verbes d'action — phrases 32",
           "type": "phrases",
-          "to": "grammaire-actions-6"
+          "to": "grammaire-aspect"
+        },
+        {
+          "title": "Verbes d'action — phrases 12",
+          "type": "phrases",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Verbes d'action — phrases 19",
+          "type": "phrases",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Verbes d'action — phrases 20",
+          "type": "phrases",
+          "to": "grammaire-violence"
+        },
+        {
+          "title": "Verbes d'action — phrases 29",
+          "type": "phrases",
+          "to": "grammaire-violence"
         }
       ]
     },
@@ -4161,6 +4161,402 @@
       "lesson": "Identité et communauté",
       "type": "phrases",
       "title": "Communauté sourde · Identité et communauté"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 6",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 11",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 14",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 17",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 4"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 22",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 28",
+      "type": "signs",
+      "title": "Réactions et impressions · signes 6"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 6",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 11",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 14",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 17",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 22",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 5"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 27",
+      "type": "phrases",
+      "title": "Réactions et impressions · phrases 6"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 2",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 8",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 9",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 21",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 4"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 25",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 27",
+      "type": "signs",
+      "title": "Dire, penser, décider · signes 6"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 2",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 8",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 9",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 21",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 24",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 5"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 26",
+      "type": "phrases",
+      "title": "Dire, penser, décider · phrases 6"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 1",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 3",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 16",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 18",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 4"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 24",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 32",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 6"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 33",
+      "type": "signs",
+      "title": "Agir et accomplir · signes 7"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases",
+      "type": "phrases",
+      "title": "Agir et accomplir · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 3",
+      "type": "phrases",
+      "title": "Agir et accomplir · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 16",
+      "type": "phrases",
+      "title": "Agir et accomplir · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 18",
+      "type": "phrases",
+      "title": "Agir et accomplir · phrases 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 31",
+      "type": "phrases",
+      "title": "Agir et accomplir · phrases 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 7",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 13",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 15",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 23",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 4"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 26",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 31",
+      "type": "signs",
+      "title": "Bouger et se déplacer · signes 6"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 7",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 13",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 15",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 23",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 25",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 5"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 30",
+      "type": "phrases",
+      "title": "Bouger et se déplacer · phrases 6"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 4",
+      "type": "signs",
+      "title": "Aspect et état des choses · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 5",
+      "type": "signs",
+      "title": "Aspect et état des choses · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 10",
+      "type": "signs",
+      "title": "Aspect et état des choses · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 29",
+      "type": "signs",
+      "title": "Aspect et état des choses · signes 4"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 34",
+      "type": "signs",
+      "title": "Aspect et état des choses · signes 5"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 4",
+      "type": "phrases",
+      "title": "Aspect et état des choses · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 5",
+      "type": "phrases",
+      "title": "Aspect et état des choses · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 10",
+      "type": "phrases",
+      "title": "Aspect et état des choses · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 28",
+      "type": "phrases",
+      "title": "Aspect et état des choses · phrases 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 32",
+      "type": "phrases",
+      "title": "Aspect et état des choses · phrases 5"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 12",
+      "type": "signs",
+      "title": "Violence et blessures · signes 1"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 19",
+      "type": "signs",
+      "title": "Violence et blessures · signes 2"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 20",
+      "type": "signs",
+      "title": "Violence et blessures · signes 3"
+    },
+    {
+      "module": "Vocabulaire : Adjectifs",
+      "lesson": "Adjectifs — partie 30",
+      "type": "signs",
+      "title": "Violence et blessures · signes 4"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 12",
+      "type": "phrases",
+      "title": "Violence et blessures · phrases 1"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 19",
+      "type": "phrases",
+      "title": "Violence et blessures · phrases 2"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 20",
+      "type": "phrases",
+      "title": "Violence et blessures · phrases 3"
+    },
+    {
+      "module": "Phrases : Verbes d'action",
+      "lesson": "Verbes d'action — phrases 29",
+      "type": "phrases",
+      "title": "Violence et blessures · phrases 4"
     }
   ],
   "duplicates": [

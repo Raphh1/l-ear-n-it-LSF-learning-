@@ -35,9 +35,10 @@ public static class TestCurriculum
         [
             new("Old One", "Hello old", "signs", "Hello"),
         ],
+        // Comme dans curriculum.json : clé du module cible et titres après renommage.
         Duplicates:
         [
-            new("Old One", "Hello dup", "signs", "Hello"),
+            new("alpha", "Hello dup", "signs", "Hello"),
         ]);
 
     public static CurriculumMap Map => new(File);

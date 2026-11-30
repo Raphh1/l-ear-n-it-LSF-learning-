@@ -1,3 +1,4 @@
+using LsfApi.Domain;
 using LsfApi.Features.Modules;
 using LsfApi.Features.Progression;
 using LsfApi.Tests.Helpers;
@@ -46,6 +47,34 @@ public class ModuleServiceTests
         Assert.Equal(new LessonProgressDto(0, true), lessons[seed.B].Progress);
         Assert.Equal(new LessonProgressDto(0, false), lessons[seed.C].Progress);
         Assert.Equal(new ModuleProgressDto(1, 9, false, false), module.Progress);
+    }
+
+    [Fact]
+    public async Task GetAll_ReturnsThemeAndLessonKinds()
+    {
+        var (svc, seed) = Setup();
+        seed.Db.Modules.Add(new Module { Id = 3, Title = "Mixte", Theme = "nature", SortOrder = 3, IsPublished = true });
+        seed.Db.Lessons.Add(new Lesson { Id = Guid.NewGuid(), ModuleId = 3, Title = "S", SortOrder = 1, IsPublished = true, LessonType = "signs" });
+        seed.Db.Lessons.Add(new Lesson { Id = Guid.NewGuid(), ModuleId = 3, Title = "P", SortOrder = 2, IsPublished = true, LessonType = "phrases" });
+        seed.Db.SaveChanges();
+
+        var module = (await svc.GetAllAsync(null)).Single(m => m.Id == 3);
+
+        Assert.Equal("nature", module.Theme);
+        Assert.True(module.HasSignLessons);
+        Assert.True(module.HasPhraseLessons);
+    }
+
+    [Fact]
+    public async Task GetById_ReturnsTheme()
+    {
+        var (svc, seed) = Setup();
+        seed.Db.Modules.Find(1)!.Theme = "alphabet";
+        seed.Db.SaveChanges();
+
+        var module = (await svc.GetByIdAsync(1, null)).Value!;
+
+        Assert.Equal("alphabet", module.Theme);
     }
 
     [Fact]

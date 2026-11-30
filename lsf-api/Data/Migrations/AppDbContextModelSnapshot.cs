@@ -140,7 +140,9 @@ namespace LsfApi.Data.Migrations
 
                     b.Property<string>("LessonType")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("signs");
 
                     b.Property<int>("ModuleId")
                         .HasColumnType("integer");
@@ -217,6 +219,11 @@ namespace LsfApi.Data.Migrations
 
                     b.Property<int>("SortOrder")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Theme")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("character varying(32)");
 
                     b.Property<string>("Title")
                         .IsRequired()

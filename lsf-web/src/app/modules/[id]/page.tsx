@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/arcade/Skeleton';
 import { BossRow } from '@/components/modules/BossRow';
 import { LessonRow } from '@/components/modules/LessonRow';
 import { levelLabels } from '@/components/modules/ModuleCard';
+import { themeLabel } from '@/lib/themes';
 import type { ModuleDetail } from '@/lib/types';
 
 export default function ModuleDetailPage() {
@@ -43,7 +44,6 @@ export default function ModuleDetailPage() {
 
   if (!module) return null;
 
-  const isPhrases = module.lessons.some(l => l.lessonType === 'phrases');
   const progress = module.progress;
 
   return (
@@ -51,7 +51,7 @@ export default function ModuleDetailPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <ArcadeBackLink href="/modules">Modules</ArcadeBackLink>
 
-        <ArcadeHeader watermark="Module" kicker={isPhrases ? 'Phrases' : 'Vocabulaire'} kickerColor={isPhrases ? 'blue' : 'yellow'} title={module.title}>
+        <ArcadeHeader watermark="Module" kicker={themeLabel(module.theme)} kickerColor="yellow" title={module.title}>
           {module.description}
         </ArcadeHeader>
 

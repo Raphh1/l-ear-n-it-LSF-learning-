@@ -44,7 +44,8 @@ def main() -> None:
     modules = query_json("""
         SELECT coalesce(json_agg(m ORDER BY (m->>'sortOrder')::int, m->>'title'), '[]') FROM (
             SELECT json_build_object(
-                'title', mo."Title", 'description', mo."Description", 'level', mo."Level", 'sortOrder', mo."SortOrder",
+                'title', mo."Title", 'description', mo."Description", 'theme', mo."Theme",
+                'level', mo."Level", 'sortOrder', mo."SortOrder",
                 'lessons', (
                     SELECT json_agg(json_build_object(
                         'title', l."Title", 'description', l."Description", 'sortOrder', l."SortOrder",

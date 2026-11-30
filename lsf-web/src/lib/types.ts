@@ -54,6 +54,8 @@ export interface Module {
   sortOrder: number;
   lessonCount: number;
   hasPhraseLessons: boolean;
+  hasSignLessons: boolean;
+  theme: string;
   progress?: ModuleProgress | null;
 }
 

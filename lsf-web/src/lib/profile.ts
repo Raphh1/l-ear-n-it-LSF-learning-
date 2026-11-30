@@ -7,6 +7,11 @@ export interface ModuleProgress {
   percent: number;
 }
 
+// Une leçon jouée sans être terminée laisse des étoiles (GameScores) : le module est quand même commencé.
+export function isModuleStarted(item: ModuleProgress): boolean {
+  return item.completedLessons > 0 || (item.module.progress?.starsEarned ?? 0) > 0;
+}
+
 export function getLevelFromXp(xp: number) {
   const level = Math.floor(xp / 100) + 1;
   const xpInLevel = xp % 100;

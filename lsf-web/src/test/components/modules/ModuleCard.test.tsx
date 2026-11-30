@@ -4,13 +4,19 @@ import { ModuleCard } from '@/components/modules/ModuleCard';
 import type { Module, ModuleProgress } from '@/lib/types';
 
 const makeModule = (progress: ModuleProgress | null): Module => ({
-  id: 7, title: 'Alphabet', description: 'Les lettres', level: 1, sortOrder: 1, lessonCount: 5, hasPhraseLessons: false, progress,
+  id: 7, title: 'Alphabet', description: 'Les lettres', level: 1, sortOrder: 1, lessonCount: 5, hasPhraseLessons: false, hasSignLessons: true, theme: 'bases', progress,
 });
 
 describe('ModuleCard', () => {
   it('links to the module', () => {
     render(<ModuleCard module={makeModule(null)} />);
     expect(screen.getByRole('link')).toHaveAttribute('href', '/modules/7');
+  });
+
+  it('shows the theme label in its banner', () => {
+    render(<ModuleCard module={{ ...makeModule(null), theme: 'nature' }} />);
+    expect(screen.getByText('Nature et animaux')).toBeInTheDocument();
+    expect(screen.queryByText('Vocabulaire')).not.toBeInTheDocument();
   });
 
   it('shows no stars to visitors', () => {

@@ -26,7 +26,7 @@ export function BossRow(props: Props) {
       <Skull className="h-9 w-9 shrink-0" strokeWidth={2.5} aria-hidden="true" />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="font-title text-2xl font-extrabold uppercase italic leading-none">Boss</span>
-        <span className="text-sm font-bold">Tous les signes du module, 3 vies</span>
+        <span className="text-sm font-bold">20 signes du module au plus, 3 vies</span>
       </span>
       <span className="flex shrink-0 items-center gap-1.5 text-right text-sm font-bold">
         {locked && <Lock className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden="true" />}

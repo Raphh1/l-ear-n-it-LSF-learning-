@@ -10,6 +10,8 @@ public record ModuleDto(
     int SortOrder,
     int LessonCount,
     bool HasPhraseLessons,
+    bool HasSignLessons,
+    string Theme,
     ModuleProgressDto? Progress
 );
 
@@ -31,6 +33,7 @@ public record ModuleDetailDto(
     string? Description,
     short Level,
     int SortOrder,
+    string Theme,
     IEnumerable<LessonSummaryDto> Lessons,
     ModuleProgressDto? Progress
 );

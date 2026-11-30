@@ -3,7 +3,7 @@ import { summarizeModules } from '@/lib/moduleSummary';
 import type { Module } from '@/lib/types';
 
 const mod = (id: number, progress: Module['progress']): Module => ({
-  id, title: `M${id}`, description: null, level: 1, sortOrder: id, lessonCount: 3, hasPhraseLessons: false, progress,
+  id, title: `M${id}`, description: null, level: 1, sortOrder: id, lessonCount: 3, hasPhraseLessons: false, hasSignLessons: true, theme: 'bases', progress,
 });
 
 describe('summarizeModules', () => {

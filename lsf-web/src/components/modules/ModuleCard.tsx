@@ -1,15 +1,15 @@
 import Link from 'next/link';
-import { MessageSquareText, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import type { Module } from '@/lib/types';
 import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
 import { CutBlock } from '@/components/arcade/CutBlock';
 import { SegmentMeter } from '@/components/arcade/SegmentMeter';
 import { surfaceClass } from '@/components/arcade/palette';
+import { themeLabel } from '@/lib/themes';
 
 export const levelLabels: Record<number, string> = { 1: 'Débutant', 2: 'Intermédiaire', 3: 'Avancé' };
 
 export function ModuleCard({ module }: { module: Module }) {
-  const isPhrases = module.hasPhraseLessons;
   const progress = module.progress;
 
   return (
@@ -18,11 +18,8 @@ export function ModuleCard({ module }: { module: Module }) {
       className="group block h-full transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <CutBlock color="white" className="flex h-full flex-col">
-        <div className={`flex items-center justify-between gap-2 px-4 py-2 font-title text-sm font-extrabold uppercase italic ${surfaceClass[isPhrases ? 'blue' : 'yellow']}`}>
-          <span className="flex items-center gap-1.5">
-            {isPhrases && <MessageSquareText className="h-4 w-4" aria-hidden="true" />}
-            {isPhrases ? 'Phrases' : 'Vocabulaire'}
-          </span>
+        <div className={`flex items-center justify-between gap-2 px-4 py-2 font-title text-sm font-extrabold uppercase italic ${surfaceClass.yellow}`}>
+          <span>{themeLabel(module.theme)}</span>
           <span>{module.lessonCount} leçon{module.lessonCount > 1 ? 's' : ''}</span>
         </div>
 

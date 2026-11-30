@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LsfApi.Data.Curriculum;
 using LsfApi.Domain;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,16 +14,41 @@ public static class DatabaseSeeder
 
     public static async Task SeedAsync(AppDbContext db)
     {
+        var curriculumPath = FindDataFile("curriculum.json");
+        await CheckCurriculumFileAsync(db, curriculumPath);
+        var map = curriculumPath is null ? null : CurriculumMap.Load(curriculumPath);
+        // Avant les seeds : sinon, ne trouvant plus les leçons dans leurs anciens modules, ils en recréeraient.
+        if (map is not null) await MigrateCurriculumAsync(db, map);
+        var curriculum = map is null ? null : new CurriculumSeeding(db, map);
+
         // Catalogue complet exporté de la base (scripts/export_catalog.py) : en premier pour garder
         // les catégories à jour ; les anciens fichiers ne font ensuite qu'ajouter ce qui manque
-        await SeedCatalogAsync(db);
+        await SeedCatalogAsync(db, curriculum);
 
         foreach (var fileName in new[] { "seed-data.json", "seed-data-extra.json", "seed-data-elix.json" })
-            await SeedFileAsync(db, fileName);
+            await SeedFileAsync(db, fileName, curriculum);
 
         await SeedBadgesAsync(db);
-        await SeedPhrasesAsync(db);
+        await SeedPhrasesAsync(db, curriculum);
         await SeedSignMeaningsAsync(db);
+
+        // Après : doublons et numérotation des leçons que les seeds viennent de créer.
+        if (map is not null) await MigrateCurriculumAsync(db, map);
+    }
+
+    // Sans le fichier, les seeds recréeraient les anciens modules sur une base déjà rangée : mieux vaut ne pas démarrer.
+    public static async Task CheckCurriculumFileAsync(AppDbContext db, string? curriculumPath)
+    {
+        if (curriculumPath is null && await db.Modules.AnyAsync(m => m.Theme != ""))
+            throw new InvalidOperationException(
+                "curriculum.json introuvable alors que la base est déjà rangée par thème : démarrage interrompu pour ne pas recréer les anciens modules.");
+    }
+
+    private static async Task MigrateCurriculumAsync(AppDbContext db, CurriculumMap map)
+    {
+        var report = await new CurriculumMigrator(db, map).ApplyAsync();
+        if (!report.IsEmpty)
+            Console.WriteLine($"[Curriculum] {report}");
     }
 
     private static string? FindDataFile(string fileName)
@@ -35,7 +61,7 @@ public static class DatabaseSeeder
 
     // ── Catalogue : catégories, signes, modules et leçons de signes (insertion des manquants) ──
 
-    private static async Task SeedCatalogAsync(AppDbContext db)
+    private static async Task SeedCatalogAsync(AppDbContext db, CurriculumSeeding? curriculum)
     {
         var path = FindDataFile("seed-catalog.json");
         if (path is null) return;
@@ -89,35 +115,52 @@ public static class DatabaseSeeder
             .Select(ls => (ls.LessonId, ls.SignId)).ToHashSet();
         var addedLessons = 0;
 
-        foreach (var m in catalog.Modules)
+        async Task<Module> OldModuleAsync(SeedCatalogModule m)
         {
             if (!modules.TryGetValue(m.Title, out var module))
             {
-                module = new Module { Title = m.Title, Description = m.Description, Level = m.Level, SortOrder = m.SortOrder, IsPublished = true };
+                module = new Module { Title = m.Title, Description = m.Description, Theme = m.Theme ?? string.Empty, Level = m.Level, SortOrder = m.SortOrder, IsPublished = true };
                 db.Modules.Add(module);
                 await db.SaveChangesAsync();
                 modules[m.Title] = module;
             }
+            return module;
+        }
+
+        foreach (var m in catalog.Modules)
+        {
+            // Un module connu du découpage n'est créé que s'il garde une leçon que le découpage ne range pas.
+            var module = curriculum?.Knows(m.Title) == true ? null : await OldModuleAsync(m);
 
             foreach (var l in m.Lessons)
             {
-                var lesson = lessons.FirstOrDefault(x => x.ModuleId == module.Id && x.Title == l.Title && x.LessonType != "phrases");
+                var lessonType = LessonKind.Normalize(l.LessonType);
+                var seeded = curriculum is null ? null
+                    : await curriculum.FindOrCreateLessonAsync(m.Title, l.Title, lessonType, l.SortOrder, l.Description, l.XpReward);
+                if (seeded is { Created: true }) addedLessons++;
+
+                var lesson = seeded?.Lesson;
                 if (lesson is null)
                 {
-                    lesson = new Lesson
+                    var oldModule = module ??= await OldModuleAsync(m);
+                    lesson = lessons.FirstOrDefault(x => x.ModuleId == oldModule.Id && x.Title == l.Title && LessonKind.Same(x.LessonType, lessonType));
+                    if (lesson is null)
                     {
-                        Id = Guid.NewGuid(),
-                        ModuleId = module.Id,
-                        Title = l.Title,
-                        Description = l.Description,
-                        SortOrder = l.SortOrder,
-                        XpReward = l.XpReward,
-                        LessonType = string.IsNullOrEmpty(l.LessonType) ? "signs" : l.LessonType,
-                        IsPublished = true,
-                    };
-                    db.Lessons.Add(lesson);
-                    lessons.Add(lesson);
-                    addedLessons++;
+                        lesson = new Lesson
+                        {
+                            Id = Guid.NewGuid(),
+                            ModuleId = oldModule.Id,
+                            Title = l.Title,
+                            Description = l.Description,
+                            SortOrder = l.SortOrder,
+                            XpReward = l.XpReward,
+                            LessonType = lessonType,
+                            IsPublished = true,
+                        };
+                        db.Lessons.Add(lesson);
+                        lessons.Add(lesson);
+                        addedLessons++;
+                    }
                 }
 
                 var order = 0;
@@ -230,7 +273,7 @@ public static class DatabaseSeeder
         await db.SaveChangesAsync();
     }
 
-    private static async Task SeedFileAsync(AppDbContext db, string fileName)
+    private static async Task SeedFileAsync(AppDbContext db, string fileName, CurriculumSeeding? curriculum)
     {
         var jsonPath = Path.Combine(AppContext.BaseDirectory, "Data", fileName);
         if (!File.Exists(jsonPath))
@@ -247,10 +290,10 @@ public static class DatabaseSeeder
         Console.WriteLine($"[Seeder] {entries.Count} entrees dans {fileName}");
 
         foreach (var entry in entries)
-            await SeedEntryAsync(db, entry);
+            await SeedEntryAsync(db, entry, curriculum);
     }
 
-    private static async Task SeedEntryAsync(AppDbContext db, SeedEntry entry)
+    private static async Task SeedEntryAsync(AppDbContext db, SeedEntry entry, CurriculumSeeding? curriculum)
     {
         var category = await db.Categories.FirstOrDefaultAsync(c => c.Slug == entry.Category.Slug);
         if (category is null)
@@ -265,39 +308,55 @@ public static class DatabaseSeeder
             await db.SaveChangesAsync();
         }
 
-        var module = await db.Modules.FirstOrDefaultAsync(m => m.Title == entry.Module.Title);
-        if (module is null)
+        async Task<Module> OldModuleAsync()
         {
-            module = new Module
+            var old = await db.Modules.FirstOrDefaultAsync(m => m.Title == entry.Module.Title);
+            if (old is null)
             {
-                Title = entry.Module.Title,
-                Description = entry.Module.Description,
-                Level = (short)entry.Module.Level,
-                SortOrder = entry.Module.SortOrder,
-                IsPublished = true,
-            };
-            db.Modules.Add(module);
-            await db.SaveChangesAsync();
+                old = new Module
+                {
+                    Title = entry.Module.Title,
+                    Description = entry.Module.Description,
+                    Level = (short)entry.Module.Level,
+                    SortOrder = entry.Module.SortOrder,
+                    IsPublished = true,
+                };
+                db.Modules.Add(old);
+                await db.SaveChangesAsync();
+            }
+            return old;
         }
+
+        var module = curriculum?.Knows(entry.Module.Title) == true ? null : await OldModuleAsync();
 
         foreach (var lessonData in entry.Lessons)
         {
-            var lesson = await db.Lessons.FirstOrDefaultAsync(l =>
-                l.ModuleId == module.Id && l.Title == lessonData.Title);
+            var seeded = curriculum is null ? null
+                : await curriculum.FindOrCreateLessonAsync(entry.Module.Title, lessonData.Title, LessonKind.Signs,
+                    lessonData.SortOrder, lessonData.Description, lessonData.XpReward);
+            if (seeded is { Created: true }) await db.SaveChangesAsync();
+
+            var lesson = seeded?.Lesson;
             if (lesson is null)
             {
-                lesson = new Lesson
+                var oldModule = module ??= await OldModuleAsync();
+                lesson = await db.Lessons.FirstOrDefaultAsync(l =>
+                    l.ModuleId == oldModule.Id && l.Title == lessonData.Title);
+                if (lesson is null)
                 {
-                    Id = Guid.NewGuid(),
-                    ModuleId = module.Id,
-                    Title = lessonData.Title,
-                    Description = lessonData.Description,
-                    SortOrder = lessonData.SortOrder,
-                    XpReward = lessonData.XpReward,
-                    IsPublished = true,
-                };
-                db.Lessons.Add(lesson);
-                await db.SaveChangesAsync();
+                    lesson = new Lesson
+                    {
+                        Id = Guid.NewGuid(),
+                        ModuleId = oldModule.Id,
+                        Title = lessonData.Title,
+                        Description = lessonData.Description,
+                        SortOrder = lessonData.SortOrder,
+                        XpReward = lessonData.XpReward,
+                        IsPublished = true,
+                    };
+                    db.Lessons.Add(lesson);
+                    await db.SaveChangesAsync();
+                }
             }
 
             // Résout chaque signe : réutilise l'existant si le slug est déjà en base
@@ -360,7 +419,7 @@ public static class DatabaseSeeder
         }
     }
 
-    private static async Task SeedPhrasesAsync(AppDbContext db)
+    private static async Task SeedPhrasesAsync(AppDbContext db, CurriculumSeeding? curriculum)
     {
         var dataDir = Directory.Exists(Path.Combine(AppContext.BaseDirectory, "Data"))
             ? Path.Combine(AppContext.BaseDirectory, "Data")
@@ -404,21 +463,27 @@ public static class DatabaseSeeder
             }
 
             // Upsert module by title
-            var module = await db.Modules.FirstOrDefaultAsync(m => m.Title == seedModule.Module.Title);
-            if (module is null)
+            async Task<Module> OldModuleAsync()
             {
-                module = new Module
+                var old = await db.Modules.FirstOrDefaultAsync(m => m.Title == seedModule.Module.Title);
+                if (old is null)
                 {
-                    Title = seedModule.Module.Title,
-                    Description = seedModule.Module.Description,
-                    Level = (short)seedModule.Module.Level,
-                    SortOrder = seedModule.Module.SortOrder,
-                    IsPublished = true,
-                };
-                db.Modules.Add(module);
-                await db.SaveChangesAsync();
-                Console.WriteLine($"[Seeder-Phrases] Module créé : {module.Title}");
+                    old = new Module
+                    {
+                        Title = seedModule.Module.Title,
+                        Description = seedModule.Module.Description,
+                        Level = (short)seedModule.Module.Level,
+                        SortOrder = seedModule.Module.SortOrder,
+                        IsPublished = true,
+                    };
+                    db.Modules.Add(old);
+                    await db.SaveChangesAsync();
+                    Console.WriteLine($"[Seeder-Phrases] Module créé : {old.Title}");
+                }
+                return old;
             }
+
+            var module = curriculum?.Knows(seedModule.Module.Title) == true ? null : await OldModuleAsync();
 
             int lessonOrder = 1;
             foreach (var seedLesson in seedModule.Lessons ?? [])
@@ -429,28 +494,42 @@ public static class DatabaseSeeder
                     continue;
                 }
 
-                // Upsert lesson by title + moduleId + LessonType
-                var lesson = await db.Lessons.FirstOrDefaultAsync(l =>
-                    l.ModuleId == module.Id &&
-                    l.Title == seedLesson.Title &&
-                    l.LessonType == "phrases");
+                var seeded = curriculum is null ? null
+                    : await curriculum.FindOrCreateLessonAsync(seedModule.Module.Title, seedLesson.Title, LessonKind.Phrases,
+                        lessonOrder, seedLesson.Description, seedLesson.XpReward);
+                if (seeded is { Created: true })
+                {
+                    await db.SaveChangesAsync();
+                    Console.WriteLine($"[Seeder-Phrases] Leçon créée : {seeded.Lesson.Title}");
+                }
 
+                var lesson = seeded?.Lesson;
                 if (lesson is null)
                 {
-                    lesson = new Lesson
+                    // Upsert lesson by title + moduleId + LessonType
+                    var oldModule = module ??= await OldModuleAsync();
+                    lesson = await db.Lessons.FirstOrDefaultAsync(l =>
+                        l.ModuleId == oldModule.Id &&
+                        l.Title == seedLesson.Title &&
+                        l.LessonType == LessonKind.Phrases);
+
+                    if (lesson is null)
                     {
-                        Id = Guid.NewGuid(),
-                        ModuleId = module.Id,
-                        Title = seedLesson.Title,
-                        Description = seedLesson.Description,
-                        SortOrder = lessonOrder,
-                        XpReward = seedLesson.XpReward,
-                        LessonType = "phrases",
-                        IsPublished = true,
-                    };
-                    db.Lessons.Add(lesson);
-                    await db.SaveChangesAsync();
-                    Console.WriteLine($"[Seeder-Phrases] Leçon créée : {lesson.Title}");
+                        lesson = new Lesson
+                        {
+                            Id = Guid.NewGuid(),
+                            ModuleId = oldModule.Id,
+                            Title = seedLesson.Title,
+                            Description = seedLesson.Description,
+                            SortOrder = lessonOrder,
+                            XpReward = seedLesson.XpReward,
+                            LessonType = LessonKind.Phrases,
+                            IsPublished = true,
+                        };
+                        db.Lessons.Add(lesson);
+                        await db.SaveChangesAsync();
+                        Console.WriteLine($"[Seeder-Phrases] Leçon créée : {lesson.Title}");
+                    }
                 }
 
                 lessonOrder++;
@@ -601,6 +680,7 @@ public static class DatabaseSeeder
     {
         public string Title { get; set; } = null!;
         public string? Description { get; set; }
+        public string? Theme { get; set; }
         public short Level { get; set; }
         public int SortOrder { get; set; }
         public List<SeedCatalogLesson> Lessons { get; set; } = [];

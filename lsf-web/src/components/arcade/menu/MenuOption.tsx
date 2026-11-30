@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { forwardRef } from 'react';
 import { cn } from '@/lib/utils';
-import { surfaceClass } from '../palette';
+import { slantRight, surfaceClass } from '../palette';
 import type { MenuItem } from './types';
 
 interface Props {
@@ -21,7 +21,7 @@ export const MenuOption = forwardRef<HTMLAnchorElement, Props>(function MenuOpti
       onMouseEnter={onSelect}
       onFocus={onSelect}
       className={cn(
-        'block w-full py-3 pl-5 pr-8 [clip-path:polygon(0_0,100%_0,calc(100%-18px)_100%,0_100%)]',
+        'block w-full py-3 pl-5 pr-8', slantRight,
         'transition-[width] duration-200 ease-[cubic-bezier(.7,0,.3,1)] motion-reduce:transition-none',
         surfaceClass[item.color],
         selected ? 'md:w-[96%]' : 'md:w-[78%] md:bg-chalk md:text-night',

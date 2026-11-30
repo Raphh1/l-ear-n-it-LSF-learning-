@@ -10,6 +10,8 @@
 
 **Spec :** `docs/superpowers/specs/2026-11-23-contenu-modules-design.md`
 
+Exécuté du 2026-11-23 au 2026-11-30 ; relevé de migration : docs/superpowers/plans/2026-11-23-contenu-modules-releve.md.
+
 ## Global Constraints
 
 - **80 à 100 modules**, chacun **2 à 12 leçons publiées**, sauf module marqué `"sizeException": true` avec une `"note"` dans `curriculum.json`.
@@ -66,11 +68,11 @@
   - `duplicates` : clé = clé du nouveau module + titre de leçon **après** renommage + type ; `keep` = titre (après renommage) de la leçon gardée, dans le même module. Toujours `type: "signs"`.
 - Leçons d'origine lues dans : `seed-catalog.json` (`modules[].lessons[]`, type `lessonType` ou `signs`, signes `signSlugs`), `seed-data.json`, `seed-data-extra.json`, `seed-data-elix.json` (`module.title`, `lessons[].title`, signes `lessons[].signs[].slug`, type `signs`), `seed-phrases*.json` (`module.title`, `lessons[].title`, type `phrases`). Une leçon d'origine = (module, titre, type), dédoublonnée entre fichiers ; ses signes = union des slugs trouvés.
 
-- [ ] **Step 1 : `inventory`** — écrit sur la sortie standard un tableau Markdown, un ancien module par ligne : titre, niveau, nombre de leçons de signes / de phrases, nombre de signes, 3 catégories de signes les plus fréquentes (catégorie d'un slug lue dans `seed-catalog.json` `signs[].categorySlug`), titres des leçons. Lancer : `python3 scripts/curriculum.py inventory > /tmp/inventaire.md` → 303 lignes (moins les éventuels modules vides).
-- [ ] **Step 2 : `dedupe`** — lit `curriculum.json`, calcule pour chaque nouveau module les doublons selon la règle des 80 % (comparaison deux à deux des leçons de signes, la plus petite est la doublure ; à égalité de taille, garder la première dans l'ordre des sources) et **réécrit** le seul champ `duplicates` (le reste du fichier intact, indentation 2, `ensure_ascii=False`).
-- [ ] **Step 3 : `check`** — échoue (code de sortie 1, une ligne par problème) si : un module d'origine n'apparaît dans aucune source ou dans deux ; une source `lessons` oublie une leçon d'origine ou en cite une inconnue ; un `to` / `module` de doublon ne désigne aucune clé ; clés ou titres de modules en double ; thème hors liste ou liste de thèmes différente de la Global Constraint ; niveau hors 1-3 ; titre commençant par « Vocabulaire » ou « Phrases » ; titre de leçon en double dans un nouveau module (après renommage, tous types) ; nombre de modules hors 80-100 ; module hors 2-12 leçons publiées sans `sizeException` ; `duplicates` différent de ce que calculerait `dedupe`. Sinon, affiche `OK` puis : nombre de modules, de leçons publiées, de doublures, répartition par thème et niveau.
-- [ ] **Step 4 : vérifier** — avec un `curriculum.json` minimal à la main dans `/tmp` (chemin en argument `--file`), `check` liste bien les modules d'origine manquants ; `inventory` tourne sans erreur.
-- [ ] **Step 5 : commit** — `feat(scripts): outil d'inventaire et de contrôle du découpage en modules`.
+- [x] **Step 1 : `inventory`** — écrit sur la sortie standard un tableau Markdown, un ancien module par ligne : titre, niveau, nombre de leçons de signes / de phrases, nombre de signes, 3 catégories de signes les plus fréquentes (catégorie d'un slug lue dans `seed-catalog.json` `signs[].categorySlug`), titres des leçons. Lancer : `python3 scripts/curriculum.py inventory > /tmp/inventaire.md` → 303 lignes (moins les éventuels modules vides).
+- [x] **Step 2 : `dedupe`** — lit `curriculum.json`, calcule pour chaque nouveau module les doublons selon la règle des 80 % (comparaison deux à deux des leçons de signes, la plus petite est la doublure ; à égalité de taille, garder la première dans l'ordre des sources) et **réécrit** le seul champ `duplicates` (le reste du fichier intact, indentation 2, `ensure_ascii=False`).
+- [x] **Step 3 : `check`** — échoue (code de sortie 1, une ligne par problème) si : un module d'origine n'apparaît dans aucune source ou dans deux ; une source `lessons` oublie une leçon d'origine ou en cite une inconnue ; un `to` / `module` de doublon ne désigne aucune clé ; clés ou titres de modules en double ; thème hors liste ou liste de thèmes différente de la Global Constraint ; niveau hors 1-3 ; titre commençant par « Vocabulaire » ou « Phrases » ; titre de leçon en double dans un nouveau module (après renommage, tous types) ; nombre de modules hors 80-100 ; module hors 2-12 leçons publiées sans `sizeException` ; `duplicates` différent de ce que calculerait `dedupe`. Sinon, affiche `OK` puis : nombre de modules, de leçons publiées, de doublures, répartition par thème et niveau.
+- [x] **Step 4 : vérifier** — avec un `curriculum.json` minimal à la main dans `/tmp` (chemin en argument `--file`), `check` liste bien les modules d'origine manquants ; `inventory` tourne sans erreur.
+- [x] **Step 5 : commit** — `feat(scripts): outil d'inventaire et de contrôle du découpage en modules`.
 
 ### Task 2 : rédiger `curriculum.json`
 
@@ -80,12 +82,12 @@
 
 C'est une tâche de contenu : le découpage se décide à la main à partir de `/tmp/inventaire.md`, en suivant les règles 1, 2, 4, 6 et 7 de la spec (§5) et les exemples de la table des thèmes (§4).
 
-- [ ] **Step 1 : thèmes et modules** — les 16 thèmes, puis les nouveaux modules thème par thème ; clé = `<thème>-<sujet>[-<n>]` en minuscules sans accents ; niveau = majorité des leçons d'origine.
-- [ ] **Step 2 : sources** — chaque ancien module vers un nouveau ; les gros (« Vocabulaire : Adjectifs » 37 leçons, « Phrases : Verbes d'action » 32, « Sports et loisirs » 35, « Vocabulaire : Verbes courants » 19…) répartis leçon par leçon.
-- [ ] **Step 3 : renommages** — `check` signale les titres en double ; les renommer en « <sujet d'origine> · <titre> ».
-- [ ] **Step 4 : `python3 scripts/curriculum.py dedupe` puis `check`** → `OK`, 80 à 100 modules.
-- [ ] **Step 5 : point d'étape avec le porteur** — lui montrer la sortie de `check` et la liste des modules par thème (titre, niveau, nombre de leçons). Il peut corriger le fichier avant la suite ; relancer `dedupe` + `check` après correction.
-- [ ] **Step 6 : commit** — `feat(contenu): découpage cible en <N> modules et 16 thèmes`.
+- [x] **Step 1 : thèmes et modules** — les 16 thèmes, puis les nouveaux modules thème par thème ; clé = `<thème>-<sujet>[-<n>]` en minuscules sans accents ; niveau = majorité des leçons d'origine.
+- [x] **Step 2 : sources** — chaque ancien module vers un nouveau ; les gros (« Vocabulaire : Adjectifs » 37 leçons, « Phrases : Verbes d'action » 32, « Sports et loisirs » 35, « Vocabulaire : Verbes courants » 19…) répartis leçon par leçon.
+- [x] **Step 3 : renommages** — `check` signale les titres en double ; les renommer en « <sujet d'origine> · <titre> ».
+- [x] **Step 4 : `python3 scripts/curriculum.py dedupe` puis `check`** → `OK`, 80 à 100 modules.
+- [x] **Step 5 : point d'étape avec le porteur** — lui montrer la sortie de `check` et la liste des modules par thème (titre, niveau, nombre de leçons). Il peut corriger le fichier avant la suite ; relancer `dedupe` + `check` après correction.
+- [x] **Step 6 : commit** — `feat(contenu): découpage cible en <N> modules et 16 thèmes`.
 
 ### Task 3 : thème en base et `CurriculumMap`
 
@@ -101,11 +103,11 @@ C'est une tâche de contenu : le découpage se décide à la main à partir de `
   - `record LessonTarget(CurriculumModule Module, string LessonTitle, int SourceIndex)` avec `int SortKey(int originalSortOrder) => SourceIndex * 1000 + originalSortOrder`.
   - `Resolve` : titre d'ancien module connu → cible (source entière ou ligne `lessons`), titre de leçon renommé si un `rename` correspond ; titre déjà cible → `(module, lessonTitle, SourceIndex = nombre de sources)` ; sinon `null`.
 
-- [ ] **Step 1 : tests** — `Resolve_WholeSource_ReturnsTargetAndSameTitle` ; `Resolve_SplitSource_ReturnsTargetOfThatLesson` ; `Resolve_AppliesRename` ; `Resolve_UnknownModule_ReturnsNull` ; `Resolve_TargetTitle_ReturnsItself` ; `Resolve_SortKey_IsSourceIndexThenSeedOrder` (source d'index 2, ordre 3 → 2003) ; `SortOrderOf_FollowsArrayOrder` (2e module → 20) ; `IsRetiredTitle_FalseForKeptTitle`.
-- [ ] **Step 2 : lancer** → échec de compilation.
-- [ ] **Step 3 : écrire `Module.Theme`, la config, les records, `CurriculumMap`, puis générer la migration.**
-- [ ] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
-- [ ] **Step 5 : commit** — `feat(api): thème des modules et lecture du fichier de découpage`.
+- [x] **Step 1 : tests** — `Resolve_WholeSource_ReturnsTargetAndSameTitle` ; `Resolve_SplitSource_ReturnsTargetOfThatLesson` ; `Resolve_AppliesRename` ; `Resolve_UnknownModule_ReturnsNull` ; `Resolve_TargetTitle_ReturnsItself` ; `Resolve_SortKey_IsSourceIndexThenSeedOrder` (source d'index 2, ordre 3 → 2003) ; `SortOrderOf_FollowsArrayOrder` (2e module → 20) ; `IsRetiredTitle_FalseForKeptTitle`.
+- [x] **Step 2 : lancer** → échec de compilation.
+- [x] **Step 3 : écrire `Module.Theme`, la config, les records, `CurriculumMap`, puis générer la migration.**
+- [x] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
+- [x] **Step 5 : commit** — `feat(api): thème des modules et lecture du fichier de découpage`.
 
 ### Task 4 : `CurriculumMigrator`
 
@@ -125,11 +127,11 @@ C'est une tâche de contenu : le découpage se décide à la main à partir de `
 5. Victoires de boss d'un ancien module → module cible noté à l'étape 2 ; une seule par (utilisateur, module), la plus ancienne `WonAt`. Clé composite : supprimer puis ajouter.
 6. Supprimer les modules `IsRetiredTitle` qui n'ont plus aucune leçon (publiée ou non). `SaveChangesAsync`.
 
-- [ ] **Step 1 : tests** (base InMemory, `TestCurriculum` de la tâche 3) — `Apply_CreatesTargetModulesWithTheme` ; `Apply_MovesLessonsAndKeepsTheirIds` ; `Apply_OrdersSignLessonsBeforePhraseLessons` ; `Apply_SplitsLessonsOfOneOldModule` ; `Apply_DeletesEmptiedOldModules` ; `Apply_ReusesModuleWhoseTitleIsKept` ; `Apply_Duplicate_UnpublishesSmallerLesson` ; `Apply_Duplicate_MergesProgressOnKeptLesson` (complétions XP 10 sur la doublure et 30 sur la gardée → une ligne à 30 ; deux `GameScores` de la doublure → sur la gardée) ; `Apply_MovesBossVictoryToMainTarget` ; `Apply_BossVictoriesOnTwoMergedModules_KeepsOneRow` ; `Apply_Twice_SecondRunChangesNothing` (`report.IsEmpty`, mêmes `ModuleId` / `SortOrder` / `IsPublished`).
-- [ ] **Step 2 : lancer** → rouge.
-- [ ] **Step 3 : écrire `CurriculumMigrator`.**
-- [ ] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
-- [ ] **Step 5 : commit** — `feat(api): migration des leçons vers les modules par thème, sans perte de progression`.
+- [x] **Step 1 : tests** (base InMemory, `TestCurriculum` de la tâche 3) — `Apply_CreatesTargetModulesWithTheme` ; `Apply_MovesLessonsAndKeepsTheirIds` ; `Apply_OrdersSignLessonsBeforePhraseLessons` ; `Apply_SplitsLessonsOfOneOldModule` ; `Apply_DeletesEmptiedOldModules` ; `Apply_ReusesModuleWhoseTitleIsKept` ; `Apply_Duplicate_UnpublishesSmallerLesson` ; `Apply_Duplicate_MergesProgressOnKeptLesson` (complétions XP 10 sur la doublure et 30 sur la gardée → une ligne à 30 ; deux `GameScores` de la doublure → sur la gardée) ; `Apply_MovesBossVictoryToMainTarget` ; `Apply_BossVictoriesOnTwoMergedModules_KeepsOneRow` ; `Apply_Twice_SecondRunChangesNothing` (`report.IsEmpty`, mêmes `ModuleId` / `SortOrder` / `IsPublished`).
+- [x] **Step 2 : lancer** → rouge.
+- [x] **Step 3 : écrire `CurriculumMigrator`.**
+- [x] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
+- [x] **Step 5 : commit** — `feat(api): migration des leçons vers les modules par thème, sans perte de progression`.
 
 ### Task 5 : seeders branchés sur le découpage, export du thème
 
@@ -139,11 +141,11 @@ C'est une tâche de contenu : le découpage se décide à la main à partir de `
 **Interfaces :**
 - Consumes : `CurriculumMap.Load`, `Resolve`, `LessonTarget.SortKey`, `CurriculumMigrator.ApplyAsync`.
 
-- [ ] **Step 1 : `SeedAsync`** — si `FindDataFile("curriculum.json")` existe : charger la carte, `ApplyAsync` **avant** `SeedCatalogAsync` et **après** `SeedSignMeaningsAsync` ; afficher le rapport (`[Curriculum] …`) quand il n'est pas vide. Sans fichier : comportement actuel.
-- [ ] **Step 2 : traduction dans les trois seeders** (`SeedCatalogAsync`, `SeedEntryAsync`, `SeedPhrasesAsync`) — pour chaque leçon, `Resolve(titre du module d'origine, titre de la leçon, type)` : si non nul, la leçon est cherchée et créée dans le module cible (par titre), avec le titre cible et `SortOrder = target.SortKey(ordre d'origine)`. Le module d'origine n'est alors **jamais** créé. Si nul : code actuel inchangé.
-- [ ] **Step 3 : `SeedCatalogModule.Theme`** (`string?`) lu s'il existe ; `export_catalog.py` exporte `'theme', "Theme"` dans chaque module.
-- [ ] **Step 4 : `dotnet test lsf-api.Tests`** → vert (pas de test de seeder : il lit des fichiers sur disque ; la tâche 8 le vérifie de bout en bout).
-- [ ] **Step 5 : commit** — `feat(api): le seeder range les leçons dans les modules par thème`.
+- [x] **Step 1 : `SeedAsync`** — si `FindDataFile("curriculum.json")` existe : charger la carte, `ApplyAsync` **avant** `SeedCatalogAsync` et **après** `SeedSignMeaningsAsync` ; afficher le rapport (`[Curriculum] …`) quand il n'est pas vide. Sans fichier : comportement actuel.
+- [x] **Step 2 : traduction dans les trois seeders** (`SeedCatalogAsync`, `SeedEntryAsync`, `SeedPhrasesAsync`) — pour chaque leçon, `Resolve(titre du module d'origine, titre de la leçon, type)` : si non nul, la leçon est cherchée et créée dans le module cible (par titre), avec le titre cible et `SortOrder = target.SortKey(ordre d'origine)`. Le module d'origine n'est alors **jamais** créé. Si nul : code actuel inchangé.
+- [x] **Step 3 : `SeedCatalogModule.Theme`** (`string?`) lu s'il existe ; `export_catalog.py` exporte `'theme', "Theme"` dans chaque module.
+- [x] **Step 4 : `dotnet test lsf-api.Tests`** → vert (pas de test de seeder : il lit des fichiers sur disque ; la tâche 8 le vérifie de bout en bout).
+- [x] **Step 5 : commit** — `feat(api): le seeder range les leçons dans les modules par thème`.
 
 ### Task 6 : API — thème dans les modules, boss limité à 20 signes
 
@@ -154,11 +156,11 @@ C'est une tâche de contenu : le découpage se décide à la main à partir de `
 **Interfaces :**
 - Produces : `ModuleDto(..., int LessonCount, bool HasPhraseLessons, bool HasSignLessons, string Theme, ModuleProgressDto? Progress)` ; `ModuleDetailDto(..., short Level, int SortOrder, string Theme, IEnumerable<LessonSummaryDto> Lessons, ModuleProgressDto? Progress)` ; JSON : `theme`, `hasSignLessons`. `BossService.MaxSigns = 20`.
 
-- [ ] **Step 1 : tests** — `GetAll_ReturnsThemeAndLessonKinds` (module avec une leçon de chaque type → `HasSignLessons` et `HasPhraseLessons` vrais) ; `GetById_ReturnsTheme` ; `Get_ModuleWithFewSigns_ReturnsAll` ; `Get_ModuleWith30Signs_Returns20_SameOnEveryCall` ; `Complete_ModuleWith30Signs_WinsWith20Correct`.
-- [ ] **Step 2 : lancer** → rouge.
-- [ ] **Step 3 : implémenter** — DTO et projections ; dans `GetSignsAsync`, après dédoublonnage, trier par `Id` et prendre `MaxSigns` (liste stable d'un appel à l'autre, donc même compte dans `CompleteAsync`).
-- [ ] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
-- [ ] **Step 5 : commit** — `feat(api): thème des modules exposé, boss limité à 20 signes`.
+- [x] **Step 1 : tests** — `GetAll_ReturnsThemeAndLessonKinds` (module avec une leçon de chaque type → `HasSignLessons` et `HasPhraseLessons` vrais) ; `GetById_ReturnsTheme` ; `Get_ModuleWithFewSigns_ReturnsAll` ; `Get_ModuleWith30Signs_Returns20_SameOnEveryCall` ; `Complete_ModuleWith30Signs_WinsWith20Correct`.
+- [x] **Step 2 : lancer** → rouge.
+- [x] **Step 3 : implémenter** — DTO et projections ; dans `GetSignsAsync`, après dédoublonnage, trier par `Id` et prendre `MaxSigns` (liste stable d'un appel à l'autre, donc même compte dans `CompleteAsync`).
+- [x] **Step 4 : `dotnet test lsf-api.Tests`** → vert.
+- [x] **Step 5 : commit** — `feat(api): thème des modules exposé, boss limité à 20 signes`.
 
 ### Task 7 : front — thèmes, plus de section Phrases, profil allégé
 
@@ -170,21 +172,21 @@ C'est une tâche de contenu : le découpage se décide à la main à partir de `
 **Interfaces :**
 - Produces : `Module.theme: string`, `Module.hasSignLessons: boolean`, `ModuleDetail.theme` ; `themes: readonly { slug: string; label: string }[]` (16 entrées de la Global Constraint) ; `themeLabel(slug: string): string` (slug inconnu → `'Divers'`).
 
-- [ ] **Step 1 : tests** — `themeLabel('nature')` → `'Nature et animaux'`, `themeLabel('x')` → `'Divers'`, `themes.length` → 16 ; `ModuleCard` affiche le libellé du thème dans son bandeau (plus « Vocabulaire » / « Phrases ») ; `ModuleProgressList` n'affiche que les modules dont `completedLessons > 0` et, si aucun, le texte « Aucun module commencé pour l'instant. » avec un lien vers `/modules`.
-- [ ] **Step 2 : lancer** → rouge.
-- [ ] **Step 3 : implémenter** — types et fixtures ; `ModuleCard` : bandeau jaune + libellé du thème ; page Modules : supprimer la section « Construction de phrases », le lien d'ancre « Phrases » et le bouton flottant « Phrases », `byLevel` ne filtre plus sur `hasPhraseLessons` ; `getDailyModules` ne filtre plus sur `hasPhraseLessons` ; jeux : `lessonType === 'phrases' ? m.hasPhraseLessons : m.hasSignLessons` (`LessonPicker` filtre déjà les leçons par type) ; profil : `ModuleProgressList` filtre sur `completedLessons > 0`, l'en-tête garde « N / total commencés ».
-- [ ] **Step 4 : vitest, `tsc --noEmit`, `npx eslint src --quiet`** → vert.
-- [ ] **Step 5 : commit** — `feat(front): modules rangés par thème, phrases dans leurs modules, profil limité aux modules commencés`.
+- [x] **Step 1 : tests** — `themeLabel('nature')` → `'Nature et animaux'`, `themeLabel('x')` → `'Divers'`, `themes.length` → 16 ; `ModuleCard` affiche le libellé du thème dans son bandeau (plus « Vocabulaire » / « Phrases ») ; `ModuleProgressList` n'affiche que les modules dont `completedLessons > 0` et, si aucun, le texte « Aucun module commencé pour l'instant. » avec un lien vers `/modules`.
+- [x] **Step 2 : lancer** → rouge.
+- [x] **Step 3 : implémenter** — types et fixtures ; `ModuleCard` : bandeau jaune + libellé du thème ; page Modules : supprimer la section « Construction de phrases », le lien d'ancre « Phrases » et le bouton flottant « Phrases », `byLevel` ne filtre plus sur `hasPhraseLessons` ; `getDailyModules` ne filtre plus sur `hasPhraseLessons` ; jeux : `lessonType === 'phrases' ? m.hasPhraseLessons : m.hasSignLessons` (`LessonPicker` filtre déjà les leçons par type) ; profil : `ModuleProgressList` filtre sur `completedLessons > 0`, l'en-tête garde « N / total commencés ».
+- [x] **Step 4 : vitest, `tsc --noEmit`, `npx eslint src --quiet`** → vert.
+- [x] **Step 5 : commit** — `feat(front): modules rangés par thème, phrases dans leurs modules, profil limité aux modules commencés`.
 
 ### Task 8 : migration réelle et vérification de bout en bout
 
 **Files :**
 - Modify : `CHANGELOG.md`, registre `.superpowers/sdd/2026-11-23-contenu-modules/progress.md`
 
-- [ ] **Step 1 : sauvegarde** — `pg_dump` de la base locale vers `/tmp/lsf-avant-contenu.sql` ; relevé « avant » dans le registre : nombre de lignes `UserLessonCompletions`, `GameScores`, `UserSignStats`, `UserBossVictories` ; par utilisateur et par leçon jouée : étoiles (API `GET /api/modules/{id}` connecté) — un script SQL ou Python jetable dans `/tmp` suffit.
-- [ ] **Step 2 : migrer** — `./start-local.sh` ; journaux de l'API : rapport `[Curriculum]` non vide, aucune « leçon non résolue ».
-- [ ] **Step 3 : relevé « après »** — `GameScores` et `UserSignStats` inchangés ; `UserLessonCompletions` = avant − `CompletionsMerged` ; aucune ligne de progression vers une leçon dépubliée ou un module supprimé ; chaque leçon gardée a au moins les étoiles de la meilleure leçon fusionnée en elle ; 80 à 100 modules publiés, tous avec un thème.
-- [ ] **Step 4 : redémarrage** — `docker compose -f docker-compose.local.yml restart api` → aucun rapport `[Curriculum]`, aucun « Leçon créée » / « Module créé ».
-- [ ] **Step 5 : base neuve** — projet compose séparé (`docker compose -p lsf-neuf -f docker-compose.local.yml up -d` avec `LSF_PORT=8001`, volume neuf) ; comparer avec la base migrée la liste (titre de module, thème, niveau, titres des leçons publiées dans l'ordre) → identique. Puis `down -v` du projet séparé.
-- [ ] **Step 6 : à la main** — page Modules, une page module (signes puis phrases), choix de leçon dans Quiz et Constructeur, boss d'un gros module (20 signes), profil ; captures 1280 et 375 px avec `shot.mjs`.
-- [ ] **Step 7 : `CHANGELOG.md`** (section non publiée : « Modules regroupés par thème : de 303 à N modules ») et registre complétés ; commit `docs(contenu): journal et relevé de migration`.
+- [x] **Step 1 : sauvegarde** — `pg_dump` de la base locale vers `/tmp/lsf-avant-contenu.sql` ; relevé « avant » dans le registre : nombre de lignes `UserLessonCompletions`, `GameScores`, `UserSignStats`, `UserBossVictories` ; par utilisateur et par leçon jouée : étoiles (API `GET /api/modules/{id}` connecté) — un script SQL ou Python jetable dans `/tmp` suffit.
+- [x] **Step 2 : migrer** — `./start-local.sh` ; journaux de l'API : rapport `[Curriculum]` non vide, aucune « leçon non résolue ».
+- [x] **Step 3 : relevé « après »** — `GameScores` et `UserSignStats` inchangés ; `UserLessonCompletions` = avant − `CompletionsMerged` ; aucune ligne de progression vers une leçon dépubliée ou un module supprimé ; chaque leçon gardée a au moins les étoiles de la meilleure leçon fusionnée en elle ; 80 à 100 modules publiés, tous avec un thème.
+- [x] **Step 4 : redémarrage** — `docker compose -f docker-compose.local.yml restart api` → aucun rapport `[Curriculum]`, aucun « Leçon créée » / « Module créé ».
+- [x] **Step 5 : base neuve** — projet compose séparé (`docker compose -p lsf-neuf -f docker-compose.local.yml up -d` avec `LSF_PORT=8001`, volume neuf) ; comparer avec la base migrée la liste (titre de module, thème, niveau, titres des leçons publiées dans l'ordre) → identique. Puis `down -v` du projet séparé.
+- [x] **Step 6 : à la main** — page Modules, une page module (signes puis phrases), choix de leçon dans Quiz et Constructeur, boss d'un gros module (20 signes), profil ; captures 1280 et 375 px avec `shot.mjs`.
+- [x] **Step 7 : `CHANGELOG.md`** (section non publiée : « Modules regroupés par thème : de 303 à N modules ») et registre complétés ; commit `docs(contenu): journal et relevé de migration`.

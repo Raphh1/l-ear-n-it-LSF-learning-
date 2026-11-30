@@ -15,6 +15,8 @@ public record LeaderboardEntry(string Username, int Score, DateTime PlayedAt);
 
 public record GlobalLeaderboardEntry(string Username, int TotalScore, int Rank);
 
+public record GameRecordDto(string GameType, int Best);
+
 public record GameSessionDto(
     string GameType,
     string LessonTitle,

@@ -32,3 +32,17 @@ describe('countAnswers', () => {
     expect(countAnswers([])).toEqual({ correctCount: 0, wrongCount: 0 });
   });
 });
+
+describe('scoresApi.getMyRecords', () => {
+  beforeEach(() => vi.mocked(api.get).mockReset());
+
+  it('asks for all records', () => {
+    scoresApi.getMyRecords();
+    expect(api.get).toHaveBeenCalledWith('/api/scores/me/records');
+  });
+
+  it('filters by lesson', () => {
+    scoresApi.getMyRecords('l1');
+    expect(api.get).toHaveBeenCalledWith('/api/scores/me/records?lessonId=l1');
+  });
+});

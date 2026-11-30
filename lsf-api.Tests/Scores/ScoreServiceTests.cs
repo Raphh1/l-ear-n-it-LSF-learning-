@@ -215,4 +215,55 @@ public class ScoreServiceTests
 
         Assert.Null(best);
     }
+
+    // ── GetUserRecords ───────────────────────────────────────────────────────
+
+    [Fact]
+    public async Task GetUserRecords_BestPerGame()
+    {
+        var (svc, _, userId, lessonId) = Setup();
+        await svc.SubmitAsync(userId, "quiz", lessonId, 60);
+        await svc.SubmitAsync(userId, "quiz", lessonId, 91);
+        await svc.SubmitAsync(userId, "vitesse", lessonId, 22);
+
+        var records = await svc.GetUserRecordsAsync(userId);
+
+        Assert.Equal([new GameRecordDto("quiz", 91), new GameRecordDto("vitesse", 22)], records);
+    }
+
+    [Fact]
+    public async Task GetUserRecords_FilterByLesson()
+    {
+        var (svc, db, userId, lessonId) = Setup();
+        var otherLesson = Guid.NewGuid();
+        db.Lessons.Add(new Lesson { Id = otherLesson, ModuleId = 1, Title = "Autre", SortOrder = 2 });
+        db.SaveChanges();
+        await svc.SubmitAsync(userId, "quiz", lessonId, 60);
+        await svc.SubmitAsync(userId, "quiz", otherLesson, 91);
+
+        var records = await svc.GetUserRecordsAsync(userId, lessonId);
+
+        Assert.Equal([new GameRecordDto("quiz", 60)], records);
+    }
+
+    [Fact]
+    public async Task GetUserRecords_IgnoresOtherUsers()
+    {
+        var (svc, db, userId, lessonId) = Setup();
+        var other = Guid.NewGuid();
+        db.Users.Add(new User { Id = other, Email = "o@test.com", Username = "other" });
+        db.UserProgress.Add(new UserProgress { UserId = other });
+        db.SaveChanges();
+        await svc.SubmitAsync(other, "quiz", lessonId, 100);
+
+        Assert.Empty(await svc.GetUserRecordsAsync(userId));
+    }
+
+    [Fact]
+    public async Task GetUserRecords_NoScores_Empty()
+    {
+        var (svc, _, userId, _) = Setup();
+
+        Assert.Empty(await svc.GetUserRecordsAsync(userId));
+    }
 }

@@ -30,6 +30,12 @@ public class ProgressionService(AppDbContext db)
                 .ToListAsync())
             .ToHashSet();
 
+        var bossesWon = (await db.UserBossVictories
+                .Where(v => v.UserId == userId)
+                .Select(v => v.ModuleId)
+                .ToListAsync())
+            .ToHashSet();
+
         return modules.ToDictionary(m => m.Id, m =>
         {
             var stars = m.Lessons.Select(id => StarRules.BestStars(percentsByLesson[id], completed.Contains(id))).ToList();
@@ -39,7 +45,7 @@ public class ProgressionService(AppDbContext db)
                 .Select((id, i) => (id, progress: new LessonProgressDto(stars[i], unlocked[i])))
                 .ToDictionary(x => x.id, x => x.progress);
 
-            var module = new ModuleProgressDto(stars.Sum(), 3 * m.Lessons.Count, UnlockRules.BossUnlocked(stars));
+            var module = new ModuleProgressDto(stars.Sum(), 3 * m.Lessons.Count, UnlockRules.BossUnlocked(stars), bossesWon.Contains(m.Id));
             return new ModuleProgression(module, lessons);
         });
     }

@@ -13,10 +13,11 @@ interface Props {
 function status({ progress, isVisitor, href }: Props) {
   if (isVisitor) return { text: 'Connecte-toi pour le débloquer', locked: true };
   if (!progress?.bossUnlocked) return { text: "Toutes les leçons à 1 étoile pour l'ouvrir", locked: true };
+  if (progress.bossWon) return { text: 'Boss vaincu', locked: false };
   return { text: href ? 'Prêt à jouer' : 'Bientôt disponible', locked: false };
 }
 
-// Le boss se joue au lot 7 : sans href, il reste affiché mais pas cliquable
+// Sans href (page du boss pas encore disponible), la ligne reste affichée mais pas cliquable
 export function BossRow(props: Props) {
   const { text, locked } = status(props);
 

@@ -18,6 +18,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
     public DbSet<UserProgress> UserProgress => Set<UserProgress>();
     public DbSet<UserLessonCompletion> UserLessonCompletions => Set<UserLessonCompletion>();
+    public DbSet<UserBossVictory> UserBossVictories => Set<UserBossVictory>();
     public DbSet<UserFavorite> UserFavorites => Set<UserFavorite>();
     public DbSet<Badge> Badges => Set<Badge>();
     public DbSet<UserBadge> UserBadges => Set<UserBadge>();
@@ -147,6 +148,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasOne(up => up.User)
              .WithOne(u => u.Progress)
              .HasForeignKey<UserProgress>(up => up.UserId);
+        });
+
+        modelBuilder.Entity<UserBossVictory>(e =>
+        {
+            e.HasKey(v => new { v.UserId, v.ModuleId });
+            e.HasOne(v => v.User).WithMany().HasForeignKey(v => v.UserId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(v => v.Module).WithMany().HasForeignKey(v => v.ModuleId).OnDelete(DeleteBehavior.Cascade);
         });
 
         // UserLessonCompletion (clé composite)

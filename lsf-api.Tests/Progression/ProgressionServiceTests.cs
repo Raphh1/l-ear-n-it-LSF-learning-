@@ -18,7 +18,7 @@ public class ProgressionServiceTests
         Assert.Equal(new LessonProgressDto(0, true), m.Lessons[seed.A]);
         Assert.Equal(new LessonProgressDto(0, false), m.Lessons[seed.B]);
         Assert.Equal(new LessonProgressDto(0, false), m.Lessons[seed.C]);
-        Assert.Equal(new ModuleProgressDto(0, 9, false), m.Module);
+        Assert.Equal(new ModuleProgressDto(0, 9, false, false), m.Module);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public class ProgressionServiceTests
 
         var m = await Module1(seed);
 
-        Assert.Equal(new ModuleProgressDto(3, 9, true), m.Module);
+        Assert.Equal(new ModuleProgressDto(3, 9, true, false), m.Module);
     }
 
     [Fact]
@@ -98,7 +98,7 @@ public class ProgressionServiceTests
 
         var m = (await new ProgressionService(seed.Db).ComputeAsync(seed.UserId))[2];
 
-        Assert.Equal(new ModuleProgressDto(0, 0, false), m.Module);
+        Assert.Equal(new ModuleProgressDto(0, 0, false, false), m.Module);
         Assert.Empty(m.Lessons);
     }
 
@@ -110,5 +110,17 @@ public class ProgressionServiceTests
         var result = await new ProgressionService(seed.Db).ComputeAsync(seed.UserId, 2);
 
         Assert.Equal([2], result.Keys);
+    }
+
+    [Fact]
+    public async Task Compute_BossWon_WhenVictoryRecorded()
+    {
+        var seed = new ProgressionSeed();
+        Assert.False((await Module1(seed)).Module.BossWon);
+
+        seed.Db.UserBossVictories.Add(new LsfApi.Domain.UserBossVictory { UserId = seed.UserId, ModuleId = 1 });
+        seed.Db.SaveChanges();
+
+        Assert.True((await Module1(seed)).Module.BossWon);
     }
 }

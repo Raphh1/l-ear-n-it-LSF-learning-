@@ -38,6 +38,7 @@ export interface ModuleProgress {
   starsEarned: number;
   starsMax: number;
   bossUnlocked: boolean;
+  bossWon: boolean;
 }
 
 export interface LessonProgress {

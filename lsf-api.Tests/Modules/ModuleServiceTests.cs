@@ -31,7 +31,7 @@ public class ModuleServiceTests
 
         var modules = await svc.GetAllAsync(seed.UserId);
 
-        Assert.Equal(new ModuleProgressDto(1, 9, false), modules.Single(m => m.Id == 1).Progress);
+        Assert.Equal(new ModuleProgressDto(1, 9, false, false), modules.Single(m => m.Id == 1).Progress);
     }
 
     [Fact]
@@ -45,7 +45,7 @@ public class ModuleServiceTests
         Assert.Equal(new LessonProgressDto(1, true), lessons[seed.A].Progress);
         Assert.Equal(new LessonProgressDto(0, true), lessons[seed.B].Progress);
         Assert.Equal(new LessonProgressDto(0, false), lessons[seed.C].Progress);
-        Assert.Equal(new ModuleProgressDto(1, 9, false), module.Progress);
+        Assert.Equal(new ModuleProgressDto(1, 9, false, false), module.Progress);
     }
 
     [Fact]

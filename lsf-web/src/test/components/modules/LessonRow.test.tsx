@@ -36,8 +36,8 @@ describe('LessonRow', () => {
 });
 
 describe('BossRow', () => {
-  const open = { starsEarned: 6, starsMax: 9, bossUnlocked: true };
-  const locked = { starsEarned: 2, starsMax: 9, bossUnlocked: false };
+  const open = { starsEarned: 6, starsMax: 9, bossUnlocked: true, bossWon: false };
+  const locked = { starsEarned: 2, starsMax: 9, bossUnlocked: false, bossWon: false };
 
   it('invites visitors to log in', () => {
     render(<BossRow progress={null} isVisitor />);
@@ -54,6 +54,11 @@ describe('BossRow', () => {
     render(<BossRow progress={open} isVisitor={false} />);
     expect(screen.getByText('Bientôt disponible')).toBeInTheDocument();
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('marks a beaten boss', () => {
+    render(<BossRow progress={{ ...open, bossWon: true }} isVisitor={false} href="/jeux/boss/3" />);
+    expect(screen.getByRole('link')).toHaveTextContent('Boss vaincu');
   });
 
   it('links an open boss when it has a page', () => {

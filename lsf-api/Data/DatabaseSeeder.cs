@@ -217,7 +217,8 @@ public static class DatabaseSeeder
             new Badge { Slug = "survie_50",      Title = "Machine",          Description = "Atteins un score de 50 en mode Survie.",         Icon = "🤖" },
             new Badge { Slug = "quiz_parfait",   Title = "Sans faute",       Description = "Réponds correctement à toutes les questions.",   Icon = "💎" },
             new Badge { Slug = "phrases_5",      Title = "Polyglotte",       Description = "Termine 5 modules de phrases.",                  Icon = "💬" },
-            new Badge { Slug = "oiseau_nuit",    Title = "Oiseau de nuit",   Description = "Complète une leçon après minuit.",               Icon = "🦉" }
+            new Badge { Slug = "oiseau_nuit",    Title = "Oiseau de nuit",   Description = "Complète une leçon après minuit.",               Icon = "🦉" },
+            new Badge { Slug = "boss_premier",   Title = "Tombeur de boss",  Description = "Bats le boss d'un module.",                     Icon = "🐉" }
         };
 
         foreach (var badge in badges)

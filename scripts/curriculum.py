@@ -2,6 +2,8 @@
 """
 curriculum.py — Outil de travail sur lsf-api/Data/curriculum.json (regroupement des anciens modules
 en modules thématiques). Stdlib uniquement, lit les seeds historiques sans les modifier.
+Le titre d'un module est son identité en base : renommer un module cible dans curriculum.json en crée
+un nouveau (à éditer avec précaution).
 
 Commandes :
   inventory   tableau Markdown des anciens modules (un par ligne) sur la sortie standard
@@ -199,8 +201,10 @@ def cmd_check(args):
 
     keyset = set(keys)
     seen = Counter(s.get("module") for s in sources)
+    target_titles = {m.get("title") for m in modules}
     for title in origin:
-        if seen[title] == 0:
+        # Un catalogue réexporté contient les modules cibles : ils sont couverts sans être sources.
+        if seen[title] == 0 and title not in target_titles:
             errors.append(f"ancien module absent des sources : « {title} »")
     for title, n in seen.items():
         if n > 1:

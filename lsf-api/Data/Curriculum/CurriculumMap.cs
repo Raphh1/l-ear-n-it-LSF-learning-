@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LsfApi.Domain;
 
 namespace LsfApi.Data.Curriculum;
 
@@ -50,18 +51,18 @@ public sealed class CurriculumMap
     public bool IsRetiredTitle(string moduleTitle) =>
         _sourceIndex.ContainsKey(moduleTitle) && !_byTitle.ContainsKey(moduleTitle);
 
-    public LessonTarget? Resolve(string moduleTitle, string lessonTitle, string lessonType)
+    public LessonTarget? Resolve(string moduleTitle, string lessonTitle, string? lessonType)
     {
         // Les sources d'abord : 33 anciens titres sont aussi des titres cibles.
         if (_sourceIndex.TryGetValue(moduleTitle, out var index))
         {
             var source = _file.Sources[index];
             var key = source.To ?? source.Lessons?
-                .FirstOrDefault(l => l.Title == lessonTitle && l.Type == lessonType)?.To;
+                .FirstOrDefault(l => l.Title == lessonTitle && LessonKind.Same(l.Type, lessonType))?.To;
             if (key is null) return null;
 
             var renamed = _file.Renames.FirstOrDefault(r =>
-                r.Module == moduleTitle && r.Lesson == lessonTitle && r.Type == lessonType);
+                r.Module == moduleTitle && r.Lesson == lessonTitle && LessonKind.Same(r.Type, lessonType));
             var module = _byKey[key];
             return new LessonTarget(module, renamed?.Title ?? lessonTitle, module.Title == moduleTitle ? -1 : index);
         }

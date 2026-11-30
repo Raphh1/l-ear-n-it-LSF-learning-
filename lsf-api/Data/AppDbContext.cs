@@ -91,6 +91,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         modelBuilder.Entity<Lesson>(e =>
         {
             e.HasKey(l => l.Id);
+            e.Property(l => l.LessonType).HasDefaultValue(LessonKind.Signs);
             e.HasOne(l => l.Module)
              .WithMany(m => m.Lessons)
              .HasForeignKey(l => l.ModuleId);

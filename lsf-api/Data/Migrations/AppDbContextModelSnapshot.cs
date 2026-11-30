@@ -140,7 +140,9 @@ namespace LsfApi.Data.Migrations
 
                     b.Property<string>("LessonType")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("signs");
 
                     b.Property<int>("ModuleId")
                         .HasColumnType("integer");

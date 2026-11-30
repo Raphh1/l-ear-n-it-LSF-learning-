@@ -100,6 +100,66 @@ public class CurriculumMigratorTests
     }
 
     [Fact]
+    public async Task Apply_EmptyTypeLessonsOfSplitSource_AreMovedToTheirTargets()
+    {
+        var old = AddModule("Old Split");
+        var a = AddLesson(old, "Split A", 1, "");
+        var b = AddLesson(old, "Split B", 2, "");
+
+        var report = await Apply();
+
+        Assert.Equal(ModuleTitled("Beta").Id, LessonById(a.Id).ModuleId);
+        Assert.Equal(ModuleTitled("Gamma").Id, LessonById(b.Id).ModuleId);
+        Assert.False(_db.Modules.Any(m => m.Id == old.Id));
+        Assert.Equal(2, report.LessonsMoved);
+    }
+
+    [Fact]
+    public async Task Apply_OrdersEmptyTypeLessonsWithSignLessons_BeforePhrases()
+    {
+        var gamma = AddModule("Gamma");
+        var phrases = AddLesson(gamma, "P", 1, "phrases");
+        var legacy = AddLesson(gamma, "Legacy", 2, "");
+        var signs = AddLesson(gamma, "Signs", 3);
+
+        await Apply();
+
+        Assert.Equal(1, LessonById(legacy.Id).SortOrder);
+        Assert.Equal(2, LessonById(signs.Id).SortOrder);
+        Assert.Equal(3, LessonById(phrases.Id).SortOrder);
+    }
+
+    [Fact]
+    public async Task Apply_Duplicate_MatchesEmptyTypeLessons()
+    {
+        var old = AddModule("Old One");
+        var dup = AddLesson(old, "Hello dup", 1, "");
+        var keep = AddLesson(old, "Hello old", 2, "");
+
+        var report = await Apply();
+
+        Assert.Equal("Hello", LessonById(keep.Id).Title);
+        Assert.True(LessonById(keep.Id).IsPublished);
+        Assert.False(LessonById(dup.Id).IsPublished);
+        Assert.Equal(1, report.LessonsUnpublished);
+    }
+
+    [Fact]
+    public async Task Apply_SameTitledCopyWithEmptyType_IsMergedIntoSignLesson()
+    {
+        var first = AddModule("Old One");
+        var second = AddModule("Old One");
+        var kept = AddLesson(first, "Other", 1);
+        var copy = AddLesson(second, "Other", 1, "");
+
+        var report = await Apply();
+
+        Assert.True(LessonById(kept.Id).IsPublished);
+        Assert.False(LessonById(copy.Id).IsPublished);
+        Assert.Equal(1, report.LessonsUnpublished);
+    }
+
+    [Fact]
     public async Task Apply_SplitsLessonsOfOneOldModule()
     {
         var old = AddModule("Old Split");
@@ -319,26 +379,28 @@ public class CurriculumMigratorTests
         Assert.Equal(2, report.BossVictoriesMoved);
     }
 
-    [Fact]
-    public async Task Apply_Twice_SecondRunChangesNothing()
+    [Theory]
+    [InlineData("signs")]
+    [InlineData("")]
+    public async Task Apply_Twice_SecondRunChangesNothing(string signType)
     {
         var user = Guid.NewGuid();
         var beta = AddModule("Beta");
         AddLesson(beta, "Beta phrases", 1, "phrases");
-        AddLesson(beta, "Beta 1", 2);
-        AddLesson(beta, "Beta 2", 3);
-        AddLesson(beta, "Beta draft", 4, published: false);
-        var ownSame = AddLesson(beta, "Same", 5);
+        AddLesson(beta, "Beta 1", 2, signType);
+        AddLesson(beta, "Beta 2", 3, signType);
+        AddLesson(beta, "Beta draft", 4, signType, published: false);
+        var ownSame = AddLesson(beta, "Same", 5, signType);
         var oldOne = AddModule("Old One");
-        var dup = AddLesson(oldOne, "Hello dup", 1);
-        AddLesson(oldOne, "Hello old", 2);
-        AddLesson(oldOne, "Other", 3);
+        var dup = AddLesson(oldOne, "Hello dup", 1, signType);
+        AddLesson(oldOne, "Hello old", 2, signType);
+        AddLesson(oldOne, "Other", 3, signType);
         var oldSplit = AddModule("Old Split");
-        AddLesson(oldSplit, "Split A", 1);
-        AddLesson(oldSplit, "Split B", 2);
+        AddLesson(oldSplit, "Split A", 1, signType);
+        AddLesson(oldSplit, "Split B", 2, signType);
         AddLesson(oldSplit, "Split P", 3, "phrases");
-        AddLesson(oldSplit, "Not in the file", 4);
-        var incomingSame = AddLesson(oldSplit, "Same", 5);
+        AddLesson(oldSplit, "Not in the file", 4, signType);
+        var incomingSame = AddLesson(oldSplit, "Same", 5, signType);
         AddVictory(user, oldOne, T0);
         AddVictory(user, beta, T0.AddDays(1));
         AddCompletion(user, dup, 10, T0);

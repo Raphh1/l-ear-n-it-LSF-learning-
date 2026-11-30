@@ -125,7 +125,7 @@ public static class DatabaseSeeder
 
             foreach (var l in m.Lessons)
             {
-                var lessonType = string.IsNullOrEmpty(l.LessonType) ? "signs" : l.LessonType;
+                var lessonType = LessonKind.Normalize(l.LessonType);
                 var seeded = curriculum is null ? null
                     : await curriculum.FindOrCreateLessonAsync(m.Title, l.Title, lessonType, l.SortOrder, l.Description, l.XpReward);
                 if (seeded is { Created: true }) addedLessons++;
@@ -134,7 +134,7 @@ public static class DatabaseSeeder
                 if (lesson is null)
                 {
                     var oldModule = module ??= await OldModuleAsync(m);
-                    lesson = lessons.FirstOrDefault(x => x.ModuleId == oldModule.Id && x.Title == l.Title && x.LessonType != "phrases");
+                    lesson = lessons.FirstOrDefault(x => x.ModuleId == oldModule.Id && x.Title == l.Title && LessonKind.Same(x.LessonType, lessonType));
                     if (lesson is null)
                     {
                         lesson = new Lesson
@@ -323,7 +323,7 @@ public static class DatabaseSeeder
         foreach (var lessonData in entry.Lessons)
         {
             var seeded = curriculum is null ? null
-                : await curriculum.FindOrCreateLessonAsync(entry.Module.Title, lessonData.Title, "signs",
+                : await curriculum.FindOrCreateLessonAsync(entry.Module.Title, lessonData.Title, LessonKind.Signs,
                     lessonData.SortOrder, lessonData.Description, lessonData.XpReward);
             if (seeded is { Created: true }) await db.SaveChangesAsync();
 
@@ -486,7 +486,7 @@ public static class DatabaseSeeder
                 }
 
                 var seeded = curriculum is null ? null
-                    : await curriculum.FindOrCreateLessonAsync(seedModule.Module.Title, seedLesson.Title, "phrases",
+                    : await curriculum.FindOrCreateLessonAsync(seedModule.Module.Title, seedLesson.Title, LessonKind.Phrases,
                         lessonOrder, seedLesson.Description, seedLesson.XpReward);
                 if (seeded is { Created: true })
                 {
@@ -502,7 +502,7 @@ public static class DatabaseSeeder
                     lesson = await db.Lessons.FirstOrDefaultAsync(l =>
                         l.ModuleId == oldModule.Id &&
                         l.Title == seedLesson.Title &&
-                        l.LessonType == "phrases");
+                        l.LessonType == LessonKind.Phrases);
 
                     if (lesson is null)
                     {
@@ -514,7 +514,7 @@ public static class DatabaseSeeder
                             Description = seedLesson.Description,
                             SortOrder = lessonOrder,
                             XpReward = seedLesson.XpReward,
-                            LessonType = "phrases",
+                            LessonType = LessonKind.Phrases,
                             IsPublished = true,
                         };
                         db.Lessons.Add(lesson);

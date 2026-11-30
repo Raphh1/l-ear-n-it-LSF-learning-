@@ -16,19 +16,19 @@ public sealed class CurriculumSeeding(AppDbContext db, CurriculumMap map)
 
     // null : la leçon n'est pas rangée par le découpage, le seeder garde son comportement d'avant.
     public async Task<SeededLesson?> FindOrCreateLessonAsync(
-        string moduleTitle, string lessonTitle, string lessonType, int originalSortOrder, string? description, int xpReward)
+        string moduleTitle, string lessonTitle, string? lessonType, int originalSortOrder, string? description, int xpReward)
     {
+        lessonType = LessonKind.Normalize(lessonType);
         var target = map.Resolve(moduleTitle, lessonTitle, lessonType);
         if (target is null) return null;
 
         var module = await ModuleAsync(target.Module);
         var lessons = await LessonsAsync(module.Id);
-        var phrases = lessonType == "phrases";
 
         // Après migration, une copie dépubliée peut porter le même titre : on complète la leçon publiée.
         // Une leçon dépubliée n'est jamais recréée, sinon la migration suivante la dépublierait à nouveau.
         var existing = lessons
-            .Where(l => l.Title == target.LessonTitle && (l.LessonType == "phrases") == phrases)
+            .Where(l => l.Title == target.LessonTitle && LessonKind.Same(l.LessonType, lessonType))
             .OrderByDescending(l => l.IsPublished)
             .ThenBy(l => l.Id)
             .FirstOrDefault();

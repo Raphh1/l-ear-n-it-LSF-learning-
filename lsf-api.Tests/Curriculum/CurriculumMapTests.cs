@@ -25,6 +25,22 @@ public class CurriculumMapTests
         Assert.Equal("gamma", _map.Resolve("Old Split", "Split P", "phrases")!.Module.Key);
     }
 
+    [Theory]
+    [InlineData("")]
+    [InlineData(null)]
+    public void Resolve_SplitSource_TreatsEmptyTypeAsSigns(string? type)
+    {
+        Assert.Equal("beta", _map.Resolve("Old Split", "Split A", type)!.Module.Key);
+        Assert.Equal("gamma", _map.Resolve("Old Split", "Split B", type)!.Module.Key);
+        Assert.Null(_map.Resolve("Old Split", "Split P", type));
+    }
+
+    [Fact]
+    public void Resolve_EmptyType_AppliesSignsRename()
+    {
+        Assert.Equal("Hello", _map.Resolve("Old One", "Hello old", "")!.LessonTitle);
+    }
+
     [Fact]
     public void Resolve_AppliesRename()
     {

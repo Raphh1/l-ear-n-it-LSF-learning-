@@ -138,7 +138,7 @@ public sealed class CurriculumMigrator(AppDbContext db, CurriculumMap map)
             // devient un doublon de celle déjà là (Id le plus bas), et sa progression y est reportée.
             if (!lesson.IsPublished) continue;
             var existing = lessons.FirstOrDefault(l => l != lesson && l.ModuleId == destination.Id
-                && l.IsPublished && l.Title == lesson.Title && l.LessonType == lesson.LessonType);
+                && l.IsPublished && l.Title == lesson.Title && LessonKind.Same(l.LessonType, lesson.LessonType));
             if (existing is null) continue;
             lesson.IsPublished = false;
             _tally.LessonsUnpublished++;
@@ -155,7 +155,7 @@ public sealed class CurriculumMigrator(AppDbContext db, CurriculumMap map)
         {
             var moduleId = targets[entry.Module].Id;
             bool Matches(Lesson l, string title) =>
-                l.ModuleId == moduleId && l.IsPublished && l.Title == title && l.LessonType == entry.Type;
+                l.ModuleId == moduleId && l.IsPublished && l.Title == title && LessonKind.Same(l.LessonType, entry.Type);
 
             var kept = lessons.FirstOrDefault(l => Matches(l, entry.Keep));
             // Base neuve : les seeds n'ont pas encore créé ces leçons.
@@ -239,7 +239,7 @@ public sealed class CurriculumMigrator(AppDbContext db, CurriculumMap map)
         {
             var ordered = lessons
                 .Where(l => l.ModuleId == module.Id && l.IsPublished)
-                .OrderBy(l => l.LessonType == "signs" ? 0 : 1)
+                .OrderBy(l => LessonKind.IsPhrases(l.LessonType) ? 1 : 0)
                 .ThenBy(l => l.SortOrder)
                 .ThenBy(l => l.Title, StringComparer.Ordinal)
                 .ThenBy(l => l.Id);

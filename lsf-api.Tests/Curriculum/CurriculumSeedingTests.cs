@@ -37,9 +37,9 @@ public class CurriculumSeedingTests
 
     private Module ModuleTitled(string title) => _db.Modules.Single(m => m.Title == title);
 
-    private Lesson AddLesson(Module m, Guid id, string title, bool published)
+    private Lesson AddLesson(Module m, Guid id, string title, bool published, string type = "signs")
     {
-        var l = new Lesson { Id = id, ModuleId = m.Id, Title = title, SortOrder = 1, IsPublished = published };
+        var l = new Lesson { Id = id, ModuleId = m.Id, Title = title, SortOrder = 1, IsPublished = published, LessonType = type };
         _db.Lessons.Add(l);
         _db.SaveChanges();
         return l;
@@ -131,6 +131,63 @@ public class CurriculumSeedingTests
     }
 
     [Fact]
+    public async Task EmptyTypeLesson_IsFoundWhenSeedingSigns()
+    {
+        await Apply(_db);
+        var legacy = AddLesson(ModuleTitled("Beta"), IdOf(1), "Split A", published: true, type: "");
+
+        var seeded = await Seed(Seeding(), "Old Split", "Split A");
+        _db.SaveChanges();
+
+        Assert.False(seeded!.Created);
+        Assert.Equal(legacy.Id, seeded.Lesson.Id);
+        Assert.Single(_db.Lessons);
+    }
+
+    [Fact]
+    public async Task EmptyTypeRequested_IsSeededAsSignLesson()
+    {
+        await Apply(_db);
+
+        var seeded = await Seed(Seeding(), "Old Split", "Split A", "");
+        _db.SaveChanges();
+
+        Assert.True(seeded!.Created);
+        Assert.Equal(ModuleTitled("Beta").Id, seeded.Lesson.ModuleId);
+        Assert.Equal("signs", seeded.Lesson.LessonType);
+    }
+
+    [Fact]
+    public async Task MigratedDatabaseWithEmptyTypes_CreatesNoCopy_AndMatchesFreshDatabase()
+    {
+        var freshName = Guid.NewGuid().ToString();
+        await Start(DbHelper.CreateDb(freshName));
+
+        var migratedName = Guid.NewGuid().ToString();
+        var migrated = DbHelper.CreateDb(migratedName);
+        foreach (var group in SeedLessons.GroupBy(s => s.Module))
+        {
+            var module = new Module { Title = group.Key, IsPublished = true };
+            migrated.Modules.Add(module);
+            migrated.SaveChanges();
+            foreach (var s in group)
+                migrated.Lessons.Add(new Lesson
+                {
+                    Id = Guid.NewGuid(), ModuleId = module.Id, Title = s.Lesson, SortOrder = s.Order,
+                    LessonType = s.Type == "phrases" ? "phrases" : "", IsPublished = true,
+                });
+            migrated.SaveChanges();
+        }
+        var migratedStart = await Start(DbHelper.CreateDb(migratedName));
+
+        Assert.Equal(0, migratedStart.Created);
+        Assert.True(migratedStart.After.IsEmpty, migratedStart.After.ToString());
+        Assert.Equal(
+            Snapshot(DbHelper.CreateDb(freshName), normalizeType: true),
+            Snapshot(DbHelper.CreateDb(migratedName), normalizeType: true));
+    }
+
+    [Fact]
     public async Task UnknownModule_ReturnsNullAndCreatesNothing()
     {
         await Apply(_db);
@@ -211,14 +268,15 @@ public class CurriculumSeedingTests
     }
 
     // Sans les Id, qui diffèrent d'une base à l'autre.
-    private static string Snapshot(AppDbContext db)
+    // normalizeType : en base migrée, le type '' des anciennes leçons n'est corrigé que par la migration EF.
+    private static string Snapshot(AppDbContext db, bool normalizeType = false)
     {
         var modules = db.Modules.ToDictionary(m => m.Id);
         return string.Join("\n",
             modules.Values.OrderBy(m => m.Title)
                 .Select(m => $"M {m.Title} {m.Theme} {m.Level} {m.SortOrder} {m.IsPublished}")
             .Concat(db.Lessons.AsEnumerable()
-                .Select(l => $"L {modules[l.ModuleId].Title} {l.SortOrder} {l.Title} {l.LessonType} {l.IsPublished}")
+                .Select(l => $"L {modules[l.ModuleId].Title} {l.SortOrder} {l.Title} {(normalizeType && l.LessonType != "phrases" ? "signs" : l.LessonType)} {l.IsPublished}")
                 .Order(StringComparer.Ordinal)));
     }
 }

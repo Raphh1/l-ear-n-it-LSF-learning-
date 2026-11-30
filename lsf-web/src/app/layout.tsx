@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Barlow, Barlow_Condensed, Bricolage_Grotesque } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Navbar } from "@/components/Navbar";
 import { ConnectedPlayerBar } from "@/components/arcade/ConnectedPlayerBar";
-
-// Polices de l'ancien style, encore utilisées par les pages pas encore migrées (retirées au lot 9)
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-});
-
-const atkinson = Atkinson_Hyperlegible({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-atkinson",
-});
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -30,7 +18,7 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
 });
 
-const fontVariables = [bricolage, atkinson, barlow, barlowCondensed].map(f => f.variable).join(" ");
+const fontVariables = [barlow, barlowCondensed].map(f => f.variable).join(" ");
 
 export const metadata: Metadata = {
   title: "L-ear-n-it LSF",

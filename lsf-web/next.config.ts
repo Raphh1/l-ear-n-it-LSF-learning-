@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // Doublon de routes : le quiz vit sous /jeux, les anciennes adresses y renvoient
+  async redirects() {
+    return [
+      { source: '/quiz', destination: '/jeux/quiz', permanent: true },
+      { source: '/quiz/:lessonId', destination: '/jeux/quiz/:lessonId', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

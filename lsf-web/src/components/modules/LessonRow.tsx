@@ -4,7 +4,7 @@ import type { LessonSummary } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { CutBlock } from '@/components/arcade/CutBlock';
 import { Stars } from '@/components/arcade/Stars';
-import { slantRight } from '@/components/arcade/palette';
+import { insetFocus, slantRight } from '@/components/arcade/palette';
 
 export function LessonRow({ lesson, number }: { lesson: LessonSummary; number: number }) {
   const isPhrases = lesson.lessonType === 'phrases';
@@ -32,7 +32,7 @@ export function LessonRow({ lesson, number }: { lesson: LessonSummary; number: n
     </>
   );
 
-  const rowClass = cn('flex items-center gap-4 bg-chalk py-3 pl-4 pr-8', slantRight);
+  const rowClass = cn('flex items-center gap-4 bg-chalk py-3 pl-4 pr-8', slantRight, insetFocus);
 
   if (locked) {
     return <div aria-disabled="true" className={cn(rowClass, 'opacity-60')}>{content}</div>;

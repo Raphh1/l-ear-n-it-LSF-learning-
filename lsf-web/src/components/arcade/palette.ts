@@ -37,3 +37,6 @@ export const slantRight = '[clip-path:polygon(0_0,100%_0,calc(100%-18px)_100%,0_
 
 // Lien dans un texte : souligné épais, sans couleur propre (le contraste suit le texte)
 export const textLink = 'font-bold underline decoration-2 underline-offset-4 hover:decoration-orange';
+
+// clip-path coupe tout ce qui dépasse du bloc : sur un bloc découpé, le contour de focus est tracé à l'intérieur
+export const insetFocus = 'focus-visible:outline-3 focus-visible:outline-offset-[-6px] focus-visible:outline-night';

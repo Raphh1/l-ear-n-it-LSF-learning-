@@ -66,7 +66,7 @@ export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: s
       <div className="flex items-center justify-between gap-2 p-3">
         <div className="min-w-0">
           <h3 className="truncate font-title text-lg font-extrabold uppercase italic leading-tight">
-            <Link href={`/dictionnaire/${sign.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-night">
+            <Link href={`/dictionnaire/${sign.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-[-6px] focus-visible:after:outline-night">
               {sign.word}
             </Link>
           </h3>

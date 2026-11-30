@@ -15,6 +15,7 @@ public static class DatabaseSeeder
     public static async Task SeedAsync(AppDbContext db)
     {
         var curriculumPath = FindDataFile("curriculum.json");
+        await CheckCurriculumFileAsync(db, curriculumPath);
         var map = curriculumPath is null ? null : CurriculumMap.Load(curriculumPath);
         // Avant les seeds : sinon, ne trouvant plus les leçons dans leurs anciens modules, ils en recréeraient.
         if (map is not null) await MigrateCurriculumAsync(db, map);
@@ -33,6 +34,14 @@ public static class DatabaseSeeder
 
         // Après : doublons et numérotation des leçons que les seeds viennent de créer.
         if (map is not null) await MigrateCurriculumAsync(db, map);
+    }
+
+    // Sans le fichier, les seeds recréeraient les anciens modules sur une base déjà rangée : mieux vaut ne pas démarrer.
+    public static async Task CheckCurriculumFileAsync(AppDbContext db, string? curriculumPath)
+    {
+        if (curriculumPath is null && await db.Modules.AnyAsync(m => m.Theme != ""))
+            throw new InvalidOperationException(
+                "curriculum.json introuvable alors que la base est déjà rangée par thème : démarrage interrompu pour ne pas recréer les anciens modules.");
     }
 
     private static async Task MigrateCurriculumAsync(AppDbContext db, CurriculumMap map)

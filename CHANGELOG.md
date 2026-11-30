@@ -17,6 +17,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 - Pages plus denses : fond rayé, grands mots en filigrane, bandeau d'actualités défilant (avec pause), tuiles défi du jour, classement, série, révision et quêtes, résumé de progression des modules, cartes du dictionnaire en couleur ; transition entre les pages ralentie.
 - Lancement local en une commande : `./start-local.sh` (base, API et front sur http://localhost:8000).
 
+### Modifié
+- Modules regroupés par thème : de 303 à 97 modules, phrases rangées dans leur module, boss limité à 20 signes, profil limité aux modules commencés.
+
 ## [0.1.0] - 2026-11-12
 
 État de référence avant le premier sprint.

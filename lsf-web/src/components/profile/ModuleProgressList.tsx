@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { type ModuleProgress } from '@/lib/profile';
+import { isModuleStarted, type ModuleProgress } from '@/lib/profile';
 import { cn } from '@/lib/utils';
 import { SegmentMeter } from '@/components/arcade/SegmentMeter';
 import { Skeleton } from '@/components/arcade/Skeleton';
@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function ModuleProgressList({ moduleProgress, totalModules, modulesStarted, isLoading }: Props) {
-  const started = moduleProgress.filter(item => item.completedLessons > 0);
+  const started = moduleProgress.filter(isModuleStarted);
 
   return (
     <ProfileSection

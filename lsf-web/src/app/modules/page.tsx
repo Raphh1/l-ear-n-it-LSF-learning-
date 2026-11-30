@@ -89,7 +89,8 @@ export default function ModulesPage() {
             </p>
           ) : (
             <nav aria-label="Niveaux" className="flex flex-wrap gap-x-6 gap-y-2">
-              {levels.map(l => <a key={l.id} href={`#${l.id}`} className={anchorClass}>{l.label}</a>)}            </nav>
+              {levels.map(l => <a key={l.id} href={`#${l.id}`} className={anchorClass}>{l.label}</a>)}
+            </nav>
           )}
         </div>
 

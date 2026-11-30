@@ -12,7 +12,7 @@ import { badgesApi, type BadgeDto } from '@/lib/api/badges';
 import { revisionApi } from '@/lib/api/revision';
 import { questsApi } from '@/lib/api/quests';
 import { historyApi } from '@/lib/api/history';
-import { getLevelFromXp, type ModuleProgress } from '@/lib/profile';
+import { getLevelFromXp, isModuleStarted, type ModuleProgress } from '@/lib/profile';
 import { ProfileHeader } from '@/components/profile/ProfileHeader';
 import { ProfileXpBar } from '@/components/profile/ProfileXpBar';
 import { ProfileStats } from '@/components/profile/ProfileStats';
@@ -127,7 +127,7 @@ export default function ProfilePage() {
   const xpTotal = progress?.xpTotal ?? 0;
   const { level, xpInLevel, xpForNext } = getLevelFromXp(xpTotal);
   const modulesCompleted = sortedModuleProgress.filter((m) => m.percent === 100).length;
-  const modulesStarted = sortedModuleProgress.filter((m) => m.completedLessons > 0).length;
+  const modulesStarted = sortedModuleProgress.filter(isModuleStarted).length;
 
   return (
     <div className="px-4 py-10 md:px-6 md:py-12">

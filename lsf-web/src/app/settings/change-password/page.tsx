@@ -2,7 +2,11 @@
 
 import { FormEvent, useState } from 'react';
 import { API_URL } from '@/lib/api';
-import { BackLink } from '@/components/brand/BackLink';
+import { ArcadeBackLink } from '@/components/arcade/ArcadeBackLink';
+import { ArcadeField } from '@/components/arcade/ArcadeField';
+import { FormMessage } from '@/components/arcade/FormMessage';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { AccountShell } from '@/components/auth/AccountShell';
 
 export default function ChangePasswordPage() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -59,63 +63,24 @@ export default function ChangePasswordPage() {
   };
 
   return (
-    <div className="mx-auto flex max-w-xl flex-col gap-6 px-4 py-12">
-      <BackLink href="/settings">Retour aux paramètres</BackLink>
-
-      <div className="panel flex flex-col gap-6 p-8">
-        <div className="flex flex-col gap-3">
-          <span className="sticker w-fit -rotate-2 bg-sun">Sécurité</span>
-          <h1 className="text-4xl font-extrabold">Changer le mot de passe</h1>
-        </div>
-
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="currentPassword" className="field-label">Mot de passe actuel</label>
-            <input
-              id="currentPassword"
-              type="password"
-              value={currentPassword}
-              onChange={(e) => setCurrentPassword(e.target.value)}
-              required
-              className="field"
-              placeholder="••••••••"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="newPassword" className="field-label">Nouveau mot de passe</label>
-            <input
-              id="newPassword"
-              type="password"
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              required
-              className="field"
-              placeholder="Au moins 8 caractères"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="confirmPassword" className="field-label">Confirmer le nouveau mot de passe</label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              required
-              className="field"
-              placeholder="Répète le nouveau mot de passe"
-            />
-          </div>
-
-          {error && <div className="notice notice-error">{error}</div>}
-          {success && <div className="notice notice-ok">{success}</div>}
-
-          <button type="submit" disabled={loading} className="btn btn-ink w-full">
-            {loading ? 'Mise à jour en cours...' : 'Mettre à jour le mot de passe'}
-          </button>
-        </form>
+    <div className="flex flex-1 flex-col">
+      <div className="mx-auto w-full max-w-md px-4 pt-10">
+        <ArcadeBackLink href="/settings">Paramètres</ArcadeBackLink>
       </div>
+      <AccountShell kicker="Sécurité" title="Changer le mot de passe">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <ArcadeField id="currentPassword" label="Mot de passe actuel" type="password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" required />
+          <ArcadeField id="newPassword" label="Nouveau mot de passe" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Au moins 8 caractères" autoComplete="new-password" required />
+          <ArcadeField id="confirmPassword" label="Confirmer le nouveau mot de passe" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Répète le nouveau mot de passe" autoComplete="new-password" required />
+
+          {error && <FormMessage tone="error">{error}</FormMessage>}
+          {success && <FormMessage tone="success">{success}</FormMessage>}
+
+          <SkewButton type="submit" disabled={loading} className="w-full">
+            {loading ? 'Mise à jour en cours...' : 'Mettre à jour le mot de passe'}
+          </SkewButton>
+        </form>
+      </AccountShell>
     </div>
   );
 }

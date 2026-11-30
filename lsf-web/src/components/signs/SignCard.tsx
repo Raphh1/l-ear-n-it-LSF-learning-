@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { Heart, Play } from 'lucide-react';
 import type { SignSummary } from '@/lib/types';
 import { signsApi } from '@/lib/api/signs';
+import { cn } from '@/lib/utils';
 import { useFavoriteStore } from '@/store/favoriteStore';
 import { useAuthStore } from '@/store/authStore';
+import { SegmentMeter } from '@/components/arcade/SegmentMeter';
 
 interface CardSign {
   id: string;
@@ -15,7 +17,8 @@ interface CardSign {
   difficulty: number;
 }
 
-// Carte commune : le mot en grand, la vidéo Elix se lance au survol
+// Carte commune : le mot en grand, la vidéo Elix se lance au survol.
+// Le lien couvre la carte (after:inset-0) ; le bouton favori est posé au-dessus, hors du lien.
 export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: string }) {
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [hovered, setHovered] = useState(false);
@@ -38,57 +41,53 @@ export function SignCardFrame({ sign, subtitle }: { sign: CardSign; subtitle?: s
   const showVideo = hovered && videoSrc;
 
   return (
-    <Link
-      href={`/dictionnaire/${sign.slug}`}
-      className="panel press group flex flex-col"
+    <div
+      className="cut group relative flex flex-col bg-chalk transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
     >
-      <div className="relative aspect-square overflow-hidden border-b-[3px] border-ink bg-paper">
+      <div className="relative aspect-square overflow-hidden bg-white">
         {showVideo ? (
-          <video src={videoSrc} autoPlay loop muted playsInline className="absolute inset-0 h-full w-full bg-white object-contain" />
+          <video src={videoSrc} autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-contain" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center p-3">
-            <span className="break-words text-center font-display text-3xl font-extrabold capitalize leading-none">
+            <span aria-hidden="true" className="text-center font-title text-3xl font-extrabold uppercase italic leading-none [overflow-wrap:anywhere]">
               {sign.word}
             </span>
           </div>
         )}
         {!showVideo && (
-          <span className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center border-2 border-ink bg-sun opacity-0 transition-opacity group-hover:opacity-100">
-            <Play className="h-4 w-4 fill-ink" />
+          <span aria-hidden="true" className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center bg-yellow opacity-0 transition-opacity group-hover:opacity-100">
+            <Play className="h-4 w-4 fill-night" />
           </span>
         )}
       </div>
 
       <div className="flex items-center justify-between gap-2 p-3">
         <div className="min-w-0">
-          <h3 className="truncate font-display text-lg font-extrabold capitalize leading-tight">{sign.word}</h3>
-          {subtitle && <p className="truncate text-sm text-ink/70">{subtitle}</p>}
+          <h3 className="truncate font-title text-lg font-extrabold uppercase italic leading-tight">
+            <Link href={`/dictionnaire/${sign.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-night">
+              {sign.word}
+            </Link>
+          </h3>
+          {subtitle && <p className="truncate text-sm text-night/70">{subtitle}</p>}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="flex gap-0.5" title={`Difficulté ${sign.difficulty}/3`} aria-hidden>
-            {[1, 2, 3].map(n => (
-              <span key={n} className={`h-2.5 w-2.5 border-2 border-ink ${n <= (sign.difficulty || 1) ? 'bg-ink' : 'bg-white'}`} />
-            ))}
-          </span>
+        <div className="relative z-10 flex shrink-0 items-center gap-2">
+          <SegmentMeter value={sign.difficulty || 1} label="Difficulté du signe" />
           {user && (
             <button
               type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                toggleFavorite(sign.id);
-              }}
-              className={`border-2 border-ink p-1 ${isFav ? 'bg-tomato' : 'bg-white hover:bg-tomato'}`}
-              aria-label={isFav ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+              onClick={() => toggleFavorite(sign.id)}
+              aria-pressed={isFav}
+              aria-label={isFav ? `Retirer ${sign.word} des favoris` : `Ajouter ${sign.word} aux favoris`}
+              className={cn('p-1', isFav ? 'bg-magenta text-white' : 'bg-white hover:bg-night/10')}
             >
-              <Heart className={`h-4 w-4 ${isFav ? 'fill-ink' : ''}`} strokeWidth={2.5} />
+              <Heart className={cn('h-4 w-4', isFav && 'fill-white')} strokeWidth={2.5} aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 

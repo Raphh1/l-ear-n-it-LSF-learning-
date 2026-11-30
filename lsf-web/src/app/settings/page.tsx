@@ -3,29 +3,33 @@
 import Link from 'next/link';
 import { API_URL } from '@/lib/api';
 import { KeyRound, Lock, Download, Trash2, ArrowRight } from 'lucide-react';
-import { PageHeader } from '@/components/brand/PageHeader';
-import { BackLink } from '@/components/brand/BackLink';
+import { ArcadeBackLink } from '@/components/arcade/ArcadeBackLink';
+import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
+import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
+import { CutBlock } from '@/components/arcade/CutBlock';
+import { slantRight, type ArcadeColor } from '@/components/arcade/palette';
+import { cn } from '@/lib/utils';
 
-function Row({ icon, iconClass, title, description, danger }: {
+function Row({ icon, color, title, description, danger }: {
   icon: React.ReactNode;
-  iconClass: string;
+  color: ArcadeColor;
   title: string;
   description: string;
   danger?: boolean;
 }) {
   return (
     <>
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center border-[3px] border-ink ${iconClass}`}>{icon}</span>
+      <CutBlock as="span" color={color} cut="sm" className="flex h-12 w-12 shrink-0 items-center justify-center">{icon}</CutBlock>
       <span className="flex min-w-0 flex-1 flex-col text-left">
-        <span className={`font-display text-lg font-extrabold ${danger ? 'text-tomato' : ''}`}>{title}</span>
-        <span className="text-ink/75">{description}</span>
+        <span className="font-title text-lg font-extrabold uppercase italic">{title}{danger && <span className="sr-only"> (action définitive)</span>}</span>
+        <span className="text-night/75">{description}</span>
       </span>
-      <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" strokeWidth={2.5} />
+      <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" strokeWidth={2.5} aria-hidden="true" />
     </>
   );
 }
 
-const rowClass = 'panel-flat group flex w-full items-center gap-4 p-5 hover:shadow-hard';
+const rowClass = cn('group flex w-full items-center gap-4 bg-chalk py-4 pl-4 pr-8 hover:bg-night/10', slantRight);
 
 export default function SettingsPage() {
   const handleExportData = async () => {
@@ -51,30 +55,30 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-12">
-      <BackLink href="/profile">Retour au profil</BackLink>
+    <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 md:py-14">
+      <ArcadeBackLink href="/profile">Profil</ArcadeBackLink>
 
-      <PageHeader kicker="Compte" kickerClass="bg-ocean text-white" title="Paramètres">
+      <ArcadeHeader kicker="Compte" kickerColor="blue" title="Paramètres">
         Gère ta sécurité et tes données personnelles.
-      </PageHeader>
+      </ArcadeHeader>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-extrabold">Sécurité</h2>
+      <section className="flex flex-col gap-3">
+        <ArcadeTitle as="h2" size="md">Sécurité</ArcadeTitle>
         <Link href="/settings/change-password" className={rowClass}>
-          <Row icon={<KeyRound className="h-6 w-6" />} iconClass="bg-sun" title="Changer le mot de passe" description="Mettre à jour ton mot de passe" />
+          <Row icon={<KeyRound className="h-6 w-6" aria-hidden="true" />} color="yellow" title="Changer le mot de passe" description="Mettre à jour ton mot de passe" />
         </Link>
         <Link href="/forgot-password" className={rowClass}>
-          <Row icon={<Lock className="h-6 w-6" />} iconClass="bg-ocean text-white" title="Mot de passe oublié" description="Recevoir un lien de réinitialisation par email" />
+          <Row icon={<Lock className="h-6 w-6" aria-hidden="true" />} color="blue" title="Mot de passe oublié" description="Recevoir un lien de réinitialisation par email" />
         </Link>
       </section>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-2xl font-extrabold">Tes données</h2>
+      <section className="flex flex-col gap-3">
+        <ArcadeTitle as="h2" size="md">Tes données</ArcadeTitle>
         <button type="button" onClick={handleExportData} className={rowClass}>
-          <Row icon={<Download className="h-6 w-6" />} iconClass="bg-mint" title="Exporter mes données" description="Télécharger une copie de tes données" />
+          <Row icon={<Download className="h-6 w-6" aria-hidden="true" />} color="green" title="Exporter mes données" description="Télécharger une copie de tes données" />
         </button>
-        <Link href="/settings/delete-account" className={`${rowClass} border-tomato`}>
-          <Row icon={<Trash2 className="h-6 w-6" />} iconClass="bg-tomato" title="Supprimer le compte" description="Supprimer définitivement ton compte et tes données" danger />
+        <Link href="/settings/delete-account" className={rowClass}>
+          <Row icon={<Trash2 className="h-6 w-6" aria-hidden="true" />} color="orange" title="Supprimer le compte" description="Supprimer définitivement ton compte et tes données" danger />
         </Link>
       </section>
     </div>

@@ -4,6 +4,29 @@
 export const API_URL =
   process.env.NODE_ENV === 'production' ? '' : (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5097');
 
+export class ApiError extends Error {
+  constructor(message: string, public readonly status: number) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+// Seul le champ « message » de l'API est écrit pour l'utilisateur : le reste (ProblemDetails,
+// page d'erreur du proxy) est remplacé par un message générique, jamais affiché tel quel
+export function errorMessage(body: string, status: number): string {
+  try {
+    const parsed: unknown = JSON.parse(body);
+    if (parsed && typeof parsed === 'object' && 'message' in parsed && typeof parsed.message === 'string' && parsed.message) {
+      return parsed.message;
+    }
+  } catch {
+    // corps non JSON
+  }
+  return status >= 400 && status < 500
+    ? 'Une erreur est survenue. Vérifie les informations saisies.'
+    : 'Une erreur est survenue. Réessaie dans un instant.';
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -17,8 +40,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   });
 
   if (!res.ok) {
-    const error = await res.text();
-    throw new Error(error || `HTTP ${res.status}`);
+    throw new ApiError(errorMessage(await res.text(), res.status), res.status);
   }
 
   if (res.status === 204) return undefined as T;

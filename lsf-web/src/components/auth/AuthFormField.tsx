@@ -2,6 +2,7 @@
 
 import { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { ArcadeInput } from '@/components/arcade/ArcadeInput';
 
 interface AuthFormFieldProps<T extends FieldValues> {
   control: Control<T>;
@@ -11,6 +12,7 @@ interface AuthFormFieldProps<T extends FieldValues> {
   type?: string;
 }
 
+// FormControl (shadcn) relie déjà le libellé, aria-invalid et aria-describedby
 export function AuthFormField<T extends FieldValues>({
   control,
   name,
@@ -22,13 +24,13 @@ export function AuthFormField<T extends FieldValues>({
     <FormField
       control={control}
       name={name}
-      render={({ field }) => (
+      render={({ field, fieldState }) => (
         <FormItem>
-          <FormLabel className="field-label text-ink">{label}</FormLabel>
+          <FormLabel className="font-title text-base font-extrabold uppercase italic text-night">{label}</FormLabel>
           <FormControl>
-            <input type={type} placeholder={placeholder} className="field" {...field} />
+            <ArcadeInput type={type} placeholder={placeholder} className={fieldState.error ? 'border-orange' : undefined} {...field} />
           </FormControl>
-          <FormMessage className="text-sm font-bold text-tomato" />
+          <FormMessage role="alert" className="text-sm font-bold text-night" />
         </FormItem>
       )}
     />

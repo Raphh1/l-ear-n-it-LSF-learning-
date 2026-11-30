@@ -22,31 +22,31 @@ function MeaningItem({ meaning, index }: { meaning: SignMeaning; index: number }
   const [selected, setSelected] = useState<PlayableVideo>(videos[0]);
 
   return (
-    <div className="panel-flat">
+    <div className="bg-chalk">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="flex w-full items-center gap-4 p-4 text-left"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-ink bg-ocean font-display font-extrabold text-white">
+        <span className="cut flex h-9 w-9 shrink-0 items-center justify-center bg-blue font-title font-extrabold text-night [--cut:8px]">
           {index}
         </span>
         <span className="min-w-0 flex-1 font-bold">{meaning.definition ?? 'Sens sans définition'}</span>
-        <span className="sticker hidden shrink-0 bg-white sm:inline-flex">
+        <span className="hidden shrink-0 bg-white px-2 py-0.5 text-sm font-bold sm:inline-flex">
           {meaning.videos.length} signe{meaning.videos.length > 1 ? 's' : ''}
         </span>
         <ChevronDown className={`h-5 w-5 shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} strokeWidth={2.5} />
       </button>
 
       {open && (
-        <div className="grid gap-5 border-t-[3px] border-ink p-4 sm:grid-cols-[minmax(0,18rem)_1fr]">
-          <div className="border-[3px] border-ink bg-white">
+        <div className="grid gap-5 border-t-2 border-night p-4 sm:grid-cols-[minmax(0,18rem)_1fr]">
+          <div className="border-2 border-night bg-white">
             <VideoPlayer url={selected.url} />
           </div>
           <div className="flex flex-col gap-3">
             {videos.length > 1 && <VariantPicker videos={videos} selectedUrl={selected.url} onSelect={setSelected} />}
-            {selected.author && <p className="text-sm text-ink/70">Source : {selected.author}</p>}
+            {selected.author && <p className="text-sm text-night/70">Source : {selected.author}</p>}
           </div>
         </div>
       )}
@@ -59,10 +59,10 @@ export function OtherMeanings({ word, meanings, hasPrimary }: { word: string; me
   return (
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 className="text-3xl font-extrabold">
+        <h2 className="font-title text-3xl font-extrabold uppercase italic">
           {hasPrimary ? <>Autres sens de « {word} »</> : <>Les sens de « {word} »</>}
         </h2>
-        <p className="text-ink/75">
+        <p className="text-night/75">
           {hasPrimary
             ? 'Même mot en français, mais un signe différent en LSF : attention à ne pas les confondre.'
             : 'En LSF, chaque sens de ce mot a son propre signe.'}

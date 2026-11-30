@@ -34,3 +34,6 @@ export const surfaceClass: Record<ArcadeColor, string> = {
 
 // Bande coupée en biais à droite (options du menu, lignes de leçon)
 export const slantRight = '[clip-path:polygon(0_0,100%_0,calc(100%-18px)_100%,0_100%)]';
+
+// Lien dans un texte : souligné épais, sans couleur propre (le contraste suit le texte)
+export const textLink = 'font-bold underline decoration-2 underline-offset-4 hover:decoration-orange';

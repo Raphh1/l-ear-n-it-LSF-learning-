@@ -3,6 +3,11 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { api } from '@/lib/api';
+import { ArcadeField } from '@/components/arcade/ArcadeField';
+import { FormMessage } from '@/components/arcade/FormMessage';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { textLink } from '@/components/arcade/palette';
+import { AccountShell } from '@/components/auth/AccountShell';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -28,38 +33,30 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-12">
-      <div className="panel w-full max-w-md p-8 shadow-hard-lg">
-        <span className="sticker mb-4 -rotate-2 bg-sun">Pas de panique</span>
-        <h1 className="mb-2 text-4xl font-extrabold leading-none">Mot de passe oublié ?</h1>
-        <p className="mb-6 text-ink/75">Entrez votre email pour recevoir un lien de réinitialisation.</p>
+    <AccountShell kicker="Pas de panique" title="Mot de passe oublié ?" intro="Entrez votre email pour recevoir un lien de réinitialisation.">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <ArcadeField
+          id="email"
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="vous@exemple.com"
+          autoComplete="email"
+          required
+        />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="email" className="field-label">Email</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="vous@exemple.com"
-              required
-              className="field"
-            />
-          </div>
+        {message && <FormMessage tone="success">{message}</FormMessage>}
+        {error && <FormMessage tone="error">{error}</FormMessage>}
 
-          {message && <div className="notice notice-ok">{message}</div>}
-          {error && <div className="notice notice-error">{error}</div>}
+        <SkewButton type="submit" disabled={loading} className="w-full">
+          {loading ? 'Envoi en cours...' : 'Envoyer le lien'}
+        </SkewButton>
+      </form>
 
-          <button type="submit" disabled={loading} className="btn btn-ink btn-lg w-full">
-            {loading ? 'Envoi en cours...' : 'Envoyer le lien'}
-          </button>
-        </form>
-
-        <div className="mt-6 border-t-[3px] border-ink pt-4 text-center">
-          <Link href="/login" className="link">← Retour à la connexion</Link>
-        </div>
-      </div>
-    </div>
+      <p className="border-t-2 border-night pt-4 text-center">
+        <Link href="/login" className={textLink}>← Retour à la connexion</Link>
+      </p>
+    </AccountShell>
   );
 }

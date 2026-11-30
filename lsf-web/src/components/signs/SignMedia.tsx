@@ -53,7 +53,7 @@ export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: Sign
   }, [isPlaying, videoSrc]);
 
   return (
-    <div className={`relative aspect-square w-full overflow-hidden ${videoSrc ? 'bg-white' : 'bg-paper'} ${isPlaying ? '' : 'opacity-60'}`}>
+    <div className={`relative aspect-square w-full overflow-hidden ${videoSrc ? 'bg-white' : 'bg-chalk'} ${isPlaying ? '' : 'opacity-60'}`}>
       {videoSrc ? (
         <video
           ref={videoRef}
@@ -72,7 +72,7 @@ export function SignMedia({ sign, isPlaying = true, onEnded, loop = true }: Sign
         <Image src={sign.thumbnailUrl} alt={sign.word} fill className="object-contain p-2" />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center">
-          <Hand className="w-14 h-14 text-ink/25" />
+          <Hand className="h-14 w-14 text-night/25" aria-hidden="true" />
         </div>
       )}
     </div>

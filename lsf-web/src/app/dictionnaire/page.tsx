@@ -4,17 +4,16 @@ import { useEffect, useState, useCallback } from 'react';
 import { Search, X, ChevronDown, ChevronUp, ChevronsRight, ChevronsLeft } from 'lucide-react';
 import { signsApi } from '@/lib/api/signs';
 import { categoriesApi } from '@/lib/api/categories';
+import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
+import { ArcadeInput } from '@/components/arcade/ArcadeInput';
+import { Chip } from '@/components/arcade/Chip';
+import { Skeleton } from '@/components/arcade/Skeleton';
+import { SkewButton } from '@/components/arcade/SkewButton';
 import { SignCard } from '@/components/signs/SignCard';
-import { PageHeader } from '@/components/brand/PageHeader';
 import type { Category, PagedResult, SignSummary } from '@/lib/types';
 
 const PAGE_SIZE = 24;
-
-function chipClass(active: boolean) {
-  return `border-2 border-ink px-3 py-1 text-sm font-bold whitespace-nowrap transition-transform ${
-    active ? '-rotate-1 bg-ink text-paper shadow-hard-sm' : 'bg-white hover:bg-mint'
-  }`;
-}
+const pageButton = 'h-11 bg-chalk px-3 text-night';
 
 export default function DictionnairePage() {
   const [result, setResult] = useState<PagedResult<SignSummary> | null>(null);
@@ -27,13 +26,14 @@ export default function DictionnairePage() {
   const [categorySearch, setCategorySearch] = useState('');
 
   useEffect(() => {
-    categoriesApi.getAll().then(setCategories);
+    categoriesApi.getAll().then(setCategories).catch(() => {});
   }, []);
 
   const fetchSigns = useCallback(() => {
     setIsLoading(true);
     signsApi.getAll({ page, pageSize: PAGE_SIZE, search: search || undefined, categoryId })
       .then(setResult)
+      .catch(() => setResult(null))
       .finally(() => setIsLoading(false));
   }, [page, search, categoryId]);
 
@@ -55,127 +55,106 @@ export default function DictionnairePage() {
   const filteredCategories = categories
     .filter(c => c.name.toLowerCase().includes(categorySearch.toLowerCase()))
     .sort((a, b) => a.sortOrder - b.sortOrder);
+  const currentCategory = categories.find(c => c.id === categoryId);
 
   return (
-    <div className="px-6 py-14">
+    <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <PageHeader kicker="Dictionnaire" kickerClass="bg-mint" title="Tous les signes">
+        <ArcadeHeader kicker="Dictionnaire" kickerColor="green" title="Tous les signes">
           Cherche un mot, survole une carte : la vidéo du signe se lance.
-        </PageHeader>
+        </ArcadeHeader>
 
-        {/* Recherche */}
         <div className="relative max-w-xl">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" strokeWidth={2.5} />
-          <input
-            type="text"
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2" strokeWidth={2.5} aria-hidden="true" />
+          <ArcadeInput
+            type="search"
             placeholder="Rechercher un signe..."
+            aria-label="Rechercher un signe"
             value={search}
             onChange={(e) => handleSearch(e.target.value)}
-            className="field py-4 pl-12 pr-12 text-lg"
+            className="py-4 pl-12 pr-12 text-lg"
           />
           {search && (
-            <button
-              onClick={() => handleSearch('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 border-2 border-ink bg-white p-1 hover:bg-sun"
-              aria-label="Effacer la recherche"
-            >
-              <X className="h-4 w-4" />
+            <button onClick={() => handleSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white" aria-label="Effacer la recherche">
+              <X className="h-5 w-5" />
             </button>
           )}
         </div>
 
-        {/* Catégories */}
-        <div className="panel-flat flex flex-col gap-3 p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-extrabold">Catégories</h2>
+        <section className="flex flex-col gap-3 bg-chalk p-4" aria-labelledby="categories-title">
+          <div className="flex items-center justify-between gap-3">
+            <h2 id="categories-title" className="font-title text-xl font-extrabold uppercase italic">Catégories</h2>
             <button
               onClick={() => {
-                setCategoriesExpanded((v) => !v);
+                setCategoriesExpanded(v => !v);
                 if (categoriesExpanded) setCategorySearch('');
               }}
-              className="btn btn-sm"
+              aria-expanded={categoriesExpanded}
+              className="flex items-center gap-1 font-title text-base font-extrabold uppercase italic hover:underline hover:decoration-2 hover:underline-offset-4"
             >
               {categoriesExpanded
-                ? <><ChevronUp className="h-4 w-4" /> Réduire</>
-                : <><ChevronDown className="h-4 w-4" /> Tout voir</>}
+                ? <><ChevronUp className="h-4 w-4" aria-hidden="true" /> Réduire</>
+                : <><ChevronDown className="h-4 w-4" aria-hidden="true" /> Tout voir</>}
             </button>
           </div>
 
-          <div
-            className="flex flex-col gap-3 overflow-hidden transition-all duration-300"
-            style={{ maxHeight: categoriesExpanded ? '420px' : '44px' }}
-          >
-            {categoriesExpanded && (
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Trouver une catégorie..."
-                  value={categorySearch}
-                  onChange={(e) => setCategorySearch(e.target.value)}
-                  className="field py-2 pl-9 text-sm"
-                />
-              </div>
-            )}
-
-            <div className="flex flex-wrap gap-2 overflow-y-auto p-1 pb-2" style={{ maxHeight: categoriesExpanded ? '320px' : 'auto' }}>
-              <button onClick={() => handleCategory(undefined)} className={chipClass(!categoryId)}>
-                Toutes
-              </button>
-              {filteredCategories.map((cat) => (
-                <button key={cat.id} onClick={() => handleCategory(cat.id)} className={chipClass(categoryId === cat.id)}>
-                  {cat.name}
-                </button>
-              ))}
-              {categorySearch && filteredCategories.length === 0 && (
-                <span className="py-1 font-bold">Aucune catégorie trouvée.</span>
-              )}
+          {categoriesExpanded && (
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" aria-hidden="true" />
+              <ArcadeInput
+                type="search"
+                placeholder="Trouver une catégorie..."
+                aria-label="Trouver une catégorie"
+                value={categorySearch}
+                onChange={(e) => setCategorySearch(e.target.value)}
+                className="bg-white py-2 pl-9 text-sm"
+              />
             </div>
-          </div>
-        </div>
+          )}
 
-        {/* Compteur */}
+          <div className={categoriesExpanded ? 'flex max-h-80 flex-wrap gap-2 overflow-y-auto p-1' : 'flex max-h-11 flex-wrap gap-2 overflow-hidden p-1'}>
+            <Chip active={!categoryId} onClick={() => handleCategory(undefined)}>Toutes</Chip>
+            {filteredCategories.map(cat => (
+              <Chip key={cat.id} active={categoryId === cat.id} onClick={() => handleCategory(cat.id)}>{cat.name}</Chip>
+            ))}
+            {categorySearch && filteredCategories.length === 0 && <span className="py-1 font-bold">Aucune catégorie trouvée.</span>}
+          </div>
+        </section>
+
         {result && !isLoading && (
-          <p className="font-bold">
-            <span className="bg-sun px-1">{result.totalCount.toLocaleString('fr-FR')} signe{result.totalCount !== 1 ? 's' : ''}</span>
-            {search && <span> pour « {search} »</span>}
-            {categoryId && categories.find(c => c.id === categoryId) && (
-              <span> dans {categories.find(c => c.id === categoryId)!.name}</span>
-            )}
+          <p className="font-bold" aria-live="polite">
+            {result.totalCount.toLocaleString('fr-FR')} signe{result.totalCount !== 1 ? 's' : ''}
+            {search && <> pour « {search} »</>}
+            {currentCategory && <> dans {currentCategory.name}</>}
           </p>
         )}
 
-        {/* Grille */}
         {isLoading ? (
-          <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {Array.from({ length: 12 }).map((_, i) => <div key={i} className="skeleton aspect-[3/4]" />)}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {Array.from({ length: 12 }, (_, i) => <Skeleton key={i} className="aspect-[3/4]" />)}
           </div>
         ) : result && result.items.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-              {result.items.map((sign) => <SignCard key={sign.id} sign={sign} />)}
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {result.items.map(sign => <SignCard key={sign.id} sign={sign} />)}
             </div>
 
             {result.totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-center gap-3">
-                <button onClick={() => setPage(1)} disabled={page === 1} className="btn btn-sm h-11 w-11 p-0" title="Première page">
-                  <ChevronsLeft className="h-5 w-5" />
-                </button>
-                <button onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page === 1} className="btn btn-sm h-11">
-                  Précédent
-                </button>
-                <span className="tile h-11 bg-sun px-4">{page} / {result.totalPages}</span>
-                <button onClick={() => setPage((p) => Math.min(result.totalPages, p + 1))} disabled={page === result.totalPages} className="btn btn-sm h-11">
-                  Suivant
-                </button>
-                <button onClick={() => setPage(result.totalPages)} disabled={page === result.totalPages} className="btn btn-sm h-11 w-11 p-0" title="Dernière page">
-                  <ChevronsRight className="h-5 w-5" />
-                </button>
-              </div>
+              <nav aria-label="Pages" className="mt-4 flex flex-wrap items-center justify-center gap-3">
+                <SkewButton onClick={() => setPage(1)} disabled={page === 1} className={pageButton} aria-label="Première page">
+                  <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
+                </SkewButton>
+                <SkewButton onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className={pageButton}>Précédent</SkewButton>
+                <span className="font-title text-xl font-extrabold italic">{page} / {result.totalPages}</span>
+                <SkewButton onClick={() => setPage(p => Math.min(result.totalPages, p + 1))} disabled={page === result.totalPages} className={pageButton}>Suivant</SkewButton>
+                <SkewButton onClick={() => setPage(result.totalPages)} disabled={page === result.totalPages} className={pageButton} aria-label="Dernière page">
+                  <ChevronsRight className="h-5 w-5" aria-hidden="true" />
+                </SkewButton>
+              </nav>
             )}
           </>
         ) : (
-          <p className="panel py-20 text-center font-display text-2xl font-extrabold">Aucun signe trouvé.</p>
+          <p className="bg-chalk py-20 text-center font-title text-2xl font-extrabold uppercase italic">Aucun signe trouvé.</p>
         )}
       </div>
     </div>

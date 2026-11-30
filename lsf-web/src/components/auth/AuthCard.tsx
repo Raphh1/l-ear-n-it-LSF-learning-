@@ -1,3 +1,6 @@
+import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
+import { CutBlock } from '@/components/arcade/CutBlock';
+
 interface AuthCardProps {
   title: string;
   subtitle: string;
@@ -7,15 +10,15 @@ interface AuthCardProps {
 
 export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
   return (
-    <div className="panel flex flex-col gap-6 p-8 shadow-hard-lg">
+    <CutBlock color="chalk" cut="lg" className="flex flex-col gap-6 p-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-extrabold leading-none">{title}</h1>
-        <p className="text-ink/75">{subtitle}</p>
+        <ArcadeTitle as="h1" size="lg">{title}</ArcadeTitle>
+        <p className="text-night/75">{subtitle}</p>
       </div>
 
       {children}
 
-      <p className="border-t-[3px] border-ink pt-4 text-center text-ink/80">{footer}</p>
-    </div>
+      <p className="border-t-2 border-night pt-4 text-center text-night/80">{footer}</p>
+    </CutBlock>
   );
 }

@@ -10,6 +10,8 @@ interface AuthUserResponse {
 interface AuthState {
   user: User | null;
   isLoading: boolean;
+  // Vrai une fois /me interrogé : avant, user null ne veut pas dire « déconnecté »
+  hasHydrated: boolean;
   login: (data: LoginRequest) => Promise<void>;
   register: (data: RegisterRequest) => Promise<void>;
   logout: () => Promise<void>;
@@ -20,6 +22,7 @@ interface AuthState {
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   isLoading: false,
+  hasHydrated: false,
 
   login: async (data) => {
     set({ isLoading: true });
@@ -60,9 +63,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   hydrate: async () => {
     try {
       const user = await api.get<User>('/api/auth/me');
-      set({ user });
+      set({ user, hasHydrated: true });
     } catch {
-      set({ user: null });
+      set({ user: null, hasHydrated: true });
     }
   },
 }));

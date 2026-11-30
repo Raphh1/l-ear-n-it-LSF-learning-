@@ -87,6 +87,34 @@
   clip-path: polygon(0 0, calc(100% - var(--cut, 14px)) 0, 100% var(--cut, 14px), 100% 100%, 0 100%);
 }
 
+/* Réponses de jeu (lot 6) : la bonne réponse se remplit en biais, la mauvaise tremble */
+@keyframes answer-fill {
+  from { clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 120% 0, 100% 100%, 0 100%); }
+}
+
+@keyframes answer-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@utility answer-fill {
+  animation: answer-fill 0.35s cubic-bezier(0.7, 0, 0.3, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility answer-shake {
+  animation: answer-shake 0.35s ease-in-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);

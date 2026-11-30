@@ -2,13 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { SignMedia } from '@/components/signs/SignMedia';
-import { Star, Check, X, Share2, Lock } from 'lucide-react';
+import { Lock, Share2 } from 'lucide-react';
 import { dailyApi, type DailyChallenge, type SubmitDailyResponse } from '@/lib/api/daily';
 import { useProgressStore } from '@/store/progressStore';
 import { useAuthStore } from '@/store/authStore';
-import { BackLink } from '@/components/brand/BackLink';
-import { Loader } from '@/components/brand/Loader';
+import { ArcadeBackLink } from '@/components/arcade/ArcadeBackLink';
+import { ArcadeTitle } from '@/components/arcade/ArcadeTitle';
+import { CutBlock } from '@/components/arcade/CutBlock';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { surfaceClass } from '@/components/arcade/palette';
+import { ChoiceButton, type ChoiceState } from '@/components/game/ChoiceButton';
+import { GameLoader } from '@/components/game/GameLoader';
+import { GamePage } from '@/components/game/GamePage';
+import { SignFrame } from '@/components/game/SignFrame';
+import { SignMedia } from '@/components/signs/SignMedia';
+import { cn } from '@/lib/utils';
 
 type Phase = 'playing' | 'result';
 
@@ -94,15 +102,15 @@ export default function DefiPage() {
     }
   }
 
-  if (isLoading) return <Loader label="Chargement du défi..." />;
+  if (isLoading) return <GameLoader label="Chargement du défi..." />;
 
   if (loadError || !challenge) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 px-6 py-24">
-        <p className="font-display text-2xl font-extrabold">
+      <div className="flex flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+        <p className="font-title text-2xl font-extrabold uppercase italic">
           {loadError ? 'Impossible de charger le défi. Vérifie ta connexion.' : 'Aucun défi disponible pour le moment.'}
         </p>
-        {loadError && <button onClick={() => window.location.reload()} className="btn btn-ink">Réessayer</button>}
+        {loadError && <SkewButton onClick={() => window.location.reload()}>Réessayer</SkewButton>}
       </div>
     );
   }
@@ -110,73 +118,61 @@ export default function DefiPage() {
   const isAnswered = selectedChoice !== null || phase === 'result';
   const wasCorrect = result?.isCorrect ?? false;
 
-  function choiceClass(choice: string) {
-    if (!isAnswered) return 'choice justify-start text-left';
-    if (choice === challenge!.sign.word) return 'choice choice-correct justify-start text-left';
-    if (choice === selectedChoice) return 'choice choice-wrong justify-start text-left';
-    return 'choice choice-dim justify-start text-left';
+  function stateOf(choice: string): ChoiceState {
+    if (!isAnswered) return 'idle';
+    if (choice === challenge!.sign.word) return 'correct';
+    return choice === selectedChoice ? 'wrong' : 'dim';
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-sun px-6 py-10">
-      <div className="mx-auto flex max-w-xl flex-col gap-6">
-        <div className="flex items-center justify-between gap-4">
-          <BackLink href="/jeux">Jeux</BackLink>
-          <div className="flex flex-col items-end">
-            <span className="font-display text-xl font-extrabold">Défi du jour</span>
-            <span className="text-sm font-bold capitalize">{formatDate(challenge.date)}</span>
-          </div>
+    <GamePage>
+      <div className="flex items-center justify-between gap-4">
+        <ArcadeBackLink href="/jeux">Jeux</ArcadeBackLink>
+        <div className="flex flex-col items-end gap-1">
+          <CutBlock as="span" color="yellow" cut="sm" className="px-3 py-0.5 font-title text-lg font-extrabold uppercase italic">Défi du jour</CutBlock>
+          <span className="text-sm font-bold first-letter:uppercase">{formatDate(challenge.date)}</span>
         </div>
-
-        {challenge.alreadyPlayed && (
-          <div className="notice flex items-center gap-2">
-            <Lock className="h-5 w-5 shrink-0" /> Tu as déjà joué aujourd&apos;hui. Reviens demain !
-          </div>
-        )}
-
-        <div className="video-frame mx-auto w-full max-w-xs -rotate-1">
-          <SignMedia sign={challenge.sign as any} />
-        </div>
-
-        <p className="text-center font-display text-3xl font-extrabold">Quel est ce signe ?</p>
-
-        <div className="flex flex-col gap-3">
-          {challenge.choices.map((choice) => (
-            <button key={choice} onClick={() => handleSelect(choice)} className={choiceClass(choice)} disabled={isAnswered}>
-              {isAnswered && choice === challenge.sign.word && <Check className="h-5 w-5 shrink-0" strokeWidth={3} />}
-              {isAnswered && choice === selectedChoice && choice !== challenge.sign.word && <X className="h-5 w-5 shrink-0" strokeWidth={3} />}
-              {choice}
-            </button>
-          ))}
-        </div>
-
-        {phase === 'result' && result && (
-          <div className={`panel flex flex-col items-center gap-5 p-6 shadow-hard-lg ${wasCorrect ? 'bg-mint' : 'bg-tomato'}`}>
-            <p className="flex items-center gap-2 font-display text-2xl font-extrabold">
-              {wasCorrect ? <Check className="h-7 w-7" strokeWidth={3} /> : <X className="h-7 w-7" strokeWidth={3} />}
-              {wasCorrect ? 'Bonne réponse !' : `C'était : ${result.correctWord}`}
-            </p>
-
-            {result.xpEarned > 0 && (
-              <span className="tile rotate-2 bg-sun text-lg">
-                <Star className="mr-2 h-5 w-5 fill-ink" /> +{result.xpEarned} XP
-              </span>
-            )}
-
-            {!user && (
-              <p className="text-center font-bold">
-                <Link href="/login" className="link">Connecte-toi</Link> pour sauvegarder tes XP.
-              </p>
-            )}
-
-            <button onClick={handleShare} className="btn">
-              <Share2 className="h-5 w-5" /> {copied ? 'Copié !' : 'Partager mon score'}
-            </button>
-
-            <p className="text-sm font-bold">Prochain défi demain à minuit.</p>
-          </div>
-        )}
       </div>
-    </div>
+
+      {challenge.alreadyPlayed && (
+        <p className="flex items-center gap-2 bg-chalk px-4 py-3 font-bold">
+          <Lock className="h-5 w-5 shrink-0" aria-hidden="true" /> Tu as déjà joué aujourd&apos;hui. Reviens demain !
+        </p>
+      )}
+
+      <SignFrame className="max-w-xs">
+        <SignMedia sign={challenge.sign} />
+      </SignFrame>
+
+      <ArcadeTitle as="h1" size="md" className="text-center">Quel est ce signe ?</ArcadeTitle>
+
+      <div className="flex flex-col gap-3">
+        {challenge.choices.map((choice) => (
+          <ChoiceButton key={choice} state={stateOf(choice)} onClick={() => handleSelect(choice)}>{choice}</ChoiceButton>
+        ))}
+      </div>
+
+      {phase === 'result' && result && (
+        <div role="status" className={cn('flex flex-col items-center gap-4 p-6 text-center', surfaceClass[wasCorrect ? 'green' : 'orange'])}>
+          <p className="font-title text-2xl font-extrabold uppercase italic">
+            {wasCorrect ? 'Bonne réponse !' : `C'était : ${result.correctWord}`}
+          </p>
+
+          {result.xpEarned > 0 && <p className="font-title text-2xl font-extrabold italic">+{result.xpEarned} XP</p>}
+
+          {!user && (
+            <p className="font-bold">
+              <Link href="/login" className="underline decoration-2 underline-offset-4">Connecte-toi</Link> pour sauvegarder tes XP.
+            </p>
+          )}
+
+          <SkewButton onClick={handleShare}>
+            <Share2 className="h-5 w-5" aria-hidden="true" /> {copied ? 'Copié !' : 'Partager mon résultat'}
+          </SkewButton>
+
+          <p className="text-sm font-bold">Prochain défi demain à minuit.</p>
+        </div>
+      )}
+    </GamePage>
   );
 }

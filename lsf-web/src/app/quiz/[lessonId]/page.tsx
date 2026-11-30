@@ -1,24 +1,25 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { Hand } from 'lucide-react';
-import { BackLink } from '@/components/brand/BackLink';
-import { Loader } from '@/components/brand/Loader';
 import { lessonsApi } from '@/lib/api/lessons';
 import { progressApi, type CompleteLessonResponse } from '@/lib/api/progress';
 import { scoresApi } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
-import { QuizQuestion } from '@/components/quiz/QuizQuestion';
-import { QuizResult } from '@/components/quiz/QuizResult';
+import { completionNote, completionXp, resultTitle } from '@/lib/gameFeedback';
+import { accuracyPercent, starsForPercent } from '@/lib/stars';
+import { useProgressStore } from '@/store/progressStore';
+import { CutBlock } from '@/components/arcade/CutBlock';
+import { SkewButton } from '@/components/arcade/SkewButton';
+import { GameEnd } from '@/components/game/GameEnd';
+import { GameHeader } from '@/components/game/GameHeader';
+import { GameLoader } from '@/components/game/GameLoader';
+import { GamePage } from '@/components/game/GamePage';
+import { GameProgress } from '@/components/game/GameProgress';
+import { useCombo } from '@/components/game/useCombo';
+import { QuizQuestion, type QuizQuestionData } from '@/components/quiz/QuizQuestion';
 import type { LessonDetail, SignInLesson } from '@/lib/types';
-
-interface QuizQuestionData {
-  sign: SignInLesson;
-  choices: string[];
-  correctAnswer: string;
-}
 
 function generateQuestions(signs: SignInLesson[]): QuizQuestionData[] {
   const shuffled = [...signs].sort(() => Math.random() - 0.5);
@@ -40,6 +41,8 @@ type Phase = 'playing' | 'result';
 export default function QuizPage() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const router = useRouter();
+  const refreshProgress = useProgressStore(s => s.fetch);
+  const combo = useCombo();
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [questions, setQuestions] = useState<QuizQuestionData[]>([]);
@@ -61,6 +64,7 @@ export default function QuizPage() {
 
   function handleAnswer(isCorrect: boolean) {
     if (isCorrect) setScore((s) => s + 1);
+    combo.register(isCorrect);
     attemptsRef.current.push({ signId: questions[currentIndex].sign.id, isCorrect });
   }
 
@@ -69,7 +73,7 @@ export default function QuizPage() {
       const finalScore = score;
       const pct = Math.round((finalScore / questions.length) * 100);
       progressApi.completeLesson(lessonId, finalScore, questions.length)
-        .then(setCompletion)
+        .then((res) => { setCompletion(res); refreshProgress(); })
         .catch(() => {});
       scoresApi.submit('quiz', lessonId, pct, { correctCount: finalScore, wrongCount: questions.length - finalScore }).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
@@ -79,72 +83,77 @@ export default function QuizPage() {
     }
   }
 
-  const handleRestart = useCallback(() => {
+  function handleRestart() {
     if (!lesson) return;
     setQuestions(generateQuestions(lesson.signs));
     setCurrentIndex(0);
     setScore(0);
     setPhase('playing');
+    setCompletion(null);
+    combo.reset();
     attemptsRef.current = [];
-  }, [lesson]);
-
-  if (isLoading) {
-    return <Loader label="Préparation du quiz..." />;
   }
+
+  if (isLoading) return <GameLoader label="Préparation du quiz..." />;
 
   if (!lesson) return null;
 
   if (lesson.signs.length < 2) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 px-6 py-24">
-        <p className="font-display text-2xl font-extrabold">Pas assez de signes pour lancer un quiz.</p>
-        <Link href={`/lessons/${lessonId}`} className="btn btn-ink">Retour à la leçon</Link>
+      <div className="flex flex-col items-center justify-center gap-4 px-6 py-24 text-center">
+        <p className="font-title text-2xl font-extrabold uppercase italic">Pas assez de signes pour lancer un quiz.</p>
+        <SkewButton href={`/lessons/${lessonId}`}>Retour à la leçon</SkewButton>
       </div>
     );
   }
 
-  return (
-    <div className="px-6 py-12">
-      <div className="mx-auto flex max-w-xl flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <BackLink href={`/lessons/${lessonId}`}>Retour à la leçon</BackLink>
-          <div className="flex items-center gap-3">
-            <span className="sticker -rotate-2 bg-tomato">Quiz</span>
-            <h1 className="text-3xl font-extrabold leading-tight">{lesson.title}</h1>
-          </div>
-        </div>
+  if (phase === 'result') {
+    const percent = accuracyPercent(score, questions.length);
+    return (
+      <GamePage>
+        <GameEnd
+          title={resultTitle(percent)}
+          score={score}
+          scoreSuffix={`/ ${questions.length}`}
+          scoreLabel={`${percent} % de bonnes réponses`}
+          stars={starsForPercent(percent)}
+          xpEarned={completionXp(completion)}
+          xpTotalAfter={completion?.newXpTotal}
+          bestCombo={combo.best}
+          onReplay={handleRestart}
+          continueHref={`/lessons/${lessonId}`}
+          extra={completionNote(completion) && <p className="font-bold">{completionNote(completion)}</p>}
+        />
+      </GamePage>
+    );
+  }
 
-        {/* Conseil pratique */}
-        <div className="panel-flat flex items-start gap-3 bg-sun px-4 py-3">
-          <Hand className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={2.5} />
+  return (
+    <GamePage>
+      <GameHeader
+        backHref={`/lessons/${lessonId}`}
+        title="Quiz"
+        right={<span>{currentIndex + 1} / {questions.length}</span>}
+        combo={combo.multiplier}
+      />
+      <GameProgress value={((currentIndex + 1) / questions.length) * 100} />
+
+      {currentIndex === 0 && (
+        <CutBlock color="yellow" className="flex items-start gap-3 px-4 py-3">
+          <Hand className="mt-0.5 h-6 w-6 shrink-0" strokeWidth={2.5} aria-hidden="true" />
           <p className="leading-relaxed">
             <strong>Conseil :</strong> reproduis les signes avec tes mains pendant que tu joues. C&apos;est le meilleur moyen de les mémoriser.
           </p>
-        </div>
+        </CutBlock>
+      )}
 
-        {/* Contenu */}
-        {phase === 'playing' ? (
-          <QuizQuestion
-            key={currentIndex}
-            question={questions[currentIndex]}
-            questionIndex={currentIndex}
-            total={questions.length}
-            isLast={currentIndex + 1 === questions.length}
-            onAnswer={handleAnswer}
-            onNext={handleNext}
-          />
-        ) : (
-          <QuizResult
-            score={score}
-            total={questions.length}
-            xpReward={lesson.xpReward}
-            lessonId={lessonId}
-            completion={completion}
-            onRestart={handleRestart}
-          />
-        )}
-
-      </div>
-    </div>
+      <QuizQuestion
+        key={currentIndex}
+        question={questions[currentIndex]}
+        isLast={currentIndex + 1 === questions.length}
+        onAnswer={handleAnswer}
+        onNext={handleNext}
+      />
+    </GamePage>
   );
 }

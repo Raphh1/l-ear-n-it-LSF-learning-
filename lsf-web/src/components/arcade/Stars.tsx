@@ -3,9 +3,13 @@ import { cn } from '@/lib/utils';
 
 const sizes = { sm: 'h-4 w-4', md: 'h-6 w-6' };
 
+export function starsLabel(count: number) {
+  return `${count} ${count > 1 ? 'étoiles' : 'étoile'} sur 3`;
+}
+
 // Contour noir : une étoile jaune seule ne contraste pas assez avec le fond blanc
 export function Stars({ count, size = 'md' }: { count: number; size?: keyof typeof sizes }) {
-  const label = `${count} ${count > 1 ? 'étoiles' : 'étoile'} sur 3`;
+  const label = starsLabel(count);
 
   return (
     <span role="img" aria-label={label} className="inline-flex shrink-0 gap-0.5">

@@ -1,17 +1,26 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { GameEnd, GameHeader, GameProgress } from '@/components/brand/Game';
-import { Loader } from '@/components/brand/Loader';
-import { SignMedia } from '@/components/signs/SignMedia';
-import { RefreshCw, Check, X, ArrowRight } from 'lucide-react';
-import { Leaderboard } from '@/components/leaderboard/Leaderboard';
+import { Check, X } from 'lucide-react';
 import { lessonsApi } from '@/lib/api/lessons';
 import { progressApi, type CompleteLessonResponse } from '@/lib/api/progress';
 import { scoresApi } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
+import { completionNote, completionXp, resultTitle } from '@/lib/gameFeedback';
+import { accuracyPercent, starsForPercent } from '@/lib/stars';
+import { cn } from '@/lib/utils';
+import { useProgressStore } from '@/store/progressStore';
+import { CutBlock } from '@/components/arcade/CutBlock';
+import { AnswerFeedback } from '@/components/game/AnswerFeedback';
+import { GameEnd } from '@/components/game/GameEnd';
+import { GameHeader } from '@/components/game/GameHeader';
+import { GameLoader } from '@/components/game/GameLoader';
+import { GamePage } from '@/components/game/GamePage';
+import { GameProgress } from '@/components/game/GameProgress';
+import { useCombo } from '@/components/game/useCombo';
+import { Leaderboard } from '@/components/leaderboard/Leaderboard';
+import { SignMedia } from '@/components/signs/SignMedia';
 import type { LessonDetail, SignInLesson } from '@/lib/types';
 
 interface InverseQuestion {
@@ -37,6 +46,8 @@ type Phase = 'playing' | 'result';
 export default function InversePage() {
   const { lessonId } = useParams<{ lessonId: string }>();
   const router = useRouter();
+  const refreshProgress = useProgressStore(s => s.fetch);
+  const combo = useCombo();
 
   const [lesson, setLesson] = useState<LessonDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -63,6 +74,7 @@ export default function InversePage() {
     setSelectedId(id);
     const isCorrect = id === questions[currentIndex].correctId;
     if (isCorrect) setScore((s) => s + 1);
+    combo.register(isCorrect);
     attemptsRef.current.push({ signId: questions[currentIndex].targetSign.id, isCorrect });
   }
 
@@ -71,7 +83,7 @@ export default function InversePage() {
       const finalScore = score;
       const pct = Math.round((finalScore / questions.length) * 100);
       progressApi.completeLesson(lessonId, finalScore, questions.length)
-        .then(setCompletion)
+        .then((res) => { setCompletion(res); refreshProgress(); })
         .catch(() => {});
       scoresApi.submit('inverse', lessonId, pct, { correctCount: finalScore, wrongCount: questions.length - finalScore }).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
@@ -82,7 +94,7 @@ export default function InversePage() {
     }
   }
 
-  const handleRestart = useCallback(() => {
+  function handleRestart() {
     if (!lesson) return;
     setQuestions(generateQuestions(lesson.signs));
     setCurrentIndex(0);
@@ -90,99 +102,106 @@ export default function InversePage() {
     setPhase('playing');
     setSelectedId(null);
     setCompletion(null);
+    combo.reset();
     attemptsRef.current = [];
-  }, [lesson]);
+  }
 
-  if (isLoading) return <Loader label="Prépare-toi..." />;
+  if (isLoading) return <GameLoader label="Prépare-toi..." />;
 
   if (!lesson) return null;
 
-  // ─── Résultats ───────────────────────────────────────────────────────────────
   if (phase === 'result') {
-    const percent = Math.round((score / questions.length) * 100);
-    const xpEarned = completion?.xpEarned ?? Math.round((score / questions.length) * lesson.xpReward);
-    const feedback =
-      percent === 100 ? 'Parfait !' :
-      percent >= 75   ? 'Très bien !' :
-      percent >= 50   ? 'Pas mal !' :
-                        'Continue à t\'entraîner !';
-
+    const percent = accuracyPercent(score, questions.length);
     return (
-      <div className="px-6 py-14">
-        <div className="mx-auto max-w-xl">
-          <GameEnd
-            title={feedback}
-            color="bg-tomato"
-            subtitle={<span className="font-display text-7xl font-extrabold">{score}<span className="text-4xl text-ink/50">/{questions.length}</span></span>}
-            xp={xpEarned}
-            extra={
-              <>
-                <span className="sticker bg-white text-sm">{percent}% de bonnes réponses</span>
-                {completion?.isFirstCompletion && <span className="sticker bg-mint">Première complétion : XP enregistrés !</span>}
-                <div className="panel w-full max-w-sm p-4 text-left">
-                  <Leaderboard game="inverse" lessonId={lessonId} unit="%" />
-                </div>
-              </>
-            }
-          >
-            <button onClick={handleRestart} className="btn flex-1"><RefreshCw className="h-5 w-5" /> Recommencer</button>
-            <Link href={`/lessons/${lessonId}`} className="btn btn-ink flex-1">Retour à la leçon</Link>
-          </GameEnd>
-        </div>
-      </div>
+      <GamePage>
+        <GameEnd
+          title={resultTitle(percent)}
+          score={score}
+          scoreSuffix={`/ ${questions.length}`}
+          scoreLabel={`${percent} % de bonnes réponses`}
+          stars={starsForPercent(percent)}
+          xpEarned={completionXp(completion)}
+          xpTotalAfter={completion?.newXpTotal}
+          bestCombo={combo.best}
+          onReplay={handleRestart}
+          continueHref={`/lessons/${lessonId}`}
+          extra={
+            <>
+              {completionNote(completion) && <p className="font-bold">{completionNote(completion)}</p>}
+              <div className="w-full max-w-sm">
+                <Leaderboard game="inverse" lessonId={lessonId} unit="%" />
+              </div>
+            </>
+          }
+        />
+      </GamePage>
     );
   }
 
-  // ─── Jeu ─────────────────────────────────────────────────────────────────────
   const q = questions[currentIndex];
   const isAnswered = selectedId !== null;
 
-  function imageClass(signId: string): string {
-    const base = 'relative aspect-square overflow-hidden border-[3px] border-ink bg-white transition-[transform,box-shadow] duration-100';
-    if (!isAnswered) return `${base} shadow-hard hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard-lg cursor-pointer`;
-    if (signId === q.correctId) return `${base} shadow-hard outline outline-[6px] outline-mint`;
-    if (signId === selectedId) return `${base} shadow-hard outline outline-[6px] outline-tomato`;
-    return `${base} opacity-40`;
-  }
-
   return (
-    <div className="px-6 py-10">
-      <div className="mx-auto flex max-w-xl flex-col gap-7">
-        <GameHeader backHref="/jeux/inverse" backLabel="Retour" title="Mode inversé" right={<span>{currentIndex + 1}/{questions.length}</span>} />
-        <GameProgress value={((currentIndex + 1) / questions.length) * 100} color="bg-tomato" />
+    <GamePage>
+      <GameHeader
+        backHref="/jeux/inverse"
+        title="Mode inversé"
+        color="magenta"
+        right={<span>{currentIndex + 1} / {questions.length}</span>}
+        combo={combo.multiplier}
+      />
+      <GameProgress value={((currentIndex + 1) / questions.length) * 100} />
 
-        <div className="flex flex-col items-center gap-3">
-          <p className="font-bold">Quel signe correspond au mot :</p>
-          <p className="tile -rotate-2 bg-sun px-5 py-2 text-5xl capitalize">{q.targetSign.word}</p>
-        </div>
+      <div className="flex flex-col items-center gap-3">
+        <p className="font-bold">Quel signe correspond au mot :</p>
+        <CutBlock color="yellow" className="px-6 py-2 font-title text-5xl font-extrabold uppercase italic">{q.targetSign.word}</CutBlock>
+      </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          {q.choices.map((sign) => (
-            <button key={sign.id} onClick={() => handleSelect(sign.id)} className={imageClass(sign.id)} disabled={isAnswered}>
+      <div className="grid grid-cols-2 gap-3">
+        {q.choices.map((sign, i) => {
+          const isCorrect = sign.id === q.correctId;
+          const isPicked = sign.id === selectedId;
+          return (
+            <button
+              key={sign.id}
+              onClick={() => handleSelect(sign.id)}
+              disabled={isAnswered}
+              aria-label={isAnswered ? undefined : `Signe ${i + 1}`}
+              className={cn(
+                'relative aspect-square overflow-hidden border-2 border-night/20 bg-white',
+                'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-night',
+                !isAnswered && 'hover:border-night',
+                isAnswered && isCorrect && 'border-green outline-4 outline-green',
+                isAnswered && isPicked && !isCorrect && 'answer-shake border-orange outline-4 outline-orange',
+                isAnswered && !isCorrect && !isPicked && 'opacity-40',
+              )}
+            >
               <SignMedia sign={sign} />
               {isAnswered && (
-                <span className={`absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 border-t-[3px] border-ink px-2 py-1 font-bold ${
-                  sign.id === q.correctId ? 'bg-mint' : sign.id === selectedId ? 'bg-tomato' : 'bg-white'
-                }`}>
-                  {sign.id === q.correctId ? <Check className="h-4 w-4 shrink-0" strokeWidth={3} /> : sign.id === selectedId ? <X className="h-4 w-4 shrink-0" strokeWidth={3} /> : null}
+                <span className={cn(
+                  'absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 px-2 py-1 font-bold text-night',
+                  isCorrect ? 'bg-green' : isPicked ? 'bg-orange' : 'bg-chalk',
+                )}>
+                  {isCorrect && <Check className="h-4 w-4 shrink-0" strokeWidth={3} aria-hidden="true" />}
+                  {isPicked && !isCorrect && <X className="h-4 w-4 shrink-0" strokeWidth={3} aria-hidden="true" />}
                   <span className="truncate">{sign.word}</span>
+                  {isCorrect && <span className="sr-only">, Bonne réponse</span>}
+                  {isPicked && !isCorrect && <span className="sr-only">, Mauvaise réponse</span>}
                 </span>
               )}
             </button>
-          ))}
-        </div>
-
-        {isAnswered && (
-          <div className={`panel flex flex-col items-center gap-4 p-5 sm:flex-row sm:justify-between ${selectedId === q.correctId ? 'bg-mint' : 'bg-tomato'}`}>
-            <p className="font-display text-xl font-extrabold">
-              {selectedId === q.correctId ? 'Bonne réponse !' : `La bonne réponse était : ${q.targetSign.word}`}
-            </p>
-            <button onClick={handleNext} className="btn btn-ink">
-              {currentIndex + 1 === questions.length ? 'Voir les résultats' : 'Suivante'} <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
-        )}
+          );
+        })}
       </div>
-    </div>
+
+      {isAnswered && (
+        <AnswerFeedback
+          isCorrect={selectedId === q.correctId}
+          correctAnswer={q.targetSign.word}
+          isLast={currentIndex + 1 === questions.length}
+          onNext={handleNext}
+        />
+      )}
+    </GamePage>
   );
 }

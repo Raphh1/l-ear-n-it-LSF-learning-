@@ -33,6 +33,18 @@ export interface Category {
 
 // ─── Modules ─────────────────────────────────────────────────────────────────
 
+// null pour un visiteur : ni étoile ni cadenas
+export interface ModuleProgress {
+  starsEarned: number;
+  starsMax: number;
+  bossUnlocked: boolean;
+}
+
+export interface LessonProgress {
+  stars: number;
+  isUnlocked: boolean;
+}
+
 export interface Module {
   id: number;
   title: string;
@@ -41,6 +53,7 @@ export interface Module {
   sortOrder: number;
   lessonCount: number;
   hasPhraseLessons: boolean;
+  progress?: ModuleProgress | null;
 }
 
 export interface LessonSummary {
@@ -52,6 +65,7 @@ export interface LessonSummary {
   signCount: number;
   lessonType: 'signs' | 'phrases';
   phraseCount: number;
+  progress?: LessonProgress | null;
 }
 
 export interface ModuleDetail extends Module {
@@ -79,6 +93,7 @@ export interface LessonDetail {
   xpReward: number;
   lessonType: 'signs' | 'phrases';
   signs: SignInLesson[];
+  progress?: LessonProgress | null;
 }
 
 // ─── Signs ───────────────────────────────────────────────────────────────────

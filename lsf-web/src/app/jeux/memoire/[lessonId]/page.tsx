@@ -177,7 +177,8 @@ export default function MemoirePage() {
         if (timerRef.current) clearInterval(timerRef.current);
         const pairs = cards.length / 2;
         progressApi.completeLesson(lessonId, pairs, pairs).catch(() => {});
-        scoresApi.submit('memoire', lessonId, pairs).catch(() => {});
+        // moves ne compte pas encore ce dernier coup
+        scoresApi.submit('memoire', lessonId, pairs, { correctCount: pairs, wrongCount: moves + 1 - pairs }).catch(() => {});
         setPhase('result');
       }
     } else {

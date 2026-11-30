@@ -1,3 +1,5 @@
+using LsfApi.Features.Progression;
+
 namespace LsfApi.Features.Lessons;
 
 public record SignInLessonDto(
@@ -18,5 +20,6 @@ public record LessonDetailDto(
     int SortOrder,
     int XpReward,
     string LessonType,
-    IEnumerable<SignInLessonDto> Signs
+    IEnumerable<SignInLessonDto> Signs,
+    LessonProgressDto? Progress
 );

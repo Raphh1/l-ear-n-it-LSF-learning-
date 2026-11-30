@@ -1,11 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace LsfApi.Features.Scores;
 
 public record SubmitScoreRequest(
     string GameType,
     Guid LessonId,
     int Score,
-    int? CorrectCount = null,
-    int? WrongCount = null,
+    [Range(0, 10000)] int? CorrectCount = null,
+    [Range(0, 10000)] int? WrongCount = null,
     int? DurationSeconds = null
 );
 

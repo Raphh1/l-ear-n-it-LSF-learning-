@@ -71,7 +71,7 @@ export default function QuizPage() {
       progressApi.completeLesson(lessonId, finalScore, questions.length)
         .then(setCompletion)
         .catch(() => {});
-      scoresApi.submit('quiz', lessonId, pct).catch(() => {});
+      scoresApi.submit('quiz', lessonId, pct, { correctCount: finalScore, wrongCount: questions.length - finalScore }).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       setPhase('result');
     } else {

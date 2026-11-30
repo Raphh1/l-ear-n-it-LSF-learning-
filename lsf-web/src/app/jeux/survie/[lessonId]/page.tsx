@@ -10,7 +10,7 @@ import { Loader } from '@/components/brand/Loader';
 import { RefreshCw, Star, Timer } from 'lucide-react';
 import { Leaderboard } from '@/components/leaderboard/Leaderboard';
 import { lessonsApi } from '@/lib/api/lessons';
-import { scoresApi } from '@/lib/api/scores';
+import { scoresApi, countAnswers } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
 import { progressApi } from '@/lib/api/progress';
 import { useProgressStore } from '@/store/progressStore';
@@ -91,7 +91,7 @@ export default function SurviePage() {
   useEffect(() => {
     if (timeLeft === 0 && phase === 'playing') {
       const xp = score * XP_PER_CORRECT;
-      scoresApi.submit('survie', lessonId, score).catch(() => {});
+      scoresApi.submit('survie', lessonId, score, countAnswers(attemptsRef.current)).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       if (xp > 0) {
         progressApi.awardXp(xp).catch(() => {});

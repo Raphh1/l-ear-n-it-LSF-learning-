@@ -8,7 +8,7 @@ import { Timer, Zap, RefreshCw, ArrowRight } from 'lucide-react';
 import { Leaderboard } from '@/components/leaderboard/Leaderboard';
 import { lessonsApi } from '@/lib/api/lessons';
 import { progressApi, type CompleteLessonResponse } from '@/lib/api/progress';
-import { scoresApi } from '@/lib/api/scores';
+import { scoresApi, countAnswers } from '@/lib/api/scores';
 import { revisionApi } from '@/lib/api/revision';
 import { GameEnd, GameHeader, GameProgress } from '@/components/brand/Game';
 import { Loader } from '@/components/brand/Loader';
@@ -127,7 +127,7 @@ export default function VitessePage() {
       progressApi.completeLesson(lessonId, finalScore, questions.length * 3)
         .then(setCompletion)
         .catch(() => {});
-      scoresApi.submit('vitesse', lessonId, finalScore).catch(() => {});
+      scoresApi.submit('vitesse', lessonId, finalScore, countAnswers(attemptsRef.current)).catch(() => {});
       revisionApi.submitAttempts(attemptsRef.current).catch(() => {});
       setPhase('result');
     } else {

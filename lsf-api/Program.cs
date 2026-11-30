@@ -86,6 +86,7 @@ builder.Services.AddScoped<IEmailService>(sp => sp.GetRequiredService<EmailServi
 builder.Services.AddScoped<CategoryService>();
 builder.Services.AddScoped<ModuleService>();
 builder.Services.AddScoped<LessonService>();
+builder.Services.AddScoped<LsfApi.Features.Progression.ProgressionService>();
 builder.Services.AddScoped<SignService>();
 builder.Services.AddScoped<LsfApi.Features.Progress.ProgressService>();
 builder.Services.AddScoped<LsfApi.Features.Favorites.FavoritesService>();

@@ -91,7 +91,7 @@ public class CurriculumMapTests
         var map = CurriculumMap.Load(Path.Combine(AppContext.BaseDirectory, "Data", "curriculum.json"));
 
         Assert.Equal(16, map.Themes.Count);
-        Assert.Equal(97, map.Modules.Count);
+        Assert.Equal(97, map.Modules.Count); // la construction a validé toutes les références
         var themes = map.Themes.Select(t => t.Slug).ToHashSet();
         Assert.All(map.Modules, m =>
         {
@@ -106,5 +106,60 @@ public class CurriculumMapTests
         Assert.False(_map.IsRetiredTitle("Beta"));
         Assert.True(_map.IsRetiredTitle("Old One"));
         Assert.True(_map.IsTargetTitle("Beta"));
+    }
+
+    private static InvalidOperationException Rejected(CurriculumFile file) =>
+        Assert.Throws<InvalidOperationException>(() => new CurriculumMap(file));
+
+    private static readonly CurriculumFile Valid = TestCurriculum.File;
+
+    [Fact]
+    public void Ctor_NullSection_Throws()
+    {
+        Assert.Contains("sources", Rejected(Valid with { Sources = null! }).Message);
+        Assert.Contains("modules", Rejected(Valid with { Modules = null! }).Message);
+        Assert.Contains("renames", Rejected(Valid with { Renames = null! }).Message);
+        Assert.Contains("duplicates", Rejected(Valid with { Duplicates = null! }).Message);
+        Assert.Contains("themes", Rejected(Valid with { Themes = null! }).Message);
+    }
+
+    [Fact]
+    public void Ctor_DuplicateKey_Throws()
+    {
+        var modules = Valid.Modules.Append(new("alpha", "Another", "d", "t1", 1)).ToList();
+
+        Assert.Contains("alpha", Rejected(Valid with { Modules = modules }).Message);
+    }
+
+    [Fact]
+    public void Ctor_DuplicateTitle_Throws()
+    {
+        var modules = Valid.Modules.Append(new("other", "Alpha", "d", "t1", 1)).ToList();
+
+        Assert.Contains("Alpha", Rejected(Valid with { Modules = modules }).Message);
+    }
+
+    [Fact]
+    public void Ctor_SourceToUnknownKey_Throws()
+    {
+        var sources = Valid.Sources.Append(new("Old Two", "nowhere", null)).ToList();
+
+        Assert.Contains("nowhere", Rejected(Valid with { Sources = sources }).Message);
+    }
+
+    [Fact]
+    public void Ctor_SourceLessonToUnknownKey_Throws()
+    {
+        var sources = Valid.Sources.Append(new("Old Two", null, [new("Lesson", "signs", "nowhere")])).ToList();
+
+        Assert.Contains("nowhere", Rejected(Valid with { Sources = sources }).Message);
+    }
+
+    [Fact]
+    public void Ctor_DuplicateOfUnknownModule_Throws()
+    {
+        var duplicates = Valid.Duplicates.Append(new("nowhere", "A", "signs", "B")).ToList();
+
+        Assert.Contains("nowhere", Rejected(Valid with { Duplicates = duplicates }).Message);
     }
 }

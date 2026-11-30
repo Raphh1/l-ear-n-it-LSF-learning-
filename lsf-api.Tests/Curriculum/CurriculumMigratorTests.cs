@@ -519,6 +519,29 @@ public class CurriculumMigratorTests
         Assert.True(second.IsEmpty, second.ToString());
     }
 
+    [Fact]
+    public async Task Apply_PublishedModuleOutsideTheCurriculum_IsWarnedAbout()
+    {
+        AddModule("Stray");
+        AddModule("Old One");
+        var hidden = AddModule("Hidden stray");
+        hidden.IsPublished = false;
+        _db.SaveChanges();
+        var original = Console.Out;
+        var captured = new StringWriter();
+        Console.SetOut(TextWriter.Synchronized(captured));
+
+        try { await Apply(); }
+        finally { Console.SetOut(original); }
+
+        var output = captured.ToString();
+        Assert.Contains("[Curriculum]", output);
+        Assert.Contains("« Stray »", output);
+        Assert.DoesNotContain("« Old One »", output);
+        Assert.DoesNotContain("« Hidden stray »", output);
+        Assert.DoesNotContain("« Alpha »", output);
+    }
+
     private static string Snapshot(AppDbContext db) => string.Join("\n",
         db.Modules.OrderBy(m => m.Id).AsEnumerable()
             .Select(m => $"M {m.Id} {m.Title} {m.Theme} {m.Level} {m.SortOrder} {m.IsPublished}")

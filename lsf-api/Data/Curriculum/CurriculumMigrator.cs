@@ -38,10 +38,19 @@ public sealed class CurriculumMigrator(AppDbContext db, CurriculumMap map)
         await DeleteEmptiedModulesAsync(modules, targets, lessons, mainTargets);
         await db.SaveChangesAsync();
 
+        await WarnAboutModulesOutsideCurriculumAsync();
         return _tally.ToReport();
     }
 
     private bool IsCurriculumTitle(string title) => map.IsRetiredTitle(title) || map.IsTargetTitle(title);
+
+    // Un module publié absent du fichier (ex. ajouté par un seed futur) s'afficherait sous « Divers » dans le front.
+    private async Task WarnAboutModulesOutsideCurriculumAsync()
+    {
+        var titles = await db.Modules.Where(m => m.IsPublished).Select(m => m.Title).ToListAsync();
+        foreach (var title in titles.Where(t => !IsCurriculumTitle(t)).Distinct().Order())
+            Console.WriteLine($"[Curriculum] Module « {title} » publié mais absent du découpage : il sera rangé sous « Divers »");
+    }
 
     private Dictionary<string, Module> AlignTargetModules(List<Module> modules)
     {

@@ -21,11 +21,46 @@ public sealed class CurriculumMap
     public CurriculumMap(CurriculumFile file)
     {
         _file = file;
-        _byKey = file.Modules.ToDictionary(m => m.Key);
-        _byTitle = file.Modules.ToDictionary(m => m.Title);
+        Require(file.Themes, "themes");
+        Require(file.Modules, "modules");
+        Require(file.Sources, "sources");
+        Require(file.Renames, "renames");
+        Require(file.Duplicates, "duplicates");
+
+        _byKey = new Dictionary<string, CurriculumModule>();
+        _byTitle = new Dictionary<string, CurriculumModule>();
+        foreach (var m in file.Modules)
+        {
+            if (!_byKey.TryAdd(m.Key, m))
+                throw new InvalidOperationException($"Fichier de découpage : clé de module en double « {m.Key} ».");
+            if (!_byTitle.TryAdd(m.Title, m))
+                throw new InvalidOperationException($"Fichier de découpage : titre de module en double « {m.Title} ».");
+        }
+
+        foreach (var source in file.Sources)
+        {
+            RequireKnownKey(source.To, $"source « {source.Module} »");
+            foreach (var lesson in source.Lessons ?? [])
+                RequireKnownKey(lesson.To, $"source « {source.Module} », leçon « {lesson.Title} »");
+        }
+        foreach (var duplicate in file.Duplicates)
+            RequireKnownKey(duplicate.Module, $"doublon « {duplicate.Lesson} »");
+
         _sourceIndex = new Dictionary<string, int>();
         for (var i = 0; i < file.Sources.Count; i++)
             _sourceIndex.TryAdd(file.Sources[i].Module, i);
+    }
+
+    private static void Require(object? section, string name)
+    {
+        if (section is null)
+            throw new InvalidOperationException($"Fichier de découpage : section « {name} » absente.");
+    }
+
+    private void RequireKnownKey(string? key, string where)
+    {
+        if (key is not null && !_byKey.ContainsKey(key))
+            throw new InvalidOperationException($"Fichier de découpage : {where} vise le module inconnu « {key} ».");
     }
 
     public static CurriculumMap Load(string path)

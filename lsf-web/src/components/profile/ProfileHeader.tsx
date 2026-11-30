@@ -29,7 +29,7 @@ export function ProfileHeader({
   onEditOpen, onEditCancel, onSave, onUsernameChange, onEmailChange,
 }: Props) {
   return (
-    <CutBlock color="chalk" cut="lg" className="flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center">
+    <CutBlock color="white" cut="lg" className="flex flex-col items-start gap-6 p-6 sm:flex-row sm:items-center">
       <div className="relative shrink-0">
         <CutBlock color="yellow" className="flex h-24 w-24 items-center justify-center font-title text-5xl font-extrabold italic" aria-hidden="true">
           {user.username[0]?.toUpperCase() ?? 'U'}

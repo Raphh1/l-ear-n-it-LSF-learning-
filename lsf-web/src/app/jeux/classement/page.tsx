@@ -35,7 +35,7 @@ export default function ClassementPage() {
       <div className="mx-auto flex max-w-2xl flex-col gap-10">
         <ArcadeBackLink href="/jeux">Jeux</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Les meilleurs joueurs" kickerColor="yellow" title="Classement">
+        <ArcadeHeader watermark="Top" kicker="Les meilleurs joueurs" kickerColor="yellow" title="Classement">
           Somme des meilleurs scores sur tous les jeux et toutes les leçons.
         </ArcadeHeader>
 
@@ -57,12 +57,12 @@ export default function ClassementPage() {
           {isLoading ? (
             [1, 2, 3, 4, 5].map(i => <li key={i}><Skeleton className="h-14" /></li>)
           ) : entries.length === 0 ? (
-            <li className="bg-chalk p-10 text-center font-title text-xl font-extrabold uppercase italic">
+            <li className="bg-white p-10 text-center font-title text-xl font-extrabold uppercase italic">
               Aucun score pour l&apos;instant. Lance une partie pour ouvrir le classement !
             </li>
           ) : (
             entries.map((entry, i) => (
-              <li key={entry.username} className="flex items-center justify-between gap-3 bg-chalk px-4 py-3">
+              <li key={entry.username} className="flex items-center justify-between gap-3 bg-white px-4 py-3">
                 <span className="flex min-w-0 items-center gap-3">
                   <CutBlock as="span" color={RANK_COLORS[i] ?? 'night'} cut="sm" className="flex h-9 w-9 shrink-0 items-center justify-center font-title font-extrabold">
                     {i + 1}

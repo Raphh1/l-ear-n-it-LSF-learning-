@@ -51,7 +51,7 @@ export default function ModuleDetailPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <ArcadeBackLink href="/modules">Modules</ArcadeBackLink>
 
-        <ArcadeHeader kicker={isPhrases ? 'Phrases' : 'Vocabulaire'} kickerColor={isPhrases ? 'blue' : 'yellow'} title={module.title}>
+        <ArcadeHeader watermark="Module" kicker={isPhrases ? 'Phrases' : 'Vocabulaire'} kickerColor={isPhrases ? 'blue' : 'yellow'} title={module.title}>
           {module.description}
         </ArcadeHeader>
 
@@ -69,7 +69,7 @@ export default function ModuleDetailPage() {
         </div>
 
         {module.lessons.length === 0 ? (
-          <p className="bg-chalk py-12 text-center font-bold">Aucune leçon pour l&apos;instant.</p>
+          <p className="bg-white py-12 text-center font-bold">Aucune leçon pour l&apos;instant.</p>
         ) : (
           <ol className="flex flex-col gap-2">
             {module.lessons.map((lesson, i) => (

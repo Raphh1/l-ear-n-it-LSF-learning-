@@ -17,7 +17,7 @@ export function ModuleCard({ module }: { module: Module }) {
       href={`/modules/${module.id}`}
       className="group block h-full transition-transform duration-150 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <CutBlock color="chalk" className="flex h-full flex-col">
+      <CutBlock color="white" className="flex h-full flex-col">
         <div className={`flex items-center justify-between gap-2 px-4 py-2 font-title text-sm font-extrabold uppercase italic ${surfaceClass[isPhrases ? 'blue' : 'yellow']}`}>
           <span className="flex items-center gap-1.5">
             {isPhrases && <MessageSquareText className="h-4 w-4" aria-hidden="true" />}

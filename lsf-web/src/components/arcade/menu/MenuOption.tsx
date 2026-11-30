@@ -24,7 +24,7 @@ export const MenuOption = forwardRef<HTMLAnchorElement, Props>(function MenuOpti
         'block w-full py-3 pl-5 pr-8', slantRight, insetFocus,
         'transition-[width] duration-200 ease-[cubic-bezier(.7,0,.3,1)] motion-reduce:transition-none',
         surfaceClass[item.color],
-        selected ? 'md:w-[96%]' : 'md:w-[78%] md:bg-chalk md:text-night',
+        selected ? 'md:w-[96%]' : 'md:w-[78%] md:bg-white md:text-night',
         selected && item.color === 'night' && 'md:text-yellow focus-visible:outline-yellow',
       )}
     >

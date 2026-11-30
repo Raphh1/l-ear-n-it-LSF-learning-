@@ -60,7 +60,7 @@ export default function LessonDetailPage() {
         <div className="flex flex-col gap-6">
           <ArcadeBackLink href={`/modules/${lesson.moduleId}`}>Module</ArcadeBackLink>
 
-          <ArcadeHeader kicker="Leçon" title={lesson.title}>{lesson.description}</ArcadeHeader>
+          <ArcadeHeader watermark="Leçon" kicker="Leçon" title={lesson.title}>{lesson.description}</ArcadeHeader>
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm font-bold">
             <span>{signCount} signe{signCount > 1 ? 's' : ''}</span>
@@ -74,7 +74,7 @@ export default function LessonDetailPage() {
           {signCount >= 2 ? (
             <ModeCardRow modes={signModes} records={user ? records : []} lessonId={lesson.id} showRecords={!!user} />
           ) : (
-            <p className="bg-chalk p-6 font-bold">Il faut au moins 2 signes pour jouer.</p>
+            <p className="bg-white p-6 font-bold">Il faut au moins 2 signes pour jouer.</p>
           )}
         </section>
 
@@ -85,7 +85,7 @@ export default function LessonDetailPage() {
               {lesson.signs.map(sign => <LessonSignCard key={sign.id} sign={sign} />)}
             </div>
           ) : (
-            <p className="bg-chalk p-6 font-bold">Aucun signe dans cette leçon pour l&apos;instant.</p>
+            <p className="bg-white p-6 font-bold">Aucun signe dans cette leçon pour l&apos;instant.</p>
           )}
         </section>
       </div>

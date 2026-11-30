@@ -8,6 +8,7 @@ import { useAuthStore } from '@/store/authStore';
 import { ArcadeHeader } from '@/components/arcade/ArcadeHeader';
 import { SkewButton } from '@/components/arcade/SkewButton';
 import { ModeCardRow } from '@/components/games/ModeCardRow';
+import { GamesTiles } from '@/components/games/GamesTiles';
 
 export default function JeuxPage() {
   const user = useAuthStore(s => s.user);
@@ -21,7 +22,7 @@ export default function JeuxPage() {
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
-        <ArcadeHeader
+        <ArcadeHeader watermark="Jouer"
           kicker="Jouer"
           kickerColor="orange"
           title="Choisis ton mode"
@@ -35,6 +36,7 @@ export default function JeuxPage() {
         </ArcadeHeader>
 
         <ModeCardRow modes={GAME_MODES} records={user ? records : []} showRecords={!!user} />
+        <GamesTiles />
       </div>
     </div>
   );

@@ -75,12 +75,12 @@ export default function LeconPhrasesPage() {
       <div className="mx-auto flex max-w-2xl flex-col gap-8">
         <ArcadeBackLink href="/modules">Modules</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Phrases" kickerColor="blue" title={lesson.title}>
+        <ArcadeHeader watermark="Phrases" kicker="Phrases" kickerColor="blue" title={lesson.title}>
           {total} phrase{total > 1 ? 's' : ''} · {lesson.xpReward} XP
         </ArcadeHeader>
 
         {total === 0 ? (
-          <p className="bg-chalk p-6 font-bold">Aucune phrase dans cette leçon pour l&apos;instant.</p>
+          <p className="bg-white p-6 font-bold">Aucune phrase dans cette leçon pour l&apos;instant.</p>
         ) : (
           <>
             <div className="flex flex-col gap-2">
@@ -91,7 +91,7 @@ export default function LeconPhrasesPage() {
             <PhraseCard key={currentIndex} phrase={lesson.phrases[currentIndex]} />
 
             <div className="flex items-center justify-between gap-4 border-t-2 border-night pt-6">
-              <SkewButton onClick={() => setCurrentIndex((i) => i - 1)} disabled={isFirst} className="bg-chalk text-night">
+              <SkewButton onClick={() => setCurrentIndex((i) => i - 1)} disabled={isFirst} className="bg-white text-night">
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" /> Précédente
               </SkewButton>
               {!isLast && (

@@ -15,7 +15,7 @@ interface Props {
 export function AccountShell({ kicker, kickerColor = 'yellow', title, intro, children }: Props) {
   return (
     <div className="flex flex-1 items-center justify-center px-4 py-12">
-      <CutBlock color="chalk" cut="lg" className="flex w-full max-w-md flex-col gap-5 p-8">
+      <CutBlock color="white" cut="lg" className="flex w-full max-w-md flex-col gap-5 p-8">
         {kicker && (
           <CutBlock as="span" color={kickerColor} cut="sm" className="w-fit px-2.5 py-0.5 font-title text-sm font-extrabold uppercase italic">
             {kicker}

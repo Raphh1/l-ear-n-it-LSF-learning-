@@ -200,7 +200,7 @@ export default function SurviePage() {
       />
 
       {/* Le bloc du chrono passe à l'orange sous 10 s, pas toute la page */}
-      <CutBlock color={isLow ? 'orange' : 'chalk'} className="relative flex flex-col items-center gap-3 px-4 py-4">
+      <CutBlock color={isLow ? 'orange' : 'white'} className="relative flex flex-col items-center gap-3 px-4 py-4">
         <AnimatePresence>
           {bonusKey > 0 && (
             <motion.span

@@ -180,7 +180,7 @@ export default function InversePage() {
               {isAnswered && (
                 <span className={cn(
                   'absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 px-2 py-1 font-bold text-night',
-                  isCorrect ? 'bg-green' : isPicked ? 'bg-orange' : 'bg-chalk',
+                  isCorrect ? 'bg-green' : isPicked ? 'bg-orange' : 'bg-white',
                 )}>
                   {isCorrect && <Check className="h-4 w-4 shrink-0" strokeWidth={3} aria-hidden="true" />}
                   {isPicked && !isCorrect && <X className="h-4 w-4 shrink-0" strokeWidth={3} aria-hidden="true" />}

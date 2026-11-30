@@ -13,7 +13,7 @@ import { SignCard } from '@/components/signs/SignCard';
 import type { Category, PagedResult, SignSummary } from '@/lib/types';
 
 const PAGE_SIZE = 24;
-const pageButton = 'h-11 bg-chalk px-3 text-night';
+const pageButton = 'h-11 bg-white px-3 text-night';
 
 export default function DictionnairePage() {
   const [result, setResult] = useState<PagedResult<SignSummary> | null>(null);
@@ -60,7 +60,7 @@ export default function DictionnairePage() {
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <ArcadeHeader kicker="Dictionnaire" kickerColor="green" title="Tous les signes">
+        <ArcadeHeader watermark="Signes" kicker="Dictionnaire" kickerColor="green" title="Tous les signes">
           Cherche un mot, survole une carte : la vidéo du signe se lance.
         </ArcadeHeader>
 
@@ -75,13 +75,13 @@ export default function DictionnairePage() {
             className="py-4 pl-12 pr-12 text-lg"
           />
           {search && (
-            <button onClick={() => handleSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white" aria-label="Effacer la recherche">
+            <button onClick={() => handleSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-chalk" aria-label="Effacer la recherche">
               <X className="h-5 w-5" />
             </button>
           )}
         </div>
 
-        <section className="flex flex-col gap-3 bg-chalk p-4" aria-labelledby="categories-title">
+        <section className="flex flex-col gap-3 bg-white p-4" aria-labelledby="categories-title">
           <div className="flex items-center justify-between gap-3">
             <h2 id="categories-title" className="font-title text-xl font-extrabold uppercase italic">Catégories</h2>
             <button
@@ -107,7 +107,7 @@ export default function DictionnairePage() {
                 aria-label="Trouver une catégorie"
                 value={categorySearch}
                 onChange={(e) => setCategorySearch(e.target.value)}
-                className="bg-white py-2 pl-9 text-sm"
+                className="bg-chalk py-2 pl-9 text-sm"
               />
             </div>
           )}
@@ -154,7 +154,7 @@ export default function DictionnairePage() {
             )}
           </>
         ) : (
-          <p className="bg-chalk py-20 text-center font-title text-2xl font-extrabold uppercase italic">Aucun signe trouvé.</p>
+          <p className="bg-white py-20 text-center font-title text-2xl font-extrabold uppercase italic">Aucun signe trouvé.</p>
         )}
       </div>
     </div>

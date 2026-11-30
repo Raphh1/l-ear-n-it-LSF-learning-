@@ -25,7 +25,7 @@ export function GameHistoryList({ sessions, isLoading }: { sessions: GameSession
           {[1, 2, 3, 4, 5].map(i => <Skeleton key={i} className="h-16" />)}
         </div>
       ) : sessions.length === 0 ? (
-        <p className="bg-chalk p-6 text-center font-bold">Aucune partie jouée pour l&apos;instant.</p>
+        <p className="bg-white p-6 text-center font-bold">Aucune partie jouée pour l&apos;instant.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {sessions.map((s, i) => {
@@ -34,7 +34,7 @@ export function GameHistoryList({ sessions, isLoading }: { sessions: GameSession
               ? Math.round((s.correctCount / (s.correctCount + s.wrongCount)) * 100)
               : null;
             return (
-              <li key={i} className="flex items-center gap-3 bg-chalk px-4 py-3">
+              <li key={i} className="flex items-center gap-3 bg-white px-4 py-3">
                 <CutBlock
                   as="span"
                   color={mode?.color ?? 'orange'}

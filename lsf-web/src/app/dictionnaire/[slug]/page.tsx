@@ -101,7 +101,7 @@ export default function SignDetailPage() {
                   <Image src={sign.thumbnailUrl} alt={sign.word} fill className="object-contain" />
                 </div>
               ) : (
-                <div className="flex aspect-video items-center justify-center bg-chalk">
+                <div className="flex aspect-video items-center justify-center bg-white">
                   <Hand className="h-24 w-24 text-night/25" aria-hidden="true" />
                 </div>
               )}
@@ -149,7 +149,7 @@ export default function SignDetailPage() {
               <section className="flex flex-col gap-3">
                 <h2 className={sectionTitle}><Tag className="h-4 w-4" aria-hidden="true" /> Mots-clés</h2>
                 <ul className="flex flex-wrap gap-2">
-                  {sign.tags.map((tag) => <li key={tag} className="bg-chalk px-2.5 py-1 text-sm font-bold">{tag}</li>)}
+                  {sign.tags.map((tag) => <li key={tag} className="bg-white px-2.5 py-1 text-sm font-bold">{tag}</li>)}
                 </ul>
               </section>
             )}
@@ -169,7 +169,7 @@ export default function SignDetailPage() {
                     </dl>
 
                     {stat.nextReviewAt && (
-                      <div className="flex items-center gap-4 bg-chalk px-4 py-3">
+                      <div className="flex items-center gap-4 bg-white px-4 py-3">
                         <Brain className="h-6 w-6 shrink-0" aria-hidden="true" />
                         <div className="flex-1">
                           <p className="text-sm">Prochaine révision</p>
@@ -190,7 +190,7 @@ export default function SignDetailPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="bg-chalk p-4">Jamais pratiqué. Joue un jeu avec ce signe pour voir tes statistiques.</p>
+                  <p className="bg-white p-4">Jamais pratiqué. Joue un jeu avec ce signe pour voir tes statistiques.</p>
                 )}
               </section>
             )}

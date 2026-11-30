@@ -1,5 +1,6 @@
 'use client';
 
+import { Watermark } from '@/components/arcade/Watermark';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -130,7 +131,8 @@ export default function ProfilePage() {
 
   return (
     <div className="px-4 py-10 md:px-6 md:py-12">
-      <div className="mx-auto flex max-w-4xl flex-col gap-10">
+      <div className="relative mx-auto flex max-w-4xl flex-col gap-10">
+        <Watermark className="-left-10 -top-8 text-[9rem] md:-left-40 md:text-[16rem]">Profil</Watermark>
         <nav aria-label="Compte" className="flex flex-wrap justify-end gap-x-6 gap-y-2">
           <Link href="/favorites" className={accountLink}>Mes favoris</Link>
           <Link href="/settings" className={accountLink}>Paramètres du compte</Link>

@@ -12,6 +12,8 @@ import { SkewButton } from '@/components/arcade/SkewButton';
 import type { ArcadeColor } from '@/components/arcade/palette';
 import { DailyModules } from '@/components/modules/DailyModules';
 import { ModuleSection } from '@/components/modules/ModuleSection';
+import { ModulesSummary } from '@/components/modules/ModulesSummary';
+import { summarizeModules } from '@/lib/moduleSummary';
 import type { Module } from '@/lib/types';
 
 const levels = [
@@ -43,12 +45,13 @@ export default function ModulesPage() {
   const phraseModules = sorted.filter(m => m.hasPhraseLessons);
   const byLevel = (level: number) => sorted.filter(m => m.level === level && !m.hasPhraseLessons);
   const resultCount = sorted.length;
+  const summary = summarizeModules(modules);
 
   return (
     <div className="px-4 py-10 md:px-6 md:py-14">
       <div className="mx-auto flex max-w-6xl flex-col gap-12">
         <div className="flex flex-col gap-6">
-          <ArcadeHeader kicker="Apprendre" title="Modules">
+          <ArcadeHeader watermark="Apprendre" kicker="Apprendre" title="Modules">
             Apprends la LSF à ton rythme, du vocabulaire de base jusqu&apos;aux expressions avancées.
           </ArcadeHeader>
 
@@ -76,7 +79,7 @@ export default function ModulesPage() {
               className="py-4 pl-12 pr-12 text-lg"
             />
             {search && (
-              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-white" aria-label="Effacer la recherche">
+              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-chalk" aria-label="Effacer la recherche">
                 <X className="h-5 w-5" />
               </button>
             )}
@@ -93,6 +96,8 @@ export default function ModulesPage() {
             </nav>
           )}
         </div>
+
+        {summary && !search && <ModulesSummary summary={summary} />}
 
         {!search && <DailyModules modules={modules} isLoading={isLoading} />}
 
@@ -116,7 +121,7 @@ export default function ModulesPage() {
             {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-52" />)}
           </div>
         ) : modules.length === 0 ? (
-          <p className="bg-chalk py-20 text-center font-bold">Aucun module disponible pour l&apos;instant.</p>
+          <p className="bg-white py-20 text-center font-bold">Aucun module disponible pour l&apos;instant.</p>
         ) : (
           <div className="flex flex-col gap-14">
             {levels.map(l => {

@@ -59,13 +59,13 @@ export default function FavoritesPage() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
         <ArcadeBackLink href="/profile">Profil</ArcadeBackLink>
 
-        <ArcadeHeader
+        <ArcadeHeader watermark="Favoris"
           kicker="Ma collection"
           kickerColor="magenta"
           title="Mes favoris"
           actions={
             <>
-              {compatibilityMode && <span className="bg-chalk px-2.5 py-1 text-sm font-bold">Mode compatibilité</span>}
+              {compatibilityMode && <span className="bg-white px-2.5 py-1 text-sm font-bold">Mode compatibilité</span>}
               <span className="flex items-center gap-2 font-title text-2xl font-extrabold italic">
                 <Heart className="h-6 w-6 fill-magenta stroke-night" aria-hidden="true" />
                 {favoriteIds.length} signe{favoriteIds.length !== 1 ? 's' : ''}
@@ -83,7 +83,7 @@ export default function FavoritesPage() {
             {favoriteSigns.map((sign) => <SignCard key={sign.id} sign={sign} />)}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center gap-4 bg-chalk px-6 py-16 text-center">
+          <div className="flex flex-col items-center justify-center gap-4 bg-white px-6 py-16 text-center">
             <Heart className="h-12 w-12 fill-magenta stroke-night" strokeWidth={2} aria-hidden="true" />
             <ArcadeTitle as="h2" size="lg">Aucun favori pour le moment</ArcadeTitle>
             <p className="max-w-md text-lg text-night/80">

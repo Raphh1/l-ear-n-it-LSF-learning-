@@ -37,7 +37,7 @@ export function LessonPicker({ module, mode, isOpen, onToggle }: Props) {
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
-        className={cn('flex w-full items-center justify-between gap-4 px-5 py-4 text-left', isOpen ? 'bg-night text-white' : 'bg-chalk hover:bg-night/10')}
+        className={cn('flex w-full items-center justify-between gap-4 px-5 py-4 text-left', isOpen ? 'bg-night text-white' : 'bg-white hover:bg-night/10')}
       >
         <span className="flex min-w-0 flex-col gap-1">
           <span className="font-title text-xl font-extrabold uppercase italic leading-tight">{module.title}</span>
@@ -59,7 +59,7 @@ export function LessonPicker({ module, mode, isOpen, onToggle }: Props) {
             const count = isPhraseGame ? lesson.phraseCount : lesson.signCount;
             const disabled = isPhraseGame ? count < 1 : count < 2;
             return (
-              <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 bg-chalk px-4 py-3">
+              <li key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3">
                 <span className="flex min-w-0 flex-col">
                   <span className="font-bold">{lesson.title}</span>
                   <span className="text-sm text-night/70">

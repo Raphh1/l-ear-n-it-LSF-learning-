@@ -43,7 +43,7 @@ export default function GameLessonSelectPage() {
       <div className="mx-auto flex max-w-3xl flex-col gap-8">
         <ArcadeBackLink href="/jeux">Jeux</ArcadeBackLink>
 
-        <ArcadeHeader kicker="Jouer" kickerColor={mode.color} title={mode.title}>
+        <ArcadeHeader watermark="Jouer" kicker="Jouer" kickerColor={mode.color} title={mode.title}>
           Choisis une leçon pour commencer.
         </ArcadeHeader>
 
@@ -52,7 +52,7 @@ export default function GameLessonSelectPage() {
             {[1, 2, 3, 4].map(i => <Skeleton key={i} className="h-20" />)}
           </div>
         ) : modules.length === 0 ? (
-          <p className="bg-chalk py-16 text-center font-bold">Aucun module disponible.</p>
+          <p className="bg-white py-16 text-center font-bold">Aucun module disponible.</p>
         ) : (
           <div className="flex flex-col gap-3">
             {modules.map(module => (

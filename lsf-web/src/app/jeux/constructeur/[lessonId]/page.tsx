@@ -36,7 +36,7 @@ function SignTile({ sign, size = 'md' }: { sign: SignInPhrase; size?: 'sm' | 'md
   const src = sign.thumbnailUrl ?? sign.gifUrl;
   return (
     <span className="flex flex-col items-center gap-1 border-2 border-night bg-white p-1.5 text-night">
-      <span className={`${box} overflow-hidden bg-chalk`}>
+      <span className={`${box} overflow-hidden bg-white`}>
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -95,7 +95,7 @@ function PhraseExercise({ phrase, onResult }: { phrase: Phrase; onResult: (statu
 
   return (
     <div className="flex flex-col gap-6">
-      <CutBlock color="chalk" className="flex flex-col gap-2 px-6 py-5">
+      <CutBlock color="white" className="flex flex-col gap-2 px-6 py-5">
         <p className="text-sm font-bold uppercase tracking-widest">En français</p>
         <p className="font-title text-3xl font-extrabold italic leading-tight">« {phrase.textFr} »</p>
         <p className="text-night/75">
@@ -167,7 +167,7 @@ function PhraseExercise({ phrase, onResult }: { phrase: Phrase; onResult: (statu
           </SkewButton>
         ) : (
           <>
-            <SkewButton onClick={reset} disabled={answerState !== 'idle'} className="bg-chalk text-night">
+            <SkewButton onClick={reset} disabled={answerState !== 'idle'} className="bg-white text-night">
               <RefreshCw className="h-5 w-5" aria-hidden="true" /> Recommencer
             </SkewButton>
             <SkewButton onClick={checkAnswer} disabled={!canCheck}>Vérifier</SkewButton>

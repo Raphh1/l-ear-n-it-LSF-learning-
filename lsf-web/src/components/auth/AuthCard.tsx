@@ -10,7 +10,7 @@ interface AuthCardProps {
 
 export function AuthCard({ title, subtitle, children, footer }: AuthCardProps) {
   return (
-    <CutBlock color="chalk" cut="lg" className="flex flex-col gap-6 p-8">
+    <CutBlock color="white" cut="lg" className="flex flex-col gap-6 p-8">
       <div className="flex flex-col gap-2">
         <ArcadeTitle as="h1" size="lg">{title}</ArcadeTitle>
         <p className="text-night/75">{subtitle}</p>

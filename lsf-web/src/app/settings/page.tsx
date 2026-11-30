@@ -29,7 +29,7 @@ function Row({ icon, color, title, description, danger }: {
   );
 }
 
-const rowClass = cn('group flex w-full items-center gap-4 bg-chalk py-4 pl-4 pr-8 hover:bg-night/10', slantRight, insetFocus);
+const rowClass = cn('group flex w-full items-center gap-4 bg-white py-4 pl-4 pr-8 hover:bg-night/10', slantRight, insetFocus);
 
 export default function SettingsPage() {
   const handleExportData = async () => {
@@ -58,7 +58,7 @@ export default function SettingsPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-10 px-4 py-10 md:py-14">
       <ArcadeBackLink href="/profile">Profil</ArcadeBackLink>
 
-      <ArcadeHeader kicker="Compte" kickerColor="blue" title="Paramètres">
+      <ArcadeHeader watermark="Compte" kicker="Compte" kickerColor="blue" title="Paramètres">
         Gère ta sécurité et tes données personnelles.
       </ArcadeHeader>
 

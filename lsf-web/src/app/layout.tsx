@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/AuthProvider";
 import { Navbar } from "@/components/Navbar";
 import { ConnectedPlayerBar } from "@/components/arcade/ConnectedPlayerBar";
+import { ConnectedNewsTicker } from "@/components/arcade/ConnectedNewsTicker";
 
 const barlow = Barlow({
   subsets: ["latin"],
@@ -43,13 +44,14 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
         <link rel="apple-touch-icon" href="/icon.svg" />
       </head>
-      <body className="min-h-full flex flex-col bg-white font-text text-night">
+      <body className="min-h-full flex flex-col bg-chalk stripes font-text text-night">
         <AuthProvider>
           <div className="sticky top-0 z-50">
             <Navbar />
             <ConnectedPlayerBar />
           </div>
-          <div className="flex flex-1 flex-col">{children}</div>
+          <ConnectedNewsTicker />
+          <div className="flex flex-1 flex-col overflow-x-clip">{children}</div>
         </AuthProvider>
       </body>
     </html>

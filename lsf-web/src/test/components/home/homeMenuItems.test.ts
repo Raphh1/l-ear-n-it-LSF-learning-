@@ -11,6 +11,8 @@ const base: HomeMenuData = {
     { username: 'max', totalScore: 900, rank: 1 },
     { username: 'lea', totalScore: 500, rank: 14 },
   ],
+  dueCount: 7,
+  quests: { done: 1, total: 3 },
 };
 
 const byId = (data: HomeMenuData, id: string) => buildHomeMenuItems(data).find(i => i.id === id)!;
@@ -45,5 +47,17 @@ describe('buildHomeMenuItems', () => {
     expect(byId(base, 'defi').preview.title).toBe('À jouer');
     expect(byId({ ...base, daily: { alreadyPlayed: true, wasCorrect: true } }, 'defi').preview.title).toBe('Réussi');
     expect(byId({ ...base, daily: { alreadyPlayed: true, wasCorrect: false } }, 'defi').preview.title).toBe('Raté');
+  });
+
+  it('fills the play preview with the modes and the review pile', () => {
+    const jouer = byId(base, 'jouer').preview;
+    expect(jouer.chips).toHaveLength(9);
+    expect(jouer.stats).toContainEqual({ label: 'Signes à réviser', value: '7' });
+    expect(byId({ ...base, username: null, dueCount: null }, 'jouer').preview.stats.map(s => s.label)).toEqual(['Modes de jeu']);
+  });
+
+  it('shows the daily quests next to the challenge', () => {
+    expect(byId(base, 'defi').preview.stats).toContainEqual({ label: 'Quêtes du jour', value: '1 / 3' });
+    expect(byId({ ...base, quests: null }, 'defi').preview.stats.map(s => s.label)).toEqual(['Signe du jour']);
   });
 });
